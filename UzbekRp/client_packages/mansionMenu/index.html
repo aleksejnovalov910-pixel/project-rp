@@ -1,0 +1,86 @@
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var isRage = String(location.href).indexOf("package://") === 0;
+            window.MANSION_MENU_BASE = isRage ? "package://mansionMenu/" : "";
+            window.MANSION_MENU_IS_RAGE = isRage;
+            if (!isRage) {
+                document.documentElement.className = "browser-preview";
+            }
+            var b = window.MANSION_MENU_BASE;
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/fonts.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/help.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'UI/style.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'UI/dialog.css">');
+            document.write('<script src="' + b + 'lib/js/jquery.js"><\/script>');
+            if (isRage) {
+                document.write('<script src="' + b + 'lib/js/rage-rpc.min.js"><\/script>');
+            } else {
+                document.write('<script src="' + b + 'lib/js/browserStub.js"><\/script>');
+            }
+            document.write('<script src="' + b + 'lib/js/vue.dev.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/serverAPI.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/preventSelection.js"><\/script>');
+            document.write('<script src="' + b + 'UI/script.js"><\/script>');
+        })();
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+        html.browser-preview, html.browser-preview body {
+            background: #1a2a44;
+        }
+        #playerFamily_mansionBuy {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body scroll="no" style="overflow: hidden; width: 100%; height: 100%;">
+
+    <div id="playerFamily_mansionBuy">
+        <template v-if="loaded">
+            <div id="dialog-block">
+                <div id="dialog-content">
+                    <div id="dialog-header">ОСОБНЯК</div>
+                    <div id="dialog-content-area" class="yk-scroll width-large" v-html="bodyHtml"></div>
+                    <div id="dialog-buttons-area">
+                        <button
+                            @click="buy()"
+                            :disabled="waitRequest"
+                            class="dialog-btn yk-btn green s-18 list-ml-10"
+                            tabindex="-1"
+                        >Купить</button>
+                        <button
+                            @click="cancel()"
+                            :disabled="waitRequest"
+                            class="dialog-btn yk-btn purple s-18 list-ml-10"
+                            tabindex="-1"
+                        >Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <script>
+        (function () {
+            var b = window.MANSION_MENU_BASE || "";
+            document.write('<script src="' + b + 'mockData.js"><\/script>');
+            document.write('<script src="' + b + 'mansionMenu.js"><\/script>');
+            if (!window.MANSION_MENU_IS_RAGE) {
+                document.write('<script>$(function(){ playerFamilyMansionBuyMenu.load(MANSION_BUY_MOCK_DATA); });<\/script>');
+            }
+        })();
+    </script>
+</body>
+</html>

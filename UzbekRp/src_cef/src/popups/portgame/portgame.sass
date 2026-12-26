@@ -1,0 +1,50 @@
+.portgame
+    position: fixed
+    inset: 0
+    display: flex
+    align-items: center
+    justify-content: center
+    pointer-events: none
+
+.portgame__panel
+    display: flex
+    flex-direction: column
+    align-items: center
+    pointer-events: auto
+
+.portgame__track
+    position: relative
+    width: 400px
+    height: 40px
+    background: rgba(0, 0, 0, 0.9)
+
+    &::before
+        content: ''
+        position: absolute
+        width: 5px
+        height: 50px
+        top: 50%
+        left: 50%
+        transform: translate(-50%, -50%)
+        background: #e72139
+
+.portgame__slider
+    position: absolute
+    top: 0
+    left: 0
+    width: 70px
+    height: 40px
+    background: #7ed321
+    will-change: transform
+
+.portgame__key
+    display: flex
+    align-items: center
+    justify-content: center
+    margin-top: 20px
+    padding: 15px 25px
+    border-radius: 20px
+    background: rgba(0, 0, 0, 0.9)
+    font-family: 'Montserrat Regular', 'TTNorms-Regular', Arial, sans-serif
+    font-size: 32px
+    color: #fff

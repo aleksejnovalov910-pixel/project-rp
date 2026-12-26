@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: Montserrat, sans-serif;
+    user-select: none;
+}
+
+.yk-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    padding: 10px 30px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 103, 47, 0.46);
+    text-align: center;
+    background: linear-gradient(270deg, #2D3957 0%, #4C6283 100%);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.yk-btn.s-18 { font-size: 18px; }
+.yk-btn.orange { background: linear-gradient(270deg, #FFB800 0%, #FA5C01 100%); }
+.yk-btn.orange:hover { box-shadow: -2px 1px 31px rgba(255, 122, 0, 0.46); }
+.yk-btn:hover { box-shadow: 4px 1px 31px #1C3356; }
+
+.yk-text {
+    font-family: Montserrat, sans-serif;
+    font-size: 14px;
+    color: #fff;
+}
+
+.yk-text.w-5 { font-weight: 500; }
+.yk-text.w-6 { font-weight: 600; }
+.yk-text.s-20 { font-size: 20px; }
+.yk-text.s-25 { font-size: 25px; }
+.yk-text.upper { text-transform: uppercase; }
+
+.spawnMenu-spawnBlock {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+.spawnMenu-ico {
+    fill: rgba(152, 164, 198, 1);
+    fill-opacity: 0.42;
+    transition: 0.5s all;
+    z-index: 2;
+}
+
+.spawnMenu-text {
+    color: rgba(152, 164, 198, 0.42);
+    text-align: center;
+    transition: 0.5s all;
+    z-index: 2;
+}
+
+.spawnMenu-spawnBlock:hover .spawnMenu-ico {
+    fill: #A8C1DE;
+    fill-opacity: 1;
+}
+
+.spawnMenu-spawnBlock:hover .spawnMenu-text {
+    color: #A8C1DE;
+}
+
+.spawnMenu-spawnBlock.active .spawnMenu-ico {
+    fill: url(#spawnMenu_ico_gradient);
+    fill-opacity: 1;
+}
+
+.spawnMenu-spawnBlock.active .spawnMenu-text {
+    color: #FFF;
+}
+
+.spawnMenu-spawnBlock.active:before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 160px;
+    left: 0;
+    box-shadow: 0 -50px 190px rgba(0, 102, 255, 0.69);
+    z-index: -1;
+}

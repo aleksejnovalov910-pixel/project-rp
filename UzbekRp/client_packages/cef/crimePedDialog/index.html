@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            user-select: none;
+        }
+
+        #crimePedDialog {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0 24px 48px;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        #crimePedDialog.visible {
+            display: flex;
+        }
+
+        .crime-ped-panel {
+            width: min(920px, 100%);
+            background: rgba(8, 14, 28, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+            padding: 24px 28px 20px;
+            pointer-events: auto;
+        }
+
+        .crime-ped-name {
+            color: #ffb800;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .crime-ped-text {
+            color: #eef2ff;
+            font-size: 18px;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            white-space: pre-wrap;
+        }
+
+        .crime-ped-answers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .crime-ped-answer {
+            min-width: 180px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ffb800 0%, #fa5c01 100%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .crime-ped-answer:hover {
+            opacity: 0.9;
+        }
+
+        .crime-ped-answer:disabled {
+            opacity: 0.45;
+            cursor: wait;
+        }
+    </style>
+</head>
+<body>
+    <div id="crimePedDialog">
+        <div class="crime-ped-panel">
+            <div class="crime-ped-name" id="crimePedName"></div>
+            <div class="crime-ped-text" id="crimePedText"></div>
+            <div class="crime-ped-answers" id="crimePedAnswers"></div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.getElementById('crimePedDialog');
+            const nameEl = document.getElementById('crimePedName');
+            const textEl = document.getElementById('crimePedText');
+            const answersEl = document.getElementById('crimePedAnswers');
+            let pending = false;
+
+            function normalizeText(talkData) {
+                if (!talkData || !Array.isArray(talkData.text)) return '';
+                return talkData.text
+                    .map((entry) => (entry && entry.text != null ? String(entry.text) : ''))
+                    .filter(Boolean)
+                    .join('\n');
+            }
+
+            function normalizeAnswers(talkData) {
+                if (!talkData || !Array.isArray(talkData.answers)) return [];
+                return talkData.answers.map((entry, index) => {
+                    if (Array.isArray(entry))
+                        return { index, label: String(entry[1] ?? entry[0] ?? '') };
+                    if (entry && typeof entry === 'object')
+                        return { index, label: String(entry.text ?? entry.label ?? '') };
+                    return { index, label: String(entry ?? '') };
+                }).filter((entry) => entry.label);
+            }
+
+            window.__crimePedDialogRender = function (talkData) {
+                pending = false;
+                nameEl.textContent = talkData && talkData.name ? String(talkData.name) : 'NPC';
+                textEl.textContent = normalizeText(talkData);
+                answersEl.innerHTML = '';
+
+                normalizeAnswers(talkData).forEach((answer) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'crime-ped-answer';
+                    button.textContent = answer.label;
+                    button.addEventListener('click', () => {
+                        if (pending) return;
+                        pending = true;
+                        button.disabled = true;
+                        if (typeof window.__crimePedDialogSelectAnswer === 'function')
+                            window.__crimePedDialogSelectAnswer(answer.index);
+                    });
+                    answersEl.appendChild(button);
+                });
+
+                root.classList.add('visible');
+            };
+
+            window.__crimePedDialogHide = function () {
+                pending = false;
+                root.classList.remove('visible');
+                answersEl.innerHTML = '';
+                textEl.textContent = '';
+                nameEl.textContent = '';
+            };
+
+            window.__crimePedDialogResetPending = function () {
+                pending = false;
+                answersEl.querySelectorAll('button').forEach((button) => {
+                    button.disabled = false;
+                });
+            };
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+#mazeBankArena .mba-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+#mazeBankArena .mba-scroll::-webkit-scrollbar-track {
+    width: 8px;
+    border-radius: 5px;
+    background-color: #1E2332;
+}
+#mazeBankArena .mba-scroll::-webkit-scrollbar-thumb {
+    width: 8px;
+    border-radius: 50px;
+    background: #242F4D;
+    box-shadow: none;
+}
+
+#mazeBankArena .mba-gameList-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #142237;
+    border-radius: 14px;
+}
+#mazeBankArena .mba-gameList-item-name {
+    flex: 0 0 25%;
+}
+#mazeBankArena .mba-gameList-item-type {
+    flex: 0 0 20%;
+}
+#mazeBankArena .mba-gameList-item-owner {
+    flex: 0 0 25%;
+}
+#mazeBankArena .mba-gameList-item-players {
+    flex: 0 0 10%;
+}
+#mazeBankArena .mba-gameList-item-btn-join {
+    position: absolute;
+    top: 50%;
+    right: 0px;
+    transform: translateY(-50%);
+    height: 100%;
+    width: 160px;
+    font-size: 15px;
+    background: linear-gradient(270deg, #FF6513 0%, #FFBF37 100%);
+    box-shadow: 0px 0px 12px rgba(255, 102, 0, 0.76);
+    border-radius: 10px;
+    padding: 0px;
+}
+
+#mazeBankArena .mba-memberList-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #142237;
+    border-radius: 7px;
+}
+
+#mazeBankArena .mba-input {
+    background: #142237;
+    border-radius: 7px;
+    border: none;
+}
+
+#mazeBankArena .mba-btn-create {
+    position: absolute; 
+    bottom: -20px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 170px;
+    background: linear-gradient(270deg, #FF6513 0%, #FFBF37 100%); 
+    box-shadow: 0px 0px 12px rgba(255, 102, 0, 0.76); 
+    border-radius: 77px;
+}
+#mazeBankArena .mba-btn-newGame-cancel {
+    width: 170px;
+    background: linear-gradient(270deg, #FF3535 0%, #FF7A2F 100%), linear-gradient(270deg, #FF6513 0%, #FFBF37 100%);
+    box-shadow: 0px 0px 12px rgba(255, 102, 0, 0.76);
+    border-radius: 77px;
+}
+#mazeBankArena .mba-btn-newGame-create {
+    width: 170px;
+    background: linear-gradient(270deg, #00E3AD 0%, #376FFF 100%);
+    box-shadow: 0px 0px 12px rgba(0, 133, 255, 0.76);
+    border-radius: 77px;
+}
+#mazeBankArena .mba-btn-newGame-start {
+    width: 200px;
+    background: linear-gradient(270deg, #FF6513 0%, #FFBF37 100%);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 0px 12px rgba(255, 102, 0, 0.76);
+    border-radius: 0px 0px 40px 40px;
+    font-size: 20px;
+}
+
+#mazeBankArena .mba-checkbox-block {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+#mazeBankArena .mba-checkbox {
+    position: relative;
+    height: 21px;
+    width: 21px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #1F3351;
+    border-radius: 3px;
+    border: none;
+}
+#mazeBankArena .mba-checkbox:focus {
+    outline: none;
+}
+#mazeBankArena .mba-checkbox-check {
+    content: '';
+    position: absolute;
+    top: 10.5px;
+    left: 10.5px;
+    transform: translate(-50%, -50%);
+}
+
+#mazeBankArena .mba-select-block {
+    position: relative;
+    display: flex;
+    background: #1F3351; 
+    border-radius: 4px; 
+    padding: 6px 10px;
+}
+#mazeBankArena .mba-select-menu {
+    position: absolute; 
+    bottom: calc(100% + 2px);
+    left: 0;
+    width: 100%;
+    background: #283954; 
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); 
+    border-radius: 4px;
+    z-index: 9999999;
+}
+#mazeBankArena .mba-select-menu-item {
+    padding: 5px 15px;
+}
+#mazeBankArena .mba-select-menu-item:first-child {
+    border-radius: 4px 4px 0px 0px;
+}
+#mazeBankArena .mba-select-menu-item:last-child {
+    border-radius: 0px 0px 4px 4px;
+}
+#mazeBankArena .mba-select-menu-item:hover {
+    background: #314566;
+}
+
+#mazeBankArena .mba-gameType-block {
+    position: relative;
+    background: #142237;
+    border-radius: 10px;
+}
+#mazeBankArena .mba-gameType-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+#mazeBankArena .mba-gameType-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: visible;
+    overflow-y: auto;
+}
+#mazeBankArena .mba-gameType-wrapper::-webkit-scrollbar {
+    width: 0px;
+}
+#mazeBankArena .mba-gameType-wrapper::-webkit-scrollbar-track {
+    width: 0px;
+}
+#mazeBankArena .mba-gameType-wrapper::-webkit-scrollbar-thumb {
+    width: 0px;
+}
+
+#mazeBankArenaWrapper {
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto !important;
+}
+
+#mazeBankArenaWrapper #mazeBankArena,
+#mazeBankArenaWrapper .content-block,
+#mazeBankArenaWrapper .mba-tab-panel,
+#mazeBankArenaWrapper .mba-tab-buttons,
+#mazeBankArenaWrapper .mba-btn-newGame-create,
+#mazeBankArenaWrapper .mba-btn-newGame-cancel {
+    pointer-events: auto !important;
+}
+
+#mazeBankArena .mba-tab-panel {
+    position: relative;
+    width: 800px;
+    background: #071524;
+    border: 1px solid #162346;
+    border-radius: 10px;
+    padding: 20px 20px 72px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+#mazeBankArena .mba-tab-create-scroll {
+    max-height: 460px;
+    padding-right: 0;
+    overflow-x: visible;
+    overflow-y: auto;
+}
+
+#mazeBankArena .mba-tab-create .mba-gameType-block {
+    min-height: 360px;
+}
+
+#mazeBankArena .mba-tab-buttons {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+#mazeBankArena .mba-tab-buttons .menu-btn {
+    pointer-events: auto;
+    position: relative;
+    z-index: 31;
+}
+
+#mazeBankArena .mba-tab-lobby {
+    min-height: 521px;
+}
+
+#mazeBankArena .mba-tab-lobby-scroll {
+    max-height: 430px;
+    padding-right: 0;
+    overflow-x: visible;
+    overflow-y: auto;
+}
+
+#mazeBankArena .mba-tab-lobby-type {
+    min-height: 360px;
+}
+
+#mazeBankArena .mba-lobby-buttons {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: auto;
+}
+
+#mazeBankArena .mba-lobby-buttons .menu-btn {
+    pointer-events: auto;
+    position: relative;
+    z-index: 31;
+}
+
+#mazeBankArena .mba-lobby-buttons .mba-btn-newGame-start {
+    border-radius: 0 0 40px 40px;
+}
+
+#mazeBankArena .mba-btn-newGame-create:disabled,
+#mazeBankArena .mba-btn-newGame-create[disabled],
+#mazeBankArena .mba-btn-newGame-cancel:disabled,
+#mazeBankArena .mba-btn-newGame-cancel[disabled],
+#mazeBankArena .mba-btn-newGame-start:disabled,
+#mazeBankArena .mba-btn-newGame-start[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

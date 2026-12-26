@@ -1,0 +1,63 @@
+#dialog-block {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+}
+#dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 30px 30px 50px 30px;
+    text-align: center;
+}
+
+#dialog-header {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    color: #6779A5;
+    text-transform: uppercase;
+}
+
+#dialog-content-area {
+    flex: 1;
+    min-width: 350px;
+    max-width: 700px;
+    margin-top: 10px;
+    overflow: hidden;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#dialog-buttons-area {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    min-width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#dialog-content-area .yk-input-block {
+    box-sizing: border-box;
+}
+
+#dialog-content-area #dialog-input {
+    box-sizing: border-box;
+    width: 100%;
+}

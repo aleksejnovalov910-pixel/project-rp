@@ -1,0 +1,112 @@
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.gta-viewport,
+.lifehud-phone-root {
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  display: block !important;
+  position: static !important;
+  pointer-events: none !important;
+}
+
+.server-hud { display: none !important; }
+
+#phoneStandaloneShell {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: 1;
+  display: block !important;
+  pointer-events: none !important;
+  padding: 0 16px 16px 0 !important;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  background: transparent !important;
+}
+
+#phoneStandaloneShell.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto !important;
+}
+
+#phoneStandaloneShell.open .gta-viewport,
+#phoneStandaloneShell.open .lifehud-phone-root {
+  pointer-events: auto !important;
+}
+
+#phoneStandaloneShell .phone {
+  --phone-w: 340px;
+  --phone-h: 736px;
+  --phone-radius: 48px;
+  --screen-radius: 40px;
+  --icon-size: 56px;
+  --label-size: 11px;
+  --grid-gap-y: 12px;
+  width: 340px !important;
+  height: 736px !important;
+  zoom: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 2;
+}
+
+#phoneStandaloneShell .screen {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+}
+
+#phoneStandaloneShell .home {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 10;
+}
+
+#phoneStandaloneShell .app-grid,
+#phoneStandaloneShell .app,
+#phoneStandaloneShell .dock,
+#phoneStandaloneShell .dock .app {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 20;
+}
+
+#phoneStandaloneShell .dock {
+  z-index: 250 !important;
+  margin-bottom: 28px !important;
+}
+
+#phoneStandaloneShell .home-indicator {
+  z-index: 30 !important;
+  pointer-events: auto;
+}
+
+#phoneStandaloneShell .dock .icon {
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+}
+
+#phoneStandaloneShell .app-view {
+  z-index: 300 !important;
+}
+
+#phonePushToast,
+.toast-box {
+  display: none !important;
+}

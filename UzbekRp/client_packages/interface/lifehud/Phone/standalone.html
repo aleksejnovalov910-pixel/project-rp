@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phone</title>
+<link rel="stylesheet" href="package://interface/lifehud/Phone/phone-new.css">
+<link rel="stylesheet" href="package://interface/lifehud/Phone/phone-cef.css">
+<style>
+html,body{background:transparent!important;margin:0;padding:0;overflow:hidden;height:100%;width:100%}
+#phoneStandaloneShell{position:fixed;right:0;bottom:0;width:auto;height:auto;display:block;padding:0 14px 14px 0;pointer-events:none;opacity:0;visibility:hidden;background:transparent!important}
+#phoneStandaloneShell.open{opacity:1;visibility:visible;pointer-events:auto}
+#phoneStandaloneShell.open .gta-viewport{pointer-events:auto!important}
+#phoneStandaloneShell .gta-viewport{background:transparent!important;width:auto!important;height:auto!important;pointer-events:none}
+#phoneStandaloneShell .phone{width:340px;height:736px;zoom:1;transform:none!important;pointer-events:auto;position:relative;z-index:2}
+#phoneStandaloneShell .dock{z-index:250;position:relative;margin-bottom:28px}
+#phoneStandaloneShell .dock .icon{width:56px;height:56px}
+</style>
+</head>
+<body>
+<div id="phoneStandaloneShell">
+  <div class="gta-viewport lifehud-phone-root" id="lifehudPhoneRoot">
+    <div class="phone" id="phoneContainer">
+      <div class="screen">
+        <div class="island"><span class="cam"></span></div>
+        <div class="wallpaper"></div>
+        <div class="statusbar">
+          <span class="time" id="clock">16:00</span>
+          <span class="status-right">
+            <span class="vpn-badge hidden" id="vpnBadge">VPN</span>
+            <svg width="18" height="12" viewBox="0 0 18 12"><g fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2C11 2 13.3 3 15 4.6l-1.3 1.4C12.2 4.7 10.4 4 8.5 4S4.8 4.7 3.3 6L2 4.6C3.7 3 6 2 8.5 2zm0 3.7c1.4 0 2.7.5 3.7 1.4l-1.4 1.4c-.6-.6-1.4-.9-2.3-.9s-1.7.3-2.3.9L4.8 7.1c1-.9 2.3-1.4 3.7-1.4zm0 3.6c.6 0 1.1.2 1.5.6L8.5 11.5 7 10c.4-.4.9-.6 1.5-.6z"/></svg>
+            <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="#fff"/><rect x="23" y="3.5" width="2" height="5" rx="1" fill="#fff" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <div class="home" id="home">
+          <div class="app-grid" id="appGrid"></div>
+          <div class="page-dots"><span class="dot active"></span><span class="dot"></span></div>
+          <div class="dock" id="dock"></div>
+        </div>
+
+        <div class="app-view" id="appView">
+          <div class="app-screen" id="appScreen"></div>
+        </div>
+
+        <div class="home-indicator" id="homeIndicator" onclick="closeApp()"></div>
+      </div>
+    </div>
+
+    <!-- 5VITO -->
+    <div class="vito-modal-window hidden" id="modalVito">
+      <button class="vito-floating-close" id="btnCloseVito">вњ•</button>
+      <iframe class="vito-iframe-full" src="about:blank"></iframe>
+    </div>
+
+    <!-- Safari -->
+    <div class="safari-modal-window hidden" id="modalSafari">
+      <div class="safari-top-bar">
+        <div class="safari-left-group">
+          <button class="safari-dot-close" id="btnCloseSafari"></button>
+          <span class="nav-ic">&lt;</span>
+          <span class="nav-ic">&gt;</span>
+        </div>
+        <div class="safari-search-bar">
+          <input type="text" value="" placeholder="РџРѕРёСЃРє РёР»Рё РІРµР±-Р°РґСЂРµСЃ" />
+          <span class="search-icon">рџ”Ќ</span>
+        </div>
+        <div class="safari-right-group">
+          <span class="safari-title-lbl">Р”РѕРјР°С€РЅСЏСЏ СЃС‚СЂР°РЅРёС†Р°</span>
+          <span class="action-btn">+</span>
+          <span class="action-btn" id="btnCloseSafariAlt">вњ•</span>
+        </div>
+      </div>
+      <div class="safari-modal-body">
+        <div class="safari-globe"></div>
+        <h1 class="safari-brand">Safari Browser</h1>
+        <div class="safari-pill"></div>
+        <p class="safari-desc">Р’РІРµРґРёС‚Рµ Р°РґСЂРµСЃ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊСЃРєРѕРіРѕ СЃР°Р№С‚Р°</p>
+        <div class="safari-url-input-row">
+          <input type="text" placeholder="РќР°РїСЂРёРјРµСЂ: forbes.news" />
+          <span style="color:#8e8e93;font-size:14px">рџ”Ќ</span>
+        </div>
+        <p class="safari-url-hint">Р’С‹Р±РµСЂРёС‚Рµ РЅСѓР¶РЅРѕРµ РїСЂРёР»РѕР¶РµРЅРёРµ</p>
+        <div class="safari-pill" style="margin-bottom:24px"></div>
+        <div class="safari-cards">
+          <div class="s-card" data-safari="browser">
+            <div class="s-icon purple">рџЊђ</div>
+            <span>Р—Р°РєРѕРЅРѕРґР°С‚РµР»СЊРЅР°СЏ Р±Р°Р·Р°</span>
+          </div>
+          <div class="s-card" data-safari="stats">
+            <div class="s-icon red">Forbes</div>
+            <span>Forbes</span>
+          </div>
+          <div class="s-card" data-safari="browser">
+            <div class="s-icon blue">D-$H</div>
+            <span>Dash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Casino -->
+    <div class="casino-modal-window hidden" id="modalCasino">
+      <div class="casino-bg-text">
+        LUCKY WHEEL CASES LUCKY WHEEL CASES LUCKY WHEEL CASES<br>
+        WHEEL CASES LUCKY WHEEL CASES LUCKY WHEEL CASES LUCKY<br>
+        CASES LUCKY WHEEL CASES LUCKY WHEEL CASES LUCKY WHEEL
+      </div>
+      <button class="casino-exit-button" id="btnCloseCasino">Р’С‹Р№С‚Рё (Esc)</button>
+      <div class="casino-hero">
+        <div class="c-sub">THE</div>
+        <h1 class="c-main">Diamond</h1>
+        <div class="c-resort">CASINO &amp; RESORT</div>
+        <div class="casino-options">
+          <div class="c-opt" data-casino="wheel">
+            <div class="c-ic">рџЋЎ</div>
+            <span>РљРѕР»РµСЃРѕ СѓРґР°С‡Рё</span>
+          </div>
+          <div class="c-opt" data-casino="cases">
+            <div class="c-ic">рџ§°</div>
+            <span>РљРµР№СЃС‹</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mafia -->
+    <div class="mafia-modal-window hidden" id="modalMafia">
+      <div class="m-head">
+        <h3>РСЃС‚РѕСЂРёСЏ</h3>
+        <button class="m-close" id="btnCloseMafia">вњ•</button>
+      </div>
+      <div class="m-search">
+        <input type="text" placeholder="Р’РІРµРґРёС‚Рµ РЅР°Р·РІР°РЅРёРµ РѕСЂРіР°РЅРёР·Р°С†РёРё РёР»Рё С‚РѕС‡РєРё" />
+        <input type="text" placeholder="Р”Р°С‚Р°" style="max-width:100px" />
+        <button class="m-btn">РџРѕРёСЃРє</button>
+      </div>
+      <table class="m-table">
+        <thead><tr><th>РќР°РїР°РґРµРЅРёРµ</th><th>Р—Р°С‰РёС‚Р°</th><th>РўРѕС‡РєР°</th><th>Р”Р°С‚Р° Рё РІСЂРµРјСЏ</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="t-red">Р СѓСЃСЃРєР°СЏ РњР°С„РёСЏ</td><td class="t-green">РњРµРєСЃРёРєР°РЅСЃРєР°СЏ РњР°С„РёСЏ</td><td>LS Custom #3</td><td>16:20 03.05.26</td><td>вќЇ</td></tr>
+          <tr><td class="t-green">РњРµРєСЃРёРєР°РЅСЃРєР°СЏ РњР°С„РёСЏ</td><td class="t-red">Р СѓСЃСЃРєР°СЏ РњР°С„РёСЏ</td><td>Р—Р°РїСЂР°РІРєР° #6</td><td>15:11 03.05.26</td><td>вќЇ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="phonePushToast" class="phone-push-toast" hidden style="display:none!important"></div>
+</div>
+
+<!-- toastBox removed: phone toasts go only to in-game notify -->
+<div class="toast-box" id="toastBox" style="display:none!important"></div>
+
+<script src="package://rage-rpc.min.js"></script>
+<script src="package://interface/lifehud/Phone/phone.js"></script>
+<script src="package://interface/lifehud/Phone/phone-source-app.js"></script>
+<script>
+if (typeof window.lifeHudPhoneInit === 'function') window.lifeHudPhoneInit();
+</script>
+</body>
+</html>

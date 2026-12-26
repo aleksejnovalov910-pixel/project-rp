@@ -1,0 +1,1 @@
+mp.game.invoke("0x6E9EF3A33C8899F8", false); // Disable snow textures

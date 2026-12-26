@@ -1,0 +1,37 @@
+<html lang="" style="font-size: 14.1778px;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="./css/infoPanel.css">
+    <title>AlcoSystem</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: transparent !important;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<style>
+    [v-cloak] {
+        display: none;
+    }
+    </style>
+<body>
+    <div id="app" v-cloak>
+        <div class="effects-container">
+            <div v-for="(effect, name) in activeEffects" :key="name" :id="'statusIco_' + name" class="playerico-status-block">
+                <div class="icon-wrapper">
+                    <img class="playerico-status-block-ico" :src="name === 'spank' ? 'package://cef/AlcoSystem/img/spank.png' : 'package://cef/AlcoSystem/img/zapiv.png'">
+                    <div class="timer-text">{{effect.time}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/vue.min.js"></script>
+    <script src="./js/times.js"></script>
+</body>
+</html>

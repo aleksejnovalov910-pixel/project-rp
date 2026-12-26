@@ -1,0 +1,97 @@
+<style>
+#apartmentsElevatorWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 215;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+#apartmentsElevatorWrapper.apartment-elevator-open {
+    display: flex;
+    pointer-events: auto;
+}
+#apartmentsElevatorWrapper .content-block.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+#apartmentsElevatorWrapper #apartmentsElevator {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.apartment-elevator-text {
+    font-family: 'Determination Mono';
+    color: #808080;
+    font-size: 160px;
+    text-align: center;
+}
+.apartment-elevator-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 75px;
+    width: 75px;
+    outline: none;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    background: linear-gradient(30deg, #8f8f8f 15%, #d6d5d5 38%, #d6d5d5 58%, #8f8f8f 82%);
+    cursor: pointer;
+}
+.apartment-elevator-button-text {
+    font-family: 'Geometria Bold';
+    font-size: 50px;
+    color: #fff;
+}
+</style>
+<div id="apartmentsElevator">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <img src="package://interface/lifehud/Menu/UI/Images/elevator-bg.png" style="height: 500px;">
+            <svg @click="currentMenu.close()" width="15" height="15" viewBox="0 0 35 35" style="position: absolute; top: 10px; right: 10px; cursor: pointer;">
+                <path d="M21.4,17.5l13-13.1A1.6,1.6,0,0,0,35,3.1a1.8,1.8,0,0,0-.6-1.4L33.3.6A1.8,1.8,0,0,0,31.9,0a1.6,1.6,0,0,0-1.3.6l-13.1,13L4.4.6A1.6,1.6,0,0,0,3.1,0,1.8,1.8,0,0,0,1.7.6L.6,1.7a1.8,1.8,0,0,0,0,2.7l13,13.1L.6,30.6A1.6,1.6,0,0,0,0,31.9a1.8,1.8,0,0,0,.6,1.4l1.1,1.1a1.8,1.8,0,0,0,1.4.6,1.6,1.6,0,0,0,1.3-.6l13.1-13,13.1,13a1.6,1.6,0,0,0,1.3.6h0a1.8,1.8,0,0,0,1.4-.6l1.1-1.1a1.8,1.8,0,0,0,.6-1.4,1.6,1.6,0,0,0-.6-1.3Z" fill="gray"/>
+            </svg>
+            <div class="d-flex center" style="position: absolute; top: 60px; left: 52px; height: 288px; width: 366px;">
+                <div class="apartment-elevator-text">{{ currentFloor }}</div>
+            </div>
+            <div class="d-flex center" style="position: absolute; top: 350px; left: 52px; height: 120px; width: 366px;">
+                <button v-if="hasGarage" @click="send(-2)" class="apartment-elevator-button apartment-elevator-button-text" style="border-radius: 15px;">P</button>
+                <button @click="send(currentFloor)" class="apartment-elevator-button" :style="{ marginLeft: hasGarage ? '25px' : '0', borderRadius: '15px' }">
+                    <svg class="pe-none" width="20" height="40" viewBox="0 0 45 109">
+                        <g>
+                            <path d="M21.6.4l-.2.2L.5,24a2.2,2.2,0,0,0-.1,2.7,2.7,2.7,0,0,0,1.2.6h11V45.6c0,1.1.3,2.4,1.1,2.4H31.3a2.7,2.7,0,0,0,2.2-2.4V27.3h9.9A2,2,0,0,0,45,26.1v-.7a1.7,1.7,0,0,0-.6-1.4L23.6.6A1.3,1.3,0,0,0,21.6.4Z" fill="#fff"/>
+                            <path d="M23.6,108.4,44.4,85a2,2,0,0,0,.6-1.4v-.8a1.9,1.9,0,0,0-1.6-1.1H33.5V63.4A2.5,2.5,0,0,0,31.3,61H13.7c-.8,0-1.1,1.3-1.1,2.4V81.7H1.6a1.6,1.6,0,0,0-1.2.6A2.2,2.2,0,0,0,.5,85l20.9,23.4.2.2A1.3,1.3,0,0,0,23.6,108.4Z" fill="#fff"/>
+                        </g>
+                    </svg>
+                </button>
+                <button @click="send(-1)" class="apartment-elevator-button apartment-elevator-button-text" style="margin-left: 25px; border-radius: 15px;">
+                    <i style="font-size: 40px;" class="fas fa-sign-out-alt pe-none"></i>
+                </button>
+            </div>
+            <div class="d-flex column" style="position: absolute; top: 60px; left: 463px; width: 366px;">
+                <div class="d-flex flex-1" style="justify-content: space-evenly;">
+                    <button @click="add(1)" class="apartment-elevator-button apartment-elevator-button-text">1</button>
+                    <button @click="add(2)" class="apartment-elevator-button apartment-elevator-button-text">2</button>
+                    <button @click="add(3)" class="apartment-elevator-button apartment-elevator-button-text">3</button>
+                </div>
+                <div class="d-flex flex-1 mt-20" style="justify-content: space-evenly;">
+                    <button @click="add(4)" class="apartment-elevator-button apartment-elevator-button-text">4</button>
+                    <button @click="add(5)" class="apartment-elevator-button apartment-elevator-button-text">5</button>
+                    <button @click="add(6)" class="apartment-elevator-button apartment-elevator-button-text">6</button>
+                </div>
+                <div class="d-flex flex-1 mt-20" style="justify-content: space-evenly;">
+                    <button @click="add(7)" class="apartment-elevator-button apartment-elevator-button-text">7</button>
+                    <button @click="add(8)" class="apartment-elevator-button apartment-elevator-button-text">8</button>
+                    <button @click="add(9)" class="apartment-elevator-button apartment-elevator-button-text">9</button>
+                </div>
+                <div class="d-flex flex-1 mt-20" style="justify-content: space-evenly;">
+                    <button @click="add(0)" class="apartment-elevator-button apartment-elevator-button-text">0</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

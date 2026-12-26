@@ -1,0 +1,148 @@
+<div id="furniture_placement">
+    <template>
+        <style>
+            #furniture_placement .furniture-item {
+                position: relative;
+                display: inline-block;
+                padding: 10px;
+                background: rgba(18, 23, 34, 0.76);
+                border-radius: 10px;
+                margin-left: 10px;
+                vertical-align: top;
+            }
+            #furniture_placement .furniture-item:first-child {
+                margin-left: 0;
+            }
+            #furniture_placement .furniture-item:hover:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                background: rgba(26, 31, 43, 0.76);
+                border-radius: 9px;
+                z-index: 1;
+            }
+            #furniture_placement .furniture-item-name {
+                position: absolute;
+                width: 90%;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                text-align: center;
+                word-break: break-word;
+                white-space: pre-wrap;
+                z-index: 2;
+            }
+            #furniture_placement .furniture-item-buttons {
+                display: none;
+                position: absolute;
+                width: 90%;
+                height: 80%;
+                top: 10%;
+                left: 50%;
+                transform: translateX(-50%);
+                text-align: center;
+                flex-direction: column;
+                z-index: 3;
+            }
+            #furniture_placement .furniture-item:hover .furniture-item-name {
+                display: none;
+            }
+            #furniture_placement .furniture-item:hover .furniture-item-buttons {
+                display: flex;
+            }
+            #furniture_placement .furniture-item img {
+                width: 144px;
+                height: 144px;
+                object-fit: contain;
+                display: block;
+                pointer-events: none;
+            }
+            #furniture_placement .furniture-bar {
+                position: absolute;
+                bottom: 20px;
+                right: 20px;
+                width: 1046px;
+                max-width: calc(100vw - 40px);
+                height: 188px;
+                background: rgba(29, 45, 69, 0.53);
+                border-radius: 14px;
+                padding: 15px 14px;
+            }
+            #furniture_placement .furniture-scroll {
+                padding-right: 0;
+                max-width: 1000px;
+                white-space: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            #furniture_placement .furniture-scroll::-webkit-scrollbar {
+                height: 4px;
+            }
+            #furniture_placement .furniture-scroll::-webkit-scrollbar-thumb {
+                background: rgba(173, 188, 240, 0.35);
+                border-radius: 4px;
+            }
+            #furniture_placement .furniture-empty {
+                width: 100%;
+                height: 144px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+
+        <div v-if="loaded" v-show="!hideMenu" class="d-flex center-align furniture-bar">
+            <svg @click="scroll(-80)" width="25" height="26" viewBox="0 0 25 26" style="cursor:pointer;flex-shrink:0;">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M16.8997 23.0003C16.6181 23.0003 16.3365 22.8914 16.122 22.6747L7.32207 13.7858C6.89197 13.3514 6.89197 12.6492 7.32207 12.2147L16.122 3.32583C16.5521 2.89139 17.2473 2.89139 17.6774 3.32583C18.1075 3.76028 18.1075 4.4625 17.6774 4.89694L9.65516 13.0003L17.6774 21.1036C18.1075 21.538 18.1075 22.2403 17.6774 22.6747C17.4629 22.8914 17.1813 23.0003 16.8997 23.0003Z" fill="white"/>
+            </svg>
+            <div class="flex-1">
+                <div v-if="!items.length" class="furniture-empty">
+                    <div class="yk-text s-14 w-5" style="color:#ADBCF0;">Мебели нет. Купите её в мебельном магазине.</div>
+                </div>
+                <div v-else class="furniture-scroll" id="furnitureScrollMenu">
+                    <div v-for="(i, iIndex) in items" :key="i.id" class="furniture-item">
+                        <img :src="imageUrl(i)" :data-model="i.hashName || i.model" @error="onItemImageError($event, i)">
+                        <div class="furniture-item-name">
+                            <div class="yk-text s-12 w-6 upper">{{ i.name }}</div>
+                        </div>
+                        <div v-if="i.isSet" class="furniture-item-buttons">
+                            <button @click.stop="useAction(i, 2)" class="yk-btn p-5-15 orange s-12">ПЕРЕМЕСТИТЬ</button>
+                            <button @click.stop="findObject(i)" class="yk-btn p-5-15 purple s-12 mt-5">НАЙТИ</button>
+                            <button @click.stop="useAction(i, 1)" class="yk-btn p-5-15 red s-12 mt-auto">УБРАТЬ</button>
+                        </div>
+                        <div v-else class="furniture-item-buttons">
+                            <button @click.stop="useAction(i, 1)" class="yk-btn p-5-15 orange s-12">ПОСТАВИТЬ</button>
+                            <button v-if="sellPrice(i) > 0" @click.stop="useAction(i, 0)" class="yk-btn p-5-15 red s-12 mt-auto">{{ sellPrice(i) }}$</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <svg @click="scroll(+80)" width="25" height="26" viewBox="0 0 25 26" style="cursor:pointer;flex-shrink:0;">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.10027 23.0003C8.38187 23.0003 8.66347 22.8914 8.87797 22.6747L17.6779 13.7858C18.108 13.3514 18.108 12.6492 17.6779 12.2147L8.87797 3.32583C8.44787 2.89139 7.75267 2.89139 7.32257 3.32583C6.89248 3.76028 6.89248 4.4625 7.32257 4.89694L15.3448 13.0003L7.32257 21.1036C6.89248 21.538 6.89248 22.2403 7.32257 22.6747C7.53707 22.8914 7.81867 23.0003 8.10027 23.0003Z" fill="white"/>
+            </svg>
+
+            <div style="position: absolute; top: -32px; right: 20px; background: linear-gradient(270deg, rgba(21, 27, 41, 0.54) 0%, rgba(28, 42, 63, 0.54) 100%); border-radius: 4px 4px 0 0; padding: 8px 11px; cursor:pointer;" @click="currentMenu.close()">
+                <div class="yk-text s-13 w-6"><span style="color: #ADBCF0;">ЗАКРЫТЬ</span> (ESC)</div>
+            </div>
+            <div v-if="items.length" style="position: absolute; top: -32px; right: 155px; background: rgba(216, 37, 101, 0.4); border-radius: 4px 4px 0 0; padding: 8px 11px; cursor:pointer;" @click="clearAllObjectConfirm = true">
+                <div class="yk-text s-13 w-6">УБРАТЬ ВСЕ</div>
+            </div>
+        </div>
+
+        <div v-if="loaded && clearAllObjectConfirm" class="content-block center">
+            <div class="yk-block">
+                <div class="yk-content d-flex column center" style="padding: 20px 20px 40px 20px; width: 420px;">
+                    <div class="yk-text w-7 s-18 text-center">УБРАТЬ ВСЮ МЕБЕЛЬ ?</div>
+                    <div class="yk-text w-4 s-13 text-center mt-10" style="color:#ADBCF0;">Установленная мебель вернётся на склад. Продажа не выполняется.</div>
+                </div>
+                <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); text-align: center;">
+                    <button @click="clearAllObjectConfirm = false; clearAllObject();" class="yk-btn s-15 p-10-15 green" style="width: 150px;">Убрать</button>
+                    <button @click="clearAllObjectConfirm = false;" class="yk-btn s-15 p-10-15 purple" style="width: 150px;">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

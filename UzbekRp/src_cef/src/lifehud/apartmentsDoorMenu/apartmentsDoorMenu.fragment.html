@@ -1,0 +1,131 @@
+<style>
+#apartmentsDoorMenuWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+#apartmentsDoorMenuWrapper.apartment-door-open {
+    display: flex;
+    pointer-events: auto;
+}
+#apartmentsDoorMenu .apartment-door-dialog-root {
+    display: inline-block;
+    position: relative;
+    font-family: Montserrat, sans-serif;
+}
+#apartmentsDoorMenu .apartment-door-dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 15px 30px 30px;
+    text-align: center;
+    min-width: 380px;
+    max-width: 520px;
+}
+#apartmentsDoorMenu .apartment-door-dialog-header {
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    color: #6779A5;
+    text-transform: uppercase;
+}
+#apartmentsDoorMenu .apartment-door-dialog-body {
+    margin-top: 10px;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #fff;
+    text-align: left;
+}
+#apartmentsDoorMenu .apartment-door-line { margin-top: 8px; }
+#apartmentsDoorMenu .apartment-door-line:first-child { margin-top: 0; }
+#apartmentsDoorMenu .apartment-door-label { color: #6B7CA4; }
+#apartmentsDoorMenu .apartment-door-value { color: #fff; }
+#apartmentsDoorMenu .apartment-door-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+#apartmentsDoorMenu .apartment-door-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    padding: 12px 30px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+#apartmentsDoorMenu .apartment-door-btn.green {
+    background: linear-gradient(270deg, #00CE3A 0%, #BDFF00 100%);
+    text-shadow: 0 1px 2px rgba(0, 103, 47, 0.46);
+}
+#apartmentsDoorMenu .apartment-door-btn.purple {
+    background: linear-gradient(270deg, #4B21D9 0%, #A64DFF 100%);
+}
+#apartmentsDoorMenu .apartment-door-btn.default {
+    background: linear-gradient(270deg, #374976 0%, #556D91 100%);
+}
+</style>
+<div id="apartmentsDoorMenu">
+    <template>
+        <div class="apartment-door-dialog-root">
+            <div class="apartment-door-dialog-content">
+                <div class="apartment-door-dialog-header">{{ headerText }}</div>
+                <div class="apartment-door-dialog-body">
+                    <div class="apartment-door-line">
+                        <span class="apartment-door-label">Тип: </span>
+                        <span class="apartment-door-value">{{ type }}</span>
+                    </div>
+                    <div class="apartment-door-line">
+                        <span class="apartment-door-label">Парковочных мест: </span>
+                        <span class="apartment-door-value">{{ parkingSlots }} (базово {{ parkingBase }})</span>
+                    </div>
+                    <div class="apartment-door-line">
+                        <span class="apartment-door-label">Можно поселить людей: </span>
+                        <span class="apartment-door-value">{{ maxResidents }}</span>
+                    </div>
+                    <div v-if="showPrice" class="apartment-door-line">
+                        <span class="apartment-door-label">Цена: </span>
+                        <span class="apartment-door-value">{{ formatMoney(price) }}$</span>
+                    </div>
+                    <div class="apartment-door-line">
+                        <span class="apartment-door-label">Налог: </span>
+                        <span class="apartment-door-value">{{ formatMoney(tax) }}$</span>
+                    </div>
+                    <div class="apartment-door-line">
+                        <span class="apartment-door-label">Владелец: </span>
+                        <span class="apartment-door-value">{{ owner }}</span>
+                    </div>
+                    <div v-if="residents.length" class="apartment-door-line">
+                        <span class="apartment-door-label">Проживают:</span><br>
+                        <span class="apartment-door-value" v-html="residents.join('<br>')"></span>
+                    </div>
+                </div>
+                <div class="apartment-door-buttons">
+                    <button
+                        v-for="(label, index) in buttons"
+                        :key="index"
+                        type="button"
+                        class="apartment-door-btn"
+                        :class="buttonClass(index)"
+                        @click="onButton(index)"
+                    >{{ label }}</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

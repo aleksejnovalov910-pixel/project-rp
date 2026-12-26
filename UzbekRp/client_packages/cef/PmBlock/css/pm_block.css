@@ -1,0 +1,85 @@
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+#pm_blockApp[v-cloak] {
+    display: none;
+}
+
+.pm_block-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: all;
+}
+
+.pm_block-card {
+    width: min(680px, calc(100vw - 48px));
+    padding: 32px 40px 36px;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.pm_block-title {
+    font-family: Montserrat, sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #6779A5;
+    margin-bottom: 22px;
+}
+
+.pm_block-text {
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #ffffff;
+    text-align: center;
+    word-wrap: break-word;
+}
+
+.pm_block-text .pm_block-admin {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.pm_block-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 28px;
+    border: none;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    padding: 8px 28px;
+    min-width: 120px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+    border-radius: 4px;
+    background: linear-gradient(270deg, #8f38d8 0%, #3d2ed4 100%);
+    opacity: 0.92;
+    transition: opacity 0.15s ease;
+}
+
+.pm_block-btn:hover {
+    opacity: 1;
+}

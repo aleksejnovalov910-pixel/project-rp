@@ -1,0 +1,51 @@
+#bankWrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 195;
+    pointer-events: none;
+}
+
+#bankWrapper.bank-open {
+    pointer-events: auto;
+}
+
+#pedMenu-block {
+    position: absolute;
+    left: 50%;
+    bottom: 70px;
+    transform: translateX(-50%);
+    padding: 20px;
+    width: 50%;
+    max-width: 800px;
+    overflow-x: visible;
+    overflow-y: auto;
+}
+
+.pedMenu-ansButton {
+    display: inline-flex;
+    background: rgba(150, 172, 215, 0.32);
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    margin: 5px;
+    flex: 1 0 auto;
+    cursor: pointer;
+}
+
+.pedMenu-ansButton:hover {
+    background: rgba(99, 118, 154, 0.32);
+}
+
+#pedMenu-scrol::-webkit-scrollbar-track {
+    background: rgba(47, 56, 74, 0.32);
+}
+
+#pedMenu-scrol::-webkit-scrollbar-thumb {
+    background: rgba(150, 172, 215, 0.32);
+}
+
+.pedMenu-text-shadow {
+    text-shadow: 0 0 16px rgba(0, 0, 0, 0.78);
+}

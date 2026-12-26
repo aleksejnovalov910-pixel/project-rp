@@ -1,0 +1,33 @@
+FamilyCreate — автономное меню регистрации организации
+
+Подключение в клиенте:
+  require("./FamilyCreate/clientFamilyCreate.js");
+
+Сервер открывает меню:
+  player.call("client_menu_familyCreate", JSON.stringify({
+    name: "",
+    priceDp: 2000,
+    priceCash: 800000
+  }));
+
+Подтверждение с клиента:
+  server_playerFamily_create([name, payType])
+  payType: 0 — DP, 1 — $
+
+Отмена с сервера:
+  player.call("client_menu_cancelFamilyCreate");
+
+События UI -> клиент:
+  client_familyCreate_taskClose
+
+Файлы:
+  index.html           — CEF интерфейс
+  familyCreate.js      — Vue логика меню
+  clientFamilyCreate.js — открытие/закрытие + курсор
+  mockData.js          — тестовые данные
+  UI/                  — style.css + script.js (MenuManager)
+  lib/                 — css, js, fonts (полная копия из Lib + Menu/UI)
+
+Тест UI в браузере: открыть FamilyCreate/index.html двойным кликом (Chrome/Edge).
+  Все ресурсы локально в FamilyCreate/, без ../../Lib и ../../Menu.
+  В RAGE: package://FamilyCreate/...

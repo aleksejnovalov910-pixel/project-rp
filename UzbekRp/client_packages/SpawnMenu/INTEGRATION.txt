@@ -1,0 +1,37 @@
+SpawnMenu — автономный модуль выбора спавна
+
+Подключение в клиенте:
+  require("./SpawnMenu/clientSpawnMenu.js");
+
+Сервер открывает меню:
+  player.call("client_menu_selectSpawn", JSON.stringify(spawnList));
+
+Формат spawnList (массив):
+  [spawnIndex, type, coordsForShow, coordsForSpawn, needCameraIn]
+
+  type: "def" | "last" | "house" | "apt" | "pfHouse" | "f%НазваниеФракции"
+  coordsForShow: [x, y, z, heading]
+  coordsForSpawn: [x, y, z, heading]
+  needCameraIn: true — анимация входа в интерьер, false — fade + телепорт
+
+Подтверждение с клиента:
+  server_player_selectSpawn([spawnIndex, spawnSubIndex])
+
+Отмена:
+  player.call("client_menu_cancelSpawn");
+
+События UI -> клиент:
+  __client_spawnMenu_moveCameraTo(x, y, z)
+  __client_spawnMenu_freeCamera(needCameraIn, x, y, z)
+
+Файлы:
+  index.html       — CEF интерфейс
+  spawnMenu.js     — Vue логика меню
+  clientSpawnMenu.js — камера + открытие/закрытие
+  mockData.js      — тестовые данные
+  UI/              — MenuManager + стили
+  lib/             — vue, jquery, rpc, serverAPI
+
+Тест UI в браузере: открыть SpawnMenu/index.html двойным кликом (Chrome/Edge).
+  В браузере пути подставляются автоматически, меню откроется с mockData.js.
+  В RAGE используются package://SpawnMenu/... пути.

@@ -1,0 +1,13 @@
+'use strict';
+(()=>{
+const R=PhoneRuntime;let available=null;
+function applyIcons(){for(const a of PHONE_APPS){const b=document.querySelector('[data-app="'+a.id+'"]');if(b)b.hidden=!!(available&&!available.has(a.id));}}
+const conditional=new Set();
+function applyAvailability(){const list=R.read('availableApps',null);available=Array.isArray(list)?new Set(list):R.game?new Set(PHONE_APPS.filter(a=>!conditional.has(a.id)).map(a=>a.id)):null;applyIcons();}
+function applyDarkVito(){const on=!!R.read('cyberlizard',{}).enabled;const b=document.querySelector('[data-app="5vito"]');if(!b)return;const label=on?'DARKVITO':'5VITO';b.classList.toggle('darkvito',on);b.title=label;b.setAttribute('aria-label',label);const t=b.querySelector('.app-label');if(t)t.textContent=label;const s=b.querySelector('.sprite');const app=PHONE_APPS.find(a=>a.id==='5vito');if(!s||!app)return;if(on){s.style.backgroundImage="url('assets/icons/darkvito.svg')";s.style.backgroundPosition='center';s.style.backgroundSize='42px 42px';}else{s.style.backgroundImage='';s.style.backgroundPosition='center';s.style.backgroundSize='42px 42px';}}
+let lastMarket=null;R.subscribe(()=>{applyAvailability();applyDarkVito();const market=R.read("market",null);if(market&&market!==lastMarket){lastMarket=market;phoneMarket.setData(market);}});applyAvailability();applyDarkVito();const launch=phoneUI.launch;phoneUI.launch=id=>{if(available&&!available.has(id))return false;return launch(id);};
+document.querySelector('#launcher').addEventListener('click',e=>{const id=e.target.closest('[data-app]')?.dataset.app;if(id&&available&&!available.has(id)){e.preventDefault();e.stopImmediatePropagation();}},true);
+const open=phoneUI.open;phoneUI.open=state=>{open(state);applyAvailability();};
+if(!R.game){const guide=document.createElement('div');guide.className='preview-tools';const text=document.createElement('p');text.textContent='Телефон · предпросмотр. Серверные операции не выполняются.';const s=document.createElement('select');const start=document.createElement('option');start.textContent='Главный экран';start.value='';s.append(start);PHONE_APPS.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.label.replace('\n',' ');s.append(o);});s.onchange=()=>s.value?phoneUI.launch(s.value):phoneUI.home();const a=document.createElement('a');a.href='references.html';a.textContent='Скриншоты для сравнения';guide.append(text,s,a);document.body.append(guide);const initial=new URLSearchParams(location.search).get('app');if(initial)phoneUI.launch(initial);}else mp.trigger('phone:ready');
+})();
+if(new URLSearchParams(location.search).get('compare')==='1')document.querySelector('.preview-tools')?.remove();

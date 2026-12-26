@@ -1,0 +1,16 @@
+{
+  "OtherList": [
+    {
+      "Name": "WebSiteBD",
+      "Server": "127.0.0.1",
+      "DataBase": "next",
+      "User": "root",
+      "Password": "root"
+    }
+  ],
+  "Name": "MainDB",
+  "Server": "127.0.0.1",
+  "DataBase": "next",
+  "User": "root",
+  "Password": "root"
+}

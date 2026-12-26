@@ -1,0 +1,117 @@
+<style>
+#apartmentMenu-infoList {
+    list-style: none;
+    margin: 0;
+    margin-top: 20px;
+    padding: 0;
+    width: 60%;
+}
+#apartmentMenu-infoList > li {
+    display: flex;
+    padding: 5px;
+    font-family: 'Geometria Regular';
+    font-size: 18px;
+    color: #747a81;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#apartmentMenu-infoList > li .value {
+    margin-left: auto;
+    color: #ffffff;
+}
+</style>
+<div id="apartmentsMenu">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 700px;">
+                <div class="yk-tab-block-h">
+                    <button @click="tab = 0" class="yk-tab-button" :class="{'active': tab === 0}">
+                        <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.3832 0 0 5.38327 0 12.0001C0 18.6169 5.3832 24 12 24C18.6168 24 24 18.6169 24 12.0001C24 5.38327 18.6168 0 12 0ZM12 21.8182C6.58618 21.8182 2.18182 17.4138 2.18182 12.0001C2.18182 6.58633 6.58618 2.18182 12 2.18182C17.4138 2.18182 21.8182 6.58633 21.8182 12.0001C21.8182 17.4138 17.4137 21.8182 12 21.8182ZM11.9999 5.09092C11.198 5.09092 10.5456 5.74372 10.5456 6.54612C10.5456 7.3478 11.198 8.00002 11.9999 8.00002C12.8018 8.00002 13.4541 7.3478 13.4541 6.54612C13.4541 5.74372 12.8018 5.09092 11.9999 5.09092ZM10.9091 11.2727C10.9091 10.6702 11.3975 10.1818 12 10.1818C12.6024 10.1818 13.0909 10.6702 13.0909 11.2727V17.8182C13.0909 18.4206 12.6024 18.9091 12 18.9091C11.3975 18.9091 10.9091 18.4206 10.9091 17.8182V11.2727Z"/>
+                        </svg>
+                        <span class="yk-tab-button-text">ИНФОРМАЦИЯ</span>
+                    </button>
+                    <button @click="tab = 1" class="yk-tab-button" :class="{'active': tab === 1}">
+                        <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M23.0139 5.00645H4.24886L3.96992 1.89901C3.9243 1.39084 3.49841 1.00146 2.98823 1.00146H0.98564C0.441285 1.00146 0 1.44275 0 1.9871C0 2.53146 0.441285 2.97274 0.98564 2.97274H2.08712C2.68906 9.67894 1.13335 -7.6541 3.22074 15.6025C3.30119 16.5128 3.79302 17.5005 4.6403 18.1717C3.1127 20.1225 4.50846 22.9985 6.99335 22.9985C9.05578 22.9985 10.5104 20.9415 9.80317 18.9933H15.1977C14.4913 20.939 15.9429 22.9985 18.0075 22.9985C19.6553 22.9985 20.9958 21.6579 20.9958 20.0102C20.9958 18.3625 19.6553 17.022 18.0075 17.022H7.00001C6.2513 17.022 5.59886 16.5703 5.31725 15.9122L21.0691 14.9864C21.4991 14.9612 21.8629 14.6595 21.9675 14.2416L23.9702 6.23113C24.1255 5.60999 23.6553 5.00645 23.0139 5.00645ZM6.99335 21.0272C6.43266 21.0272 5.97645 20.571 5.97645 20.0102C5.97645 19.4495 6.43266 18.9933 6.99335 18.9933C7.55408 18.9933 8.01029 19.4495 8.01029 20.0102C8.01029 20.571 7.55408 21.0272 6.99335 21.0272ZM18.0075 21.0272C17.4468 21.0272 16.9906 20.571 16.9906 20.0102C16.9906 19.4495 17.4468 18.9933 18.0075 18.9933C18.5682 18.9933 19.0244 19.4495 19.0244 20.0102C19.0244 20.571 18.5682 21.0272 18.0075 21.0272ZM20.2306 13.061L5.05192 13.9531L4.4258 6.97768H21.7516L20.2306 13.061Z"/>
+                        </svg>
+                        <span class="yk-tab-button-text">РЕМОНТ</span>
+                    </button>
+                    <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14" style="cursor: pointer;">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div v-if="tab === 0" class="yk-block w-100 mt-20" style="height: 380px; position: relative; overflow: visible;">
+                <div class="yk-content d-flex column center" style="padding: 30px 30px 60px 30px;">
+                    <div class="d-flex center-align">
+                        <svg width="42" height="42" viewBox="0 0 42 42">
+                            <path d="M40.9501 18.186C40.9488 18.185 40.9478 18.1837 40.9469 18.1828L23.8141 1.05071C23.0839 0.320115 22.113 -0.0820312 21.0802 -0.0820312C20.0474 -0.0820312 19.0765 0.320115 18.3459 1.05071L1.22218 18.1741C1.21641 18.1799 1.21033 18.186 1.20488 18.1917C-0.294757 19.7 -0.292194 22.1472 1.21225 23.6516C1.89958 24.3393 2.80706 24.7373 3.77765 24.7793C3.81739 24.7831 3.85712 24.785 3.89718 24.785H4.5797V37.3929C4.5797 39.8881 6.60998 41.9181 9.10521 41.9181H15.8081C16.4877 41.9181 17.0385 41.3669 17.0385 40.6876V30.8028C17.0385 29.6643 17.9649 28.7382 19.1034 28.7382H23.057C24.1955 28.7382 25.1215 29.6643 25.1215 30.8028V40.6876C25.1215 41.3669 25.6723 41.9181 26.352 41.9181H33.0549C35.5504 41.9181 37.5804 39.8881 37.5804 37.3929V24.785H38.2135C39.246 24.785 40.2169 24.3829 40.9478 23.652C42.4539 22.1453 42.4545 19.6936 40.9501 18.186Z" fill="url(#houseMenu_houseIco_gradient)"/>
+                            <defs>
+                                <linearGradient id="houseMenu_houseIco_gradient" x1="21.08" y1="-0.0820313" x2="21.08" y2="41.9181" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFB800"/>
+                                    <stop offset="1" stop-color="#FF5C00"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="yk-text w-6 s-24 ml-10">{{ name }} #{{ index + 1 }}</div>
+                    </div>
+                    <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                        <div style="color: #6B7CA4">Класс</div>
+                        <div class="ml-auto">{{ type }}</div>
+                    </div>
+                    <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                        <div style="color: #6B7CA4">Деньги на счету</div>
+                        <div class="ml-auto">{{ bank }}$</div>
+                    </div>
+                    <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                        <div style="color: #6B7CA4">Стоимость</div>
+                        <div class="ml-auto">{{ price }}$</div>
+                    </div>
+                    <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                        <div style="color: #6B7CA4">Налог в час</div>
+                        <div class="ml-auto">{{ rent }}$</div>
+                    </div>
+                    <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                        <div style="color: #6B7CA4">Налог в день</div>
+                        <div class="ml-auto">{{ rent * 24 }}$</div>
+                    </div>
+                </div>
+                <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); text-align: center; z-index: 5; pointer-events: auto;">
+                    <button type="button" @click.stop="toggleDoor()" class="yk-btn s-15 p-10-15" :class="{'red': !lock, 'green': lock}" style="width: 150px;">{{ !lock ? 'Закрыть' : 'Открыть'}}</button>
+                    <button type="button" @click.stop="startFurnitureMenu()" class="yk-btn s-15 p-10-15 purple" style="width: 150px;">Мебель</button>
+                    <button type="button" @click.stop="toggleWarehouse()" class="yk-btn s-15 p-10-15" :class="{'red': !warehouseLock, 'green': warehouseLock}" style="width: 150px;">
+                        {{ !warehouseLock ? 'Закрыть шкаф' : 'Открыть шкаф'}}
+                    </button>
+                    <button type="button" @click.stop="sellToGov()" class="yk-btn s-15 p-10-15 orange" style="width: 150px;">Продать</button>
+                </div>
+            </div>
+
+            <div v-if="tab === 1" class="yk-block w-100 mt-20" style="height: 380px;">
+                <div class="yk-content d-flex" style="padding: 30px;">
+                    <div class="yk-scroll w-100" style="height: 320px;">
+                        <div v-for="(type, tIndex) in subTypeList" :key="type.id" class="list-mt-10">
+                            <div @click="selectedSubType = tIndex"
+                                style="min-height: 120px; width: 100%; position: relative; background-size: cover; background-position: center; background-repeat: no-repeat; cursor: pointer; border-radius: 8px; overflow: hidden;"
+                                :style="{
+                                    'background-image': type.image ? 'url(https://files.gta5rp.com/Apartments/' + type.image + ')' : 'linear-gradient(135deg, #26364d 0%, #121720 100%)',
+                                    'border': selectedSubType === tIndex ? '2px solid #ff7800' : '2px solid rgba(255,255,255,.08)'
+                                }">
+                                <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,23,32,.88), rgba(18,23,32,.25));"></div>
+                                <div style="position: relative; z-index: 1; padding: 20px;">
+                                    <div class="yk-text w-6 s-20">{{ type.name }}</div>
+                                    <div class="yk-text w-5 s-14 mt-10" style="color: #9CA9BD;">
+                                        {{ type.current ? 'Установлено сейчас' : ('Стоимость: ' + type.price + ' $') }}
+                                    </div>
+                                </div>
+                                <button v-if="selectedSubType === tIndex" @click.stop="!type.current && buyType(type.id)" class="yk-btn green s-15" :class="{'disabled': type.current}" style="position: absolute; right: 20px; bottom: 20px; z-index: 2;">
+                                    {{ type.current ? 'Текущая' : ('Ремонт ' + type.price + ' $') }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Управление помещением</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar">
+        <label for="preview-room">Помещение</label>
+        <select id="preview-room">
+            <option value="warehouse">Склад</option>
+            <option value="greenhouse">Теплица</option>
+            <option value="laboratory">Лаборатория</option>
+        </select>
+        <label for="preview-faction">Фракция</label>
+        <select id="preview-faction">
+            <option value="none">Без фракции</option>
+            <option value="gov">Госслужащий</option>
+            <option value="gang">Банда</option>
+            <option value="mafia">Мафия</option>
+        </select>
+        <a href="index.html">К покупке</a>
+    </div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="manage-mode buttons-vertical-mode">
+                <div id="dialog-header"></div>
+                <div id="dialog-content-area"></div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn green" id="btn-enter">Войти</button>
+                    <button type="button" class="yk-btn purple list-mt-10" id="btn-pay">Оплатить</button>
+                    <button type="button" class="yk-btn orange list-mt-10" id="btn-upgrades">Улучшения</button>
+                    <button type="button" class="yk-btn list-mt-10" id="btn-cancel-rent">Отказаться от аренды</button>
+                    <button type="button" class="yk-btn list-mt-10" id="btn-close">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var state = RoomRent.getRoomState();
+            document.getElementById('dialog-header').textContent = RoomRent.getLocationTitle();
+            RoomRent.renderManageInfo(document.getElementById('dialog-content-area'), state);
+
+            document.getElementById('btn-enter').addEventListener('click', function () {
+                RoomRent.enterRoom(state);
+            });
+
+            document.getElementById('btn-pay').addEventListener('click', function () {
+                window.location.href = RoomRent.buildPayUrl(state);
+            });
+
+            document.getElementById('btn-upgrades').addEventListener('click', function () {
+                window.location.href = RoomRent.buildUpgradesUrl(state);
+            });
+
+            document.getElementById('btn-cancel-rent').addEventListener('click', function () {
+                RoomRent.cancelRent(state);
+            });
+
+            document.getElementById('btn-close').addEventListener('click', RoomRent.closeMenu);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    RoomRent.closeMenu();
+                }
+            });
+
+            RoomRent.initPreviewBar();
+        })();
+    </script>
+</body>
+</html>

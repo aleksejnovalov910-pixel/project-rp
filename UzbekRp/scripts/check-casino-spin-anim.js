@@ -1,0 +1,26 @@
+// Smoke: case spin via rAF + left (RAGE CEF ignores CSS transitions and often scrollLeft).
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+const root = path.join(__dirname, "..");
+const fix = fs.readFileSync(path.join(root, "client_packages/interface/lifehud/CasinoMenu/rouletteFix.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "client_packages/interface/lifehud/CasinoMenu/roulette.html"), "utf8");
+const donate = fs.readFileSync(path.join(root, "src_cef/src/popups/roulette/index.svelte"), "utf8");
+const donateCss = fs.readFileSync(path.join(root, "src_cef/src/popups/roulette/main.sass"), "utf8");
+assert.ok(fix.includes("spinToWinner"), "must use spinToWinner");
+assert.ok(fix.includes("animateReel"), "must use animateReel");
+assert.ok(fix.includes("requestAnimationFrame"), "must drive casino reel with rAF");
+assert.ok(fix.includes('el.style.left = (-x) + "px"'), "must paint casino reel via left");
+assert.ok(!fix.includes("scrollLeft"), "must not rely on scrollLeft");
+assert.ok(fix.includes("SPIN_MS"), "must have spin duration");
+assert.ok(fix.includes("FAST_SPIN_MS"), "instant must still animate");
+assert.ok(!fix.includes("startPreSpin"), "infinite preSpin must stay gone");
+assert.ok(fix.includes("playTick"), "must tick like stock reel");
+assert.ok(fix.includes("bindSpinButtons") || fix.includes("__casinoReelClickPatched"), "must bind spin buttons");
+assert.ok(!/#rouletteWrapper\s*\{[^}]*transform:\s*translateX/s.test(html), "rouletteWrapper must not use transform");
+assert.ok(/rouletteFix\.js\?v=67/.test(html), "cache-bust fix script");
+assert.ok(donate.includes("requestAnimationFrame"), "donate cases must use rAF");
+assert.ok(donate.includes("el.style.left"), "donate cases must paint via left");
+assert.ok(!/view\.scrollLeft/.test(donate), "donate cases must not paint via scrollLeft");
+assert.ok(!donateCss.includes("transform: none !important"), "donate CSS must not block left/transform");
+console.log("OK rAF+left case spin");

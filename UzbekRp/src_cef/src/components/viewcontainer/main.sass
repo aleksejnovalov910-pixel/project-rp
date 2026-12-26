@@ -1,0 +1,33 @@
+#viewcontainer
+    position: fixed
+    width: 100%
+    height: 100%
+    left: 0
+    top: 0
+    pointer-events: none
+    filter: blur(1px)
+    z-index: 0
+    overflow: hidden
+
+    &.active
+        pointer-events: auto
+        filter: blur(0px)
+        z-index: 1
+
+    &.front
+        z-index: 10000000
+        overflow: visible
+        pointer-events: auto
+        filter: none
+        isolation: isolate
+
+        :global(> *)
+            pointer-events: auto
+
+        :global(#autoshop),
+        :global(#shop),
+        :global(.shop24),
+        :global(#shop24)
+            pointer-events: auto
+            position: relative
+            z-index: 1

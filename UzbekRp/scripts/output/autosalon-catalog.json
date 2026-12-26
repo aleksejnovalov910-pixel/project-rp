@@ -1,0 +1,3339 @@
+{
+  "salonCars": {
+    "moto": [
+      "Fixter",
+      "Cruiser",
+      "Scorcher",
+      "Bmx",
+      "tribike2",
+      "tribike",
+      "tribike3",
+      "Sanchez2",
+      "Enduro",
+      "Sanchez2",
+      "Sovereign",
+      "Bagger",
+      "PCJ",
+      "manchez",
+      "Nemesis",
+      "Lectro",
+      "Hexer",
+      "Hakuchou",
+      "manchez2",
+      "Ruffian",
+      "Esskey",
+      "BF400",
+      "CarbonRS",
+      "Daemon",
+      "Avarus",
+      "Vader",
+      "Wolfsbane",
+      "Zombiea",
+      "Daemon2",
+      "Zombiea",
+      "Bati",
+      "Diablous2",
+      "Double",
+      "Defiler",
+      "Bati2",
+      "Diablous",
+      "Cliffhanger",
+      "Blazer",
+      "Akuma",
+      "Ratbike",
+      "Blazer3",
+      "Vindicator",
+      "Verus",
+      "Thrust",
+      "Blazer4",
+      "Gargoyle",
+      "Deathbike",
+      "Nightblade",
+      "reever",
+      "shinobi",
+      "powersurge"
+    ],
+    "platinum": [
+      "Wolfsbane",
+      "bmwe38",
+      "speedtail",
+      "bmwe34",
+      "impreza18",
+      "ae86",
+      "cam08",
+      "evo6",
+      "camry",
+      "350z",
+      "sera",
+      "gsx18",
+      "yarisgr",
+      "evo9",
+      "e55",
+      "gtr33",
+      "p1",
+      "gtr34",
+      "camry70",
+      "cls08",
+      "w140",
+      "mustang65",
+      "bmwe70",
+      "demon20",
+      "m5e60",
+      "c63s12",
+      "zx10rr",
+      "m3g81",
+      "c63scoupe",
+      "c63scoupe",
+      "giulia",
+      "charger20",
+      "i8",
+      "p90d"
+    ],
+    "classic": [
+      "Tornado3",
+      "Tornado4",
+      "Voodoo2",
+      "Asea",
+      "Tampa",
+      "Stalion",
+      "Premier",
+      "RancherXL",
+      "Rhapsody",
+      "Tornado2",
+      "Vamos",
+      "Tulip",
+      "Emperor2",
+      "Emperor",
+      "Manana",
+      "Primo",
+      "Washington",
+      "Cavalcade",
+      "Hermes",
+      "Virgo",
+      "Manana",
+      "Cavalcade2",
+      "Vstr",
+      "Regina",
+      "Landstalker",
+      "Ingot",
+      "Warrener",
+      "Picador",
+      "Surge",
+      "Fugitive",
+      "Minivan",
+      "Stanier",
+      "Radi",
+      "Slamvan",
+      "Peyote",
+      "Retinue",
+      "Blade",
+      "Chino",
+      "Clique",
+      "Ellie",
+      "Dominator",
+      "Contender",
+      "Bison3",
+      "Bullet",
+      "Fmj",
+      "Blista",
+      "Virgo",
+      "rt3000",
+      "Jester",
+      "Jester2",
+      "Sugoi",
+      "Dilettante",
+      "Asterope",
+      "Intruder",
+      "Rebel",
+      "Futo",
+      "Sultan",
+      "Kuruma",
+      "SultanRS",
+      "previon",
+      "SultanRS",
+      "Glendale",
+      "Panto",
+      "Surano",
+      "Serrano",
+      "Dubsta",
+      "XLS",
+      "Dubsta2",
+      "sm722",
+      "Dynasty",
+      "Dukes",
+      "Prairie",
+      "Oracle2",
+      "Sentinel3",
+      "Oracle",
+      "Zion",
+      "Revolter",
+      "Sentinel2",
+      "Sc1",
+      "Gauntlet",
+      "Buffalo",
+      "Buffalo2",
+      "Gresley",
+      "Banshee",
+      "greenwood",
+      "Seminole",
+      "Bodhi2",
+      "Baller",
+      "Gallivanterballer2",
+      "Gallivanterballer2",
+      "Gallivanterballer2",
+      "Gallivanterballer2",
+      "Gallivanterballer2",
+      "Club",
+      "Weevil",
+      "Bifta",
+      "Carbonizzare",
+      "BestiaGTS",
+      "Stinger",
+      "Italigto",
+      "Turismor",
+      "Italigto",
+      "Cheetah",
+      "Visione",
+      "Gt500",
+      "Stingergt",
+      "Furia",
+      "Hellion",
+      "Savestra",
+      "euros",
+      "remus",
+      "zr350",
+      "Habanero",
+      "vectre",
+      "Cognoscenti",
+      "Windsor",
+      "Jubilee",
+      "Stafford",
+      "Imorgon",
+      "EntityXF",
+      "zeno",
+      "Tailgater",
+      "Rocoto",
+      "Omnis",
+      "iwagen",
+      "omnisegt",
+      "F620",
+      "Jackal",
+      "Lynx",
+      "Pariah",
+      "Penetrator",
+      "Xa21",
+      "Jugular",
+      "Locust",
+      "Dewbaucheemassacro2",
+      "Rapidgt",
+      "Seven70",
+      "Rapidgt",
+      "Felon",
+      "Novak",
+      "Komoda",
+      "cinquemila",
+      "corsita",
+      "FQ2",
+      "GP1",
+      "Italigtb",
+      "T20",
+      "Emerus",
+      "Torero",
+      "Infernus",
+      "Monroe",
+      "Toros",
+      "Reaper",
+      "Tempesta",
+      "Vacca",
+      "Zentorno",
+      "Zorrusso",
+      "Osiris",
+      "Brawler",
+      "Voltic",
+      "Cyclone",
+      "Penumbra",
+      "growler",
+      "Neon",
+      "astron",
+      "Coquette",
+      "Nero",
+      "Adder",
+      "Thrax",
+      "cypher"
+    ],
+    "water": [
+      "seashark",
+      "seashark3",
+      "dinghy",
+      "dinghy2",
+      "dinghy3",
+      "dinghy4",
+      "suntrap",
+      "jetmax",
+      "squalo",
+      "tropic",
+      "tropic2",
+      "speeder",
+      "speeder2",
+      "longfin",
+      "toro",
+      "toro2",
+      "marquis"
+    ]
+  },
+  "report": {
+    "moto": [
+      {
+        "doc": "Fixter",
+        "spawn": "Fixter",
+        "price": 4500
+      },
+      {
+        "doc": "Cruiser",
+        "spawn": "Cruiser",
+        "price": 5000
+      },
+      {
+        "doc": "Scorcher",
+        "spawn": "Scorcher",
+        "price": 5300
+      },
+      {
+        "doc": "BMX",
+        "spawn": "Bmx",
+        "price": 5500
+      },
+      {
+        "doc": "Whippet Race Bike",
+        "spawn": "tribike2",
+        "price": 5500
+      },
+      {
+        "doc": "Endurex Race Bike",
+        "spawn": "tribike",
+        "price": 5700
+      },
+      {
+        "doc": "Tri-Cycles Race Bike",
+        "spawn": "tribike3",
+        "price": 6500
+      },
+      {
+        "doc": "Maibatsu Sanchez",
+        "spawn": "Sanchez2",
+        "price": 14000
+      },
+      {
+        "doc": "Dinka Enduro",
+        "spawn": "Enduro",
+        "price": 16000
+      },
+      {
+        "doc": "Maibatsu Manchez",
+        "spawn": "Sanchez2",
+        "price": 21000
+      },
+      {
+        "doc": "Western Sovereign",
+        "spawn": "Sovereign",
+        "price": 21000
+      },
+      {
+        "doc": "Western Bagger",
+        "spawn": "Bagger",
+        "price": 22000
+      },
+      {
+        "doc": "Shitzu PCJ 600",
+        "spawn": "PCJ",
+        "price": 26000
+      },
+      {
+        "doc": "Maibatsu Manchez Scout",
+        "spawn": "manchez",
+        "price": 27000
+      },
+      {
+        "doc": "Principe Nemesis",
+        "spawn": "Nemesis",
+        "price": 29500
+      },
+      {
+        "doc": "Principe Lectro",
+        "spawn": "Lectro",
+        "price": 30000
+      },
+      {
+        "doc": "LCC Hexer",
+        "spawn": "Hexer",
+        "price": 35000
+      },
+      {
+        "doc": "Shitzu Hakuchou",
+        "spawn": "Hakuchou",
+        "price": 36000
+      },
+      {
+        "doc": "Maibatsu Manchez Scout C",
+        "spawn": "manchez2",
+        "price": 37000
+      },
+      {
+        "doc": "Pegassi Ruffian",
+        "spawn": "Ruffian",
+        "price": 38000
+      },
+      {
+        "doc": "Pegassi Esskey",
+        "spawn": "Esskey",
+        "price": 40000
+      },
+      {
+        "doc": "Nagasaki BF400",
+        "spawn": "BF400",
+        "price": 40000
+      },
+      {
+        "doc": "Nagasaki Carbon RS",
+        "spawn": "CarbonRS",
+        "price": 46000
+      },
+      {
+        "doc": "Western Daemon",
+        "spawn": "Daemon",
+        "price": 48000
+      },
+      {
+        "doc": "LCC Avarus",
+        "spawn": "Avarus",
+        "price": 48000
+      },
+      {
+        "doc": "Shitzu Vader",
+        "spawn": "Vader",
+        "price": 49000
+      },
+      {
+        "doc": "Western Wolfsbane",
+        "spawn": "Wolfsbane",
+        "price": 50000
+      },
+      {
+        "doc": "Western Zombie Bobber",
+        "spawn": "Zombiea",
+        "price": 50000
+      },
+      {
+        "doc": "Western Daemon №2",
+        "spawn": "Daemon2",
+        "price": 50000
+      },
+      {
+        "doc": "Western Zombie Chopper",
+        "spawn": "Zombiea",
+        "price": 55000
+      },
+      {
+        "doc": "Pegassi Bati 801",
+        "spawn": "Bati",
+        "price": 56000
+      },
+      {
+        "doc": "Principe Diabolus Custom",
+        "spawn": "Diablous2",
+        "price": 56000
+      },
+      {
+        "doc": "Dinka Double-T",
+        "spawn": "Double",
+        "price": 60000
+      },
+      {
+        "doc": "Shitzu Defiler",
+        "spawn": "Defiler",
+        "price": 60000
+      },
+      {
+        "doc": "Pegassi Bati 801RR",
+        "spawn": "Bati2",
+        "price": 70000
+      },
+      {
+        "doc": "Principe Diabolus",
+        "spawn": "Diablous",
+        "price": 80000
+      },
+      {
+        "doc": "Western Cliffhanger",
+        "spawn": "Cliffhanger",
+        "price": 90000
+      },
+      {
+        "doc": "Nagasaki Blazer",
+        "spawn": "Blazer",
+        "price": 100000
+      },
+      {
+        "doc": "Dinka Akuma",
+        "spawn": "Akuma",
+        "price": 110000
+      },
+      {
+        "doc": "Western Rat Bike",
+        "spawn": "Ratbike",
+        "price": 110000
+      },
+      {
+        "doc": "Nagasaki Hot Rod Blazer",
+        "spawn": "Blazer3",
+        "price": 120000
+      },
+      {
+        "doc": "Dinka Vindicator",
+        "spawn": "Vindicator",
+        "price": 121000
+      },
+      {
+        "doc": "Dinka Verus",
+        "spawn": "Verus",
+        "price": 125000
+      },
+      {
+        "doc": "Dinka Thrust",
+        "spawn": "Thrust",
+        "price": 128000
+      },
+      {
+        "doc": "Nagasaki Street Blazer",
+        "spawn": "Blazer4",
+        "price": 140000
+      },
+      {
+        "doc": "Western Gargoyle",
+        "spawn": "Gargoyle",
+        "price": 150000
+      },
+      {
+        "doc": "Western Apocalypse Deathbike",
+        "spawn": "Deathbike",
+        "price": 160000
+      },
+      {
+        "doc": "Western Nightblade",
+        "spawn": "Nightblade",
+        "price": 168000
+      },
+      {
+        "doc": "Western Reever",
+        "spawn": "reever",
+        "price": 170000
+      },
+      {
+        "doc": "Nagasaki Shinobi",
+        "spawn": "shinobi",
+        "price": 172000
+      },
+      {
+        "doc": "Western Powersurge",
+        "spawn": "powersurge",
+        "price": 200000
+      }
+    ],
+    "platinum": [
+      {
+        "doc": "BF Wolf MK1",
+        "spawn": "Wolfsbane",
+        "price": 200000
+      },
+      {
+        "doc": "Obey 80 B4 1996",
+        "spawn": null,
+        "price": 225000
+      },
+      {
+        "doc": "Ubermacht 7-line E38",
+        "spawn": "bmwe38",
+        "price": 250000
+      },
+      {
+        "doc": "Bollokan Speed",
+        "spawn": "speedtail",
+        "price": 250000
+      },
+      {
+        "doc": "Karin Waris GR 2021",
+        "spawn": null,
+        "price": 275000
+      },
+      {
+        "doc": "Ubermacht 5-line E34",
+        "spawn": "bmwe34",
+        "price": 300000
+      },
+      {
+        "doc": "BF Olivia A7 2017",
+        "spawn": null,
+        "price": 300000
+      },
+      {
+        "doc": "Principe 125 2006",
+        "spawn": null,
+        "price": 350000
+      },
+      {
+        "doc": "Karin Imperia MRX STI 1",
+        "spawn": "impreza18",
+        "price": 350000
+      },
+      {
+        "doc": "Ubermacht 2002 1973",
+        "spawn": null,
+        "price": 375000
+      },
+      {
+        "doc": "Ubermacht 3-line E36",
+        "spawn": null,
+        "price": 400000
+      },
+      {
+        "doc": "Karin AE86 Brueno",
+        "spawn": "ae86",
+        "price": 400000
+      },
+      {
+        "doc": "Dinka Bro 2009",
+        "spawn": null,
+        "price": 425000
+      },
+      {
+        "doc": "Annis Myata 1990",
+        "spawn": null,
+        "price": 425000
+      },
+      {
+        "doc": "Karin Altura 2001",
+        "spawn": null,
+        "price": 450000
+      },
+      {
+        "doc": "Annis Silvia S13",
+        "spawn": null,
+        "price": 450000
+      },
+      {
+        "doc": "Karin Camria V40",
+        "spawn": "cam08",
+        "price": 500000
+      },
+      {
+        "doc": "Maibatsu Lance Revolution 6",
+        "spawn": "evo6",
+        "price": 500000
+      },
+      {
+        "doc": "Ubermacht W5 E28",
+        "spawn": null,
+        "price": 500000
+      },
+      {
+        "doc": "Dinka Entegra Type R 1998",
+        "spawn": null,
+        "price": 525000
+      },
+      {
+        "doc": "Emperor CS300 2000",
+        "spawn": null,
+        "price": 550000
+      },
+      {
+        "doc": "Karin Camria V55",
+        "spawn": "camry",
+        "price": 600000
+      },
+      {
+        "doc": "Annis GS-R M32",
+        "spawn": null,
+        "price": 600000
+      },
+      {
+        "doc": "Annis 350x",
+        "spawn": "350z",
+        "price": 600000
+      },
+      {
+        "doc": "Karin Silica 2003",
+        "spawn": "sera",
+        "price": 600000
+      },
+      {
+        "doc": "Annis 240x",
+        "spawn": null,
+        "price": 650000
+      },
+      {
+        "doc": "Dinka NSY 1995",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Ubermacht W5 E39",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Ubermacht W5 E46",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Annis Slilvia S15",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Maibatsu Ellipse GSX 1999",
+        "spawn": "gsx18",
+        "price": 700000
+      },
+      {
+        "doc": "Vapid Stud Boss 1970",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Ubermacht W3 E36 Coupe 1992",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Benefactor A-series 45 W176",
+        "spawn": null,
+        "price": 750000
+      },
+      {
+        "doc": "Declasse Implata 67",
+        "spawn": null,
+        "price": 750000
+      },
+      {
+        "doc": "Fathom XF50 S",
+        "spawn": null,
+        "price": 800000
+      },
+      {
+        "doc": "BF Twareg",
+        "spawn": null,
+        "price": 800000
+      },
+      {
+        "doc": "Annis GS-R2000",
+        "spawn": null,
+        "price": 800000
+      },
+      {
+        "doc": "Karin Racer 1994",
+        "spawn": null,
+        "price": 825000
+      },
+      {
+        "doc": "Principe 450 2020",
+        "spawn": null,
+        "price": 850000
+      },
+      {
+        "doc": "Karin Superia A80",
+        "spawn": null,
+        "price": 850000
+      },
+      {
+        "doc": "Karin Marco 2 JZX100 1998",
+        "spawn": null,
+        "price": 850000
+      },
+      {
+        "doc": "Declasse Tahko Suburban",
+        "spawn": null,
+        "price": 890000
+      },
+      {
+        "doc": "Principe 900SS",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Karin Imperia MRX STE 3",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Maibatsu Lance Revolution 10",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Dinka BSX",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Dinka Civil 2019",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Vapid Siesta 2020",
+        "spawn": "yarisgr",
+        "price": 900000
+      },
+      {
+        "doc": "Maibatsu Lance Revolution 9",
+        "spawn": "evo9",
+        "price": 1000000
+      },
+      {
+        "doc": "Benefactor E-series 55 W210",
+        "spawn": "e55",
+        "price": 1000000
+      },
+      {
+        "doc": "Weeny Copper S",
+        "spawn": null,
+        "price": 1000000
+      },
+      {
+        "doc": "Annis GS-R M33",
+        "spawn": "gtr33",
+        "price": 1000000
+      },
+      {
+        "doc": "Benefactor 500E M124 1990",
+        "spawn": null,
+        "price": 1000000
+      },
+      {
+        "doc": "Karin ZBR St 2020",
+        "spawn": null,
+        "price": 1050000
+      },
+      {
+        "doc": "Ubermacht R75",
+        "spawn": null,
+        "price": 1100000
+      },
+      {
+        "doc": "Emperor IC-F 2012",
+        "spawn": null,
+        "price": 1150000
+      },
+      {
+        "doc": "Nagasaki P1",
+        "spawn": "p1",
+        "price": 1200000
+      },
+      {
+        "doc": "Bollokan Sprinter",
+        "spawn": null,
+        "price": 1200000
+      },
+      {
+        "doc": "Karin Grand Cruiser 100",
+        "spawn": null,
+        "price": 1200000
+      },
+      {
+        "doc": "Karin Imperia MRX STE 2010",
+        "spawn": null,
+        "price": 1225000
+      },
+      {
+        "doc": "Principe 690 2017",
+        "spawn": null,
+        "price": 1250000
+      },
+      {
+        "doc": "Dinka Civil Type R 2023",
+        "spawn": null,
+        "price": 1250000
+      },
+      {
+        "doc": "Annis GS-R M34",
+        "spawn": "gtr34",
+        "price": 1300000
+      },
+      {
+        "doc": "Annis PX7",
+        "spawn": null,
+        "price": 1300000
+      },
+      {
+        "doc": "Karin Camria V70",
+        "spawn": "camry70",
+        "price": 1300000
+      },
+      {
+        "doc": "Shitzu CSX-R1000",
+        "spawn": null,
+        "price": 1320000
+      },
+      {
+        "doc": "Benefactor ZLS C219",
+        "spawn": "cls08",
+        "price": 1400000
+      },
+      {
+        "doc": "BF Wolf R7",
+        "spawn": null,
+        "price": 1400000
+      },
+      {
+        "doc": "Karin CR86 2022",
+        "spawn": null,
+        "price": 1400000
+      },
+      {
+        "doc": "BF Wolf R 8 2020",
+        "spawn": null,
+        "price": 1450000
+      },
+      {
+        "doc": "Nagasaki P6 2008",
+        "spawn": null,
+        "price": 1500000
+      },
+      {
+        "doc": "Benefactor S-series W140",
+        "spawn": "w140",
+        "price": 1500000
+      },
+      {
+        "doc": "Karin Imperia MRX STE 4",
+        "spawn": null,
+        "price": 1500000
+      },
+      {
+        "doc": "Vapid Stud 1965",
+        "spawn": "mustang65",
+        "price": 1500000
+      },
+      {
+        "doc": "Toundra A101 2024",
+        "spawn": null,
+        "price": 1500000
+      },
+      {
+        "doc": "Ubermacht 1W E82",
+        "spawn": null,
+        "price": 1550000
+      },
+      {
+        "doc": "Obey PS2 B4",
+        "spawn": null,
+        "price": 1600000
+      },
+      {
+        "doc": "Benefactor MI63 2010",
+        "spawn": null,
+        "price": 1650000
+      },
+      {
+        "doc": "Bollokan IV6 GT 2023",
+        "spawn": null,
+        "price": 1650000
+      },
+      {
+        "doc": "Ubermacht Y5 E70",
+        "spawn": "bmwe70",
+        "price": 1700000
+      },
+      {
+        "doc": "Obey PS6 2002",
+        "spawn": null,
+        "price": 1700000
+      },
+      {
+        "doc": "Dinka SBP 1000RR Flameblade 2017",
+        "spawn": null,
+        "price": 1800000
+      },
+      {
+        "doc": "Nagasaki P6 2010",
+        "spawn": null,
+        "price": 1800000
+      },
+      {
+        "doc": "Karin MRX 2025",
+        "spawn": null,
+        "price": 1800000
+      },
+      {
+        "doc": "Bravado Contender SPT Demon",
+        "spawn": "demon20",
+        "price": 1800000
+      },
+      {
+        "doc": "Ubermacht W5 E60",
+        "spawn": "m5e60",
+        "price": 1800000
+      },
+      {
+        "doc": "Lampadati Julia",
+        "spawn": null,
+        "price": 1850000
+      },
+      {
+        "doc": "Dinka SMP 1000RR Flameblade 2020",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Declasse Takho Suburban",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Karin Grand Cruiser 200",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Ubermacht Y5 E53",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Bravado Changer SPT",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Benefactor E-series 63 M211 ASG 2006",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Obey PS5 2020",
+        "spawn": null,
+        "price": 2000000
+      },
+      {
+        "doc": "Obey PS6 Awand",
+        "spawn": null,
+        "price": 2200000
+      },
+      {
+        "doc": "Vapid Predator",
+        "spawn": null,
+        "price": 2200000
+      },
+      {
+        "doc": "Shitzu GSX1300R Haribusa",
+        "spawn": null,
+        "price": 2300000
+      },
+      {
+        "doc": "Benefactor S-series W221",
+        "spawn": null,
+        "price": 2300000
+      },
+      {
+        "doc": "Obey O7 V12 2007",
+        "spawn": null,
+        "price": 2400000
+      },
+      {
+        "doc": "Karin GR Superia A90",
+        "spawn": null,
+        "price": 2500000
+      },
+      {
+        "doc": "Benefactor C-series 63 W204",
+        "spawn": "c63s12",
+        "price": 2500000
+      },
+      {
+        "doc": "Nagasaki ZYF-R1M",
+        "spawn": null,
+        "price": 2600000
+      },
+      {
+        "doc": "Dundreary Navigation",
+        "spawn": null,
+        "price": 2700000
+      },
+      {
+        "doc": "Nagasaki Shinobi ZX-10RR",
+        "spawn": "zx10rr",
+        "price": 2800000
+      },
+      {
+        "doc": "Lampadati Granturismo",
+        "spawn": null,
+        "price": 2830000
+      },
+      {
+        "doc": "Albany C5Y 2022",
+        "spawn": null,
+        "price": 2900000
+      },
+      {
+        "doc": "Bravado Duravo 2018",
+        "spawn": null,
+        "price": 2950000
+      },
+      {
+        "doc": "Benefactor JLS 63 X166",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Benefactor E-Series 63 W213",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Emperor MFA",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Benefactor CL300 W198",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Vapid Stud 2019",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Gallivanter Range Rider",
+        "spawn": null,
+        "price": 3100000
+      },
+      {
+        "doc": "Ubermacht 330I J20 2021",
+        "spawn": "m3g81",
+        "price": 3100000
+      },
+      {
+        "doc": "Obey DD PS 2017",
+        "spawn": null,
+        "price": 3200000
+      },
+      {
+        "doc": "Ubermacht W3 A92 2013",
+        "spawn": null,
+        "price": 3200000
+      },
+      {
+        "doc": "Vapid Stud 2024",
+        "spawn": null,
+        "price": 3300000
+      },
+      {
+        "doc": "Emperor PSF",
+        "spawn": null,
+        "price": 3400000
+      },
+      {
+        "doc": "Albany Excalibur",
+        "spawn": null,
+        "price": 3400000
+      },
+      {
+        "doc": "Ubermacht W2 F82",
+        "spawn": null,
+        "price": 3500000
+      },
+      {
+        "doc": "Ubermacht S4 E86",
+        "spawn": null,
+        "price": 3500000
+      },
+      {
+        "doc": "Obey PS3 2023",
+        "spawn": null,
+        "price": 3600000
+      },
+      {
+        "doc": "Declasse Gamaro",
+        "spawn": null,
+        "price": 3600000
+      },
+      {
+        "doc": "Ubermacht W5 H10 2016",
+        "spawn": null,
+        "price": 3650000
+      },
+      {
+        "doc": "Principe Ranigale V4 R",
+        "spawn": null,
+        "price": 3700000
+      },
+      {
+        "doc": "Ubermacht W4 F82",
+        "spawn": null,
+        "price": 3700000
+      },
+      {
+        "doc": "Emperor GC",
+        "spawn": null,
+        "price": 3750000
+      },
+      {
+        "doc": "Annis GS-R M35",
+        "spawn": null,
+        "price": 3900000
+      },
+      {
+        "doc": "Principe W4S 2021",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "WMC F Boy",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Obey V6 Awand 2026",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Vapid Bronzo Predator 2022",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Coil Line X",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Benefactor C-series 63S ASG W205",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Ubermacht W5 F90",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Emperor MX570",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Canis Great Cherokee",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Obey PS6 2020",
+        "spawn": null,
+        "price": 4000000
+      },
+      {
+        "doc": "Ocelot F-Model",
+        "spawn": null,
+        "price": 4100000
+      },
+      {
+        "doc": "Pfister Rayenne",
+        "spawn": null,
+        "price": 4200000
+      },
+      {
+        "doc": "Benefactor C-series 63S Coupe C205",
+        "spawn": "c63scoupe",
+        "price": 4200000
+      },
+      {
+        "doc": "Pfister 811 Carvera",
+        "spawn": null,
+        "price": 4200000
+      },
+      {
+        "doc": "Gallivanter Range Rider Vox",
+        "spawn": null,
+        "price": 4200000
+      },
+      {
+        "doc": "WMC Chief Dark Steed",
+        "spawn": null,
+        "price": 4300000
+      },
+      {
+        "doc": "Coil Line S",
+        "spawn": null,
+        "price": 4300000
+      },
+      {
+        "doc": "Benefactor ZLS C218",
+        "spawn": null,
+        "price": 4300000
+      },
+      {
+        "doc": "Benefactor G-series 63 W463",
+        "spawn": null,
+        "price": 4500000
+      },
+      {
+        "doc": "Benefactor GD-R ASG C190",
+        "spawn": null,
+        "price": 4500000
+      },
+      {
+        "doc": "Benefactor S-series 63 ASG Coupe",
+        "spawn": "c63scoupe",
+        "price": 4500000
+      },
+      {
+        "doc": "Obey PS06 I-tron 2025",
+        "spawn": null,
+        "price": 4500000
+      },
+      {
+        "doc": "Ubermacht I4 N50 4D 2021",
+        "spawn": null,
+        "price": 4500000
+      },
+      {
+        "doc": "Nagasaki Shinobi H2R",
+        "spawn": null,
+        "price": 4600000
+      },
+      {
+        "doc": "Ubermacht W760LE G11",
+        "spawn": null,
+        "price": 4600000
+      },
+      {
+        "doc": "WMC Copper 883",
+        "spawn": null,
+        "price": 4700000
+      },
+      {
+        "doc": "Ubermacht W5 H90 LCI 2021",
+        "spawn": null,
+        "price": 4750000
+      },
+      {
+        "doc": "Obey O8 2022",
+        "spawn": null,
+        "price": 4750000
+      },
+      {
+        "doc": "Pegassi Leonardo",
+        "spawn": null,
+        "price": 4800000
+      },
+      {
+        "doc": "WMC Country Glide",
+        "spawn": null,
+        "price": 4900000
+      },
+      {
+        "doc": "Obey PS7",
+        "spawn": null,
+        "price": 5000000
+      },
+      {
+        "doc": "Ubermacht Y6W F86",
+        "spawn": null,
+        "price": 5000000
+      },
+      {
+        "doc": "Enus Mainland GT",
+        "spawn": null,
+        "price": 5000000
+      },
+      {
+        "doc": "Lampadati Stevia Quadri 2018",
+        "spawn": "giulia",
+        "price": 5000000
+      },
+      {
+        "doc": "Pfister Carvera GT",
+        "spawn": null,
+        "price": 5100000
+      },
+      {
+        "doc": "Dinka NSY 2018",
+        "spawn": null,
+        "price": 5200000
+      },
+      {
+        "doc": "Obey P8 2020",
+        "spawn": null,
+        "price": 5200000
+      },
+      {
+        "doc": "Bravado Changer Daytona SP 2025",
+        "spawn": "charger20",
+        "price": 5200000
+      },
+      {
+        "doc": "Emperor MC500 2018",
+        "spawn": null,
+        "price": 5300000
+      },
+      {
+        "doc": "Ubermacht W8",
+        "spawn": null,
+        "price": 5500000
+      },
+      {
+        "doc": "Ubermacht I8",
+        "spawn": "i8",
+        "price": 5500000
+      },
+      {
+        "doc": "Benefactor JLE 63 Hayman C292",
+        "spawn": null,
+        "price": 5500000
+      },
+      {
+        "doc": "Benefactor GD 63S X290",
+        "spawn": null,
+        "price": 5500000
+      },
+      {
+        "doc": "Pegassi Hurricane",
+        "spawn": null,
+        "price": 5500000
+      },
+      {
+        "doc": "Declasse Covetto 2009",
+        "spawn": null,
+        "price": 5600000
+      },
+      {
+        "doc": "Karin Thunder 2021",
+        "spawn": null,
+        "price": 5750000
+      },
+      {
+        "doc": "Ubermacht 760I J70 2022",
+        "spawn": null,
+        "price": 5800000
+      },
+      {
+        "doc": "Pfister Paramena",
+        "spawn": null,
+        "price": 6000000
+      },
+      {
+        "doc": "Y Motors Lycan HS",
+        "spawn": null,
+        "price": 6000000
+      },
+      {
+        "doc": "Coil CU7 2024",
+        "spawn": "p90d",
+        "price": 6000000
+      },
+      {
+        "doc": "Coil Air 2021",
+        "spawn": null,
+        "price": 6000000
+      },
+      {
+        "doc": "Pegassi Verano",
+        "spawn": null,
+        "price": 6250000
+      },
+      {
+        "doc": "Grotti P40",
+        "spawn": null,
+        "price": 6500000
+      },
+      {
+        "doc": "Benefactor CLR Progen C199",
+        "spawn": null,
+        "price": 6700000
+      },
+      {
+        "doc": "Ubermacht Y5 G05",
+        "spawn": null,
+        "price": 7000000
+      },
+      {
+        "doc": "Pegassi Devil 2001",
+        "spawn": null,
+        "price": 7000000
+      },
+      {
+        "doc": "Pegassi Ursus",
+        "spawn": null,
+        "price": 7400000
+      },
+      {
+        "doc": "Benefactor M-Bach S-series 560 W222",
+        "spawn": null,
+        "price": 7500000
+      },
+      {
+        "doc": "Principe RC 390",
+        "spawn": null,
+        "price": 7700000
+      },
+      {
+        "doc": "Grotti P12 Verleenetta",
+        "spawn": null,
+        "price": 7800000
+      },
+      {
+        "doc": "Enus Veil",
+        "spawn": null,
+        "price": 8000000
+      },
+      {
+        "doc": "Enus Benteygo",
+        "spawn": null,
+        "price": 8000000
+      },
+      {
+        "doc": "Pegassi Cian",
+        "spawn": null,
+        "price": 8000000
+      },
+      {
+        "doc": "Progen GT 2020",
+        "spawn": null,
+        "price": 8000000
+      },
+      {
+        "doc": "Benefactor S-series W223",
+        "spawn": null,
+        "price": 8100000
+      },
+      {
+        "doc": "Ubermacht Y7W G07",
+        "spawn": null,
+        "price": 8300000
+      },
+      {
+        "doc": "Dewbauchee D3S Superleggera",
+        "spawn": null,
+        "price": 8400000
+      },
+      {
+        "doc": "Pegassi S518",
+        "spawn": null,
+        "price": 8500000
+      },
+      {
+        "doc": "Progen 720c",
+        "spawn": null,
+        "price": 8600000
+      },
+      {
+        "doc": "Coil Roadster",
+        "spawn": null,
+        "price": 8600000
+      },
+      {
+        "doc": "Grotti GTC4 Luxo 2017",
+        "spawn": null,
+        "price": 8700000
+      },
+      {
+        "doc": "Enus Shade",
+        "spawn": null,
+        "price": 8800000
+      },
+      {
+        "doc": "Grotti Ascenda",
+        "spawn": null,
+        "price": 9000000
+      },
+      {
+        "doc": "Benefactor G-series 63 ASG 6x6",
+        "spawn": null,
+        "price": 9000000
+      },
+      {
+        "doc": "Dewbauchee D311",
+        "spawn": null,
+        "price": 9000000
+      },
+      {
+        "doc": "Vapid GT",
+        "spawn": null,
+        "price": 9100000
+      },
+      {
+        "doc": "Progen Serena",
+        "spawn": null,
+        "price": 9500000
+      },
+      {
+        "doc": "Dewbauchee Vulcore",
+        "spawn": null,
+        "price": 10000000
+      },
+      {
+        "doc": "Enus Callinon",
+        "spawn": null,
+        "price": 12000000
+      },
+      {
+        "doc": "Pfister 811 Turbo S 2021",
+        "spawn": null,
+        "price": 12100000
+      },
+      {
+        "doc": "Pegassi Bellista 2022",
+        "spawn": null,
+        "price": 12500000
+      },
+      {
+        "doc": "Dinka PS213V-S",
+        "spawn": null,
+        "price": 13500000
+      },
+      {
+        "doc": "Benefactor S-series 600 Pushman X222",
+        "spawn": null,
+        "price": 13500000
+      },
+      {
+        "doc": "Truffade Shiron",
+        "spawn": null,
+        "price": 15000000
+      },
+      {
+        "doc": "Overflod Gesko",
+        "spawn": null,
+        "price": 16000000
+      },
+      {
+        "doc": "Overflod Rejera",
+        "spawn": null,
+        "price": 16000000
+      },
+      {
+        "doc": "Overflod Ahera",
+        "spawn": null,
+        "price": 17000000
+      },
+      {
+        "doc": "Grotti Delora",
+        "spawn": null,
+        "price": 17000000
+      },
+      {
+        "doc": "Grotti 854 Italy",
+        "spawn": null,
+        "price": 17500000
+      },
+      {
+        "doc": "Pegassi Hayra Roadster",
+        "spawn": null,
+        "price": 18000000
+      },
+      {
+        "doc": "Truffade Weyron Witesse",
+        "spawn": null,
+        "price": 18000000
+      },
+      {
+        "doc": "Pegassi Estro Elemento",
+        "spawn": null,
+        "price": 19000000
+      },
+      {
+        "doc": "Overflod Genera",
+        "spawn": null,
+        "price": 22000000
+      },
+      {
+        "doc": "Truffade Vivo 2020",
+        "spawn": null,
+        "price": 22500000
+      },
+      {
+        "doc": "Benefactor Illusion Avatar",
+        "spawn": null,
+        "price": 25000000
+      },
+      {
+        "doc": "Enus EPX 100",
+        "spawn": null,
+        "price": 25000000
+      }
+    ],
+    "classic": [
+      {
+        "doc": "Declasse Tornado №3",
+        "spawn": "Tornado3",
+        "price": 4000
+      },
+      {
+        "doc": "Declasse Tornado №4",
+        "spawn": "Tornado4",
+        "price": 4400
+      },
+      {
+        "doc": "Declasse Voodoo №2",
+        "spawn": "Voodoo2",
+        "price": 4900
+      },
+      {
+        "doc": "Declasse Asea",
+        "spawn": "Asea",
+        "price": 19500
+      },
+      {
+        "doc": "Declasse Voodoo Custom",
+        "spawn": null,
+        "price": 24050
+      },
+      {
+        "doc": "Declasse Sabre Turbo",
+        "spawn": null,
+        "price": 89000
+      },
+      {
+        "doc": "Declasse Sabre Turbo Custom",
+        "spawn": null,
+        "price": 110000
+      },
+      {
+        "doc": "Declasse Tampa",
+        "spawn": "Tampa",
+        "price": 35490
+      },
+      {
+        "doc": "Declasse Stallion",
+        "spawn": "Stalion",
+        "price": 40010
+      },
+      {
+        "doc": "Declasse Premier",
+        "spawn": "Premier",
+        "price": 46540
+      },
+      {
+        "doc": "Declasse Rancher XL",
+        "spawn": "RancherXL",
+        "price": 40130
+      },
+      {
+        "doc": "Declasse Rhapsody",
+        "spawn": "Rhapsody",
+        "price": 34850
+      },
+      {
+        "doc": "Declasse Tornado №2",
+        "spawn": "Tornado2",
+        "price": 7400
+      },
+      {
+        "doc": "Declasse Tornado Custom",
+        "spawn": null,
+        "price": 9500
+      },
+      {
+        "doc": "Declasse Vamos",
+        "spawn": "Vamos",
+        "price": 78000
+      },
+      {
+        "doc": "Declasse Tulip",
+        "spawn": "Tulip",
+        "price": 75000
+      },
+      {
+        "doc": "Declasse Vigero",
+        "spawn": null,
+        "price": 80000
+      },
+      {
+        "doc": "Declasse Impaler",
+        "spawn": null,
+        "price": 150000
+      },
+      {
+        "doc": "Declasse Impaler SZ",
+        "spawn": null,
+        "price": 350000
+      },
+      {
+        "doc": "Declasse Impaler LX",
+        "spawn": null,
+        "price": 300000
+      },
+      {
+        "doc": "Declasse Walton L35",
+        "spawn": null,
+        "price": 200000
+      },
+      {
+        "doc": "Declasse Drift Tampa",
+        "spawn": null,
+        "price": 760000
+      },
+      {
+        "doc": "Declasse Drift Yosemite",
+        "spawn": null,
+        "price": 130000
+      },
+      {
+        "doc": "Declasse Yosemite Rancher",
+        "spawn": null,
+        "price": 230000
+      },
+      {
+        "doc": "Declasse Vigero ZX",
+        "spawn": null,
+        "price": 860000
+      },
+      {
+        "doc": "Declasse Vigero ZX Convertible",
+        "spawn": null,
+        "price": 890000
+      },
+      {
+        "doc": "Declasse Tahoma Coupe",
+        "spawn": null,
+        "price": 45150
+      },
+      {
+        "doc": "Declasse Tulip M-100",
+        "spawn": null,
+        "price": 80000
+      },
+      {
+        "doc": "Albany Emperor №2",
+        "spawn": "Emperor2",
+        "price": 4700
+      },
+      {
+        "doc": "Albany Emperor",
+        "spawn": "Emperor",
+        "price": 9500
+      },
+      {
+        "doc": "Albany Brigham",
+        "spawn": null,
+        "price": 17000
+      },
+      {
+        "doc": "Albany Manana",
+        "spawn": "Manana",
+        "price": 24040
+      },
+      {
+        "doc": "Albany Primo",
+        "spawn": "Primo",
+        "price": 28910
+      },
+      {
+        "doc": "Albany Washington",
+        "spawn": "Washington",
+        "price": 43920
+      },
+      {
+        "doc": "Albany Cavalcade",
+        "spawn": "Cavalcade",
+        "price": 123010
+      },
+      {
+        "doc": "Albany Hermes",
+        "spawn": "Hermes",
+        "price": 112800
+      },
+      {
+        "doc": "Albany Virgo",
+        "spawn": "Virgo",
+        "price": 20000
+      },
+      {
+        "doc": "Albany Virgo Classic Custom",
+        "spawn": null,
+        "price": 24000
+      },
+      {
+        "doc": "Albany Virgo Classic",
+        "spawn": null,
+        "price": 24000
+      },
+      {
+        "doc": "Albany Buccaneer",
+        "spawn": null,
+        "price": 43000
+      },
+      {
+        "doc": "Albany Buccaneer Custom",
+        "spawn": null,
+        "price": 75000
+      },
+      {
+        "doc": "Albany Manana Manana Custom",
+        "spawn": "Manana",
+        "price": 27000
+      },
+      {
+        "doc": "Albany Cavalcade №2",
+        "spawn": "Cavalcade2",
+        "price": 300000
+      },
+      {
+        "doc": "Albany Cavalcade XL",
+        "spawn": null,
+        "price": 400000
+      },
+      {
+        "doc": "Albany V-STR",
+        "spawn": "Vstr",
+        "price": 1500000
+      },
+      {
+        "doc": "Dundreary Regina",
+        "spawn": "Regina",
+        "price": 4950
+      },
+      {
+        "doc": "Dundreary Landstalker",
+        "spawn": "Landstalker",
+        "price": 119050
+      },
+      {
+        "doc": "Dundreary  Landstalker XL",
+        "spawn": null,
+        "price": 130000
+      },
+      {
+        "doc": "Vulcar Ingot",
+        "spawn": "Ingot",
+        "price": 5200
+      },
+      {
+        "doc": "Vulcar Nebula Turbo",
+        "spawn": null,
+        "price": 37000
+      },
+      {
+        "doc": "Vulcar Warrener",
+        "spawn": "Warrener",
+        "price": 77000
+      },
+      {
+        "doc": "Vulcar Warrener HKR",
+        "spawn": null,
+        "price": 610000
+      },
+      {
+        "doc": "Cheval Picador",
+        "spawn": "Picador",
+        "price": 17000
+      },
+      {
+        "doc": "Cheval Surge",
+        "spawn": "Surge",
+        "price": 27350
+      },
+      {
+        "doc": "Cheval Fugitive",
+        "spawn": "Fugitive",
+        "price": 110000
+      },
+      {
+        "doc": "Vapid Minivan",
+        "spawn": "Minivan",
+        "price": 12300
+      },
+      {
+        "doc": "Vapid Stanier",
+        "spawn": "Stanier",
+        "price": 30100
+      },
+      {
+        "doc": "Vapid Radius",
+        "spawn": "Radi",
+        "price": 37430
+      },
+      {
+        "doc": "Vapid Slamvan",
+        "spawn": "Slamvan",
+        "price": 45000
+      },
+      {
+        "doc": "Vapid Peyote",
+        "spawn": "Peyote",
+        "price": 29000
+      },
+      {
+        "doc": "Vapid Retinue",
+        "spawn": "Retinue",
+        "price": 40000
+      },
+      {
+        "doc": "Vapid Blade",
+        "spawn": "Blade",
+        "price": 30000
+      },
+      {
+        "doc": "Vapid Chino",
+        "spawn": "Chino",
+        "price": 17000
+      },
+      {
+        "doc": "Vapid Chino Custom",
+        "spawn": null,
+        "price": 22000
+      },
+      {
+        "doc": "Vapid Clique",
+        "spawn": "Clique",
+        "price": 50000
+      },
+      {
+        "doc": "Vapid Clique Wagon",
+        "spawn": null,
+        "price": 60000
+      },
+      {
+        "doc": "Vapid Minivan Custom",
+        "spawn": null,
+        "price": 25000
+      },
+      {
+        "doc": "Vapid Peyote Custom",
+        "spawn": null,
+        "price": 35000
+      },
+      {
+        "doc": "Vapid Ellie",
+        "spawn": "Ellie",
+        "price": 96000
+      },
+      {
+        "doc": "Vapid Riata",
+        "spawn": null,
+        "price": 180000
+      },
+      {
+        "doc": "Vapid Dominator",
+        "spawn": "Dominator",
+        "price": 380000
+      },
+      {
+        "doc": "Vapid Aleutian",
+        "spawn": null,
+        "price": 250000
+      },
+      {
+        "doc": "Vapid Sandking XL",
+        "spawn": null,
+        "price": 400000
+      },
+      {
+        "doc": "Vapid Contender",
+        "spawn": "Contender",
+        "price": 700000
+      },
+      {
+        "doc": "Vapid Caracara 4x4",
+        "spawn": null,
+        "price": 650000
+      },
+      {
+        "doc": "Vapid Bobcat XL",
+        "spawn": "Bison3",
+        "price": 300000
+      },
+      {
+        "doc": "Vapid Sadler",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Vapid Dominator GTX",
+        "spawn": null,
+        "price": 880000
+      },
+      {
+        "doc": "Vapid Dominator ASP",
+        "spawn": null,
+        "price": 890000
+      },
+      {
+        "doc": "Vapid Dominator GTT",
+        "spawn": null,
+        "price": 950000
+      },
+      {
+        "doc": "Vapid Dominator GT",
+        "spawn": null,
+        "price": 980000
+      },
+      {
+        "doc": "Vapid Bullet",
+        "spawn": "Bullet",
+        "price": 1600000
+      },
+      {
+        "doc": "Vapid FMJ",
+        "spawn": "Fmj",
+        "price": 2950000
+      },
+      {
+        "doc": "Dinka Blista Compact",
+        "spawn": null,
+        "price": 15450
+      },
+      {
+        "doc": "Dinka Blista",
+        "spawn": "Blista",
+        "price": 38830
+      },
+      {
+        "doc": "Dinka Go Go Monkey Blista",
+        "spawn": "Virgo",
+        "price": 43000
+      },
+      {
+        "doc": "Dinka Blista Kanjo",
+        "spawn": null,
+        "price": 80000
+      },
+      {
+        "doc": "Dinka RT3000",
+        "spawn": "rt3000",
+        "price": 710000
+      },
+      {
+        "doc": "Dinka Jester",
+        "spawn": "Jester",
+        "price": 780000
+      },
+      {
+        "doc": "Dinka Jester Classic",
+        "spawn": null,
+        "price": 900000
+      },
+      {
+        "doc": "Dinka Jester RR",
+        "spawn": null,
+        "price": 1000000
+      },
+      {
+        "doc": "Dinka Jester №2",
+        "spawn": "Jester2",
+        "price": 850000
+      },
+      {
+        "doc": "Dinka Sugoi",
+        "spawn": "Sugoi",
+        "price": 800000
+      },
+      {
+        "doc": "Dinka Postlude",
+        "spawn": null,
+        "price": 45000
+      },
+      {
+        "doc": "Dinka Kanjo SJ",
+        "spawn": null,
+        "price": 90000
+      },
+      {
+        "doc": "Karin Dilettante",
+        "spawn": "Dilettante",
+        "price": 19010
+      },
+      {
+        "doc": "Karin Asterope",
+        "spawn": "Asterope",
+        "price": 42910
+      },
+      {
+        "doc": "Karin Asterope GZ",
+        "spawn": null,
+        "price": 52910
+      },
+      {
+        "doc": "Karin Intruder",
+        "spawn": "Intruder",
+        "price": 49530
+      },
+      {
+        "doc": "Karin Vivanite",
+        "spawn": null,
+        "price": 213000
+      },
+      {
+        "doc": "Karin BeeJay XL",
+        "spawn": null,
+        "price": 125220
+      },
+      {
+        "doc": "Karin Rebel",
+        "spawn": "Rebel",
+        "price": 66000
+      },
+      {
+        "doc": "Karin Futo",
+        "spawn": "Futo",
+        "price": 65000
+      },
+      {
+        "doc": "Karin Futo GTX",
+        "spawn": null,
+        "price": 75000
+      },
+      {
+        "doc": "Karin Sultan",
+        "spawn": "Sultan",
+        "price": 122400
+      },
+      {
+        "doc": "Karin Kuruma",
+        "spawn": "Kuruma",
+        "price": 380000
+      },
+      {
+        "doc": "Karin Sultan RS",
+        "spawn": "SultanRS",
+        "price": 800000
+      },
+      {
+        "doc": "Karin Sultan Classic",
+        "spawn": null,
+        "price": 200000
+      },
+      {
+        "doc": "Karin Calico GTF",
+        "spawn": null,
+        "price": 750000
+      },
+      {
+        "doc": "Karin Previon",
+        "spawn": "previon",
+        "price": 650000
+      },
+      {
+        "doc": "Karin Sultan RS Classic",
+        "spawn": "SultanRS",
+        "price": 750000
+      },
+      {
+        "doc": "Karin Boor",
+        "spawn": null,
+        "price": 27000
+      },
+      {
+        "doc": "Benefactor Glendale",
+        "spawn": "Glendale",
+        "price": 17500
+      },
+      {
+        "doc": "Benefactor Panto",
+        "spawn": "Panto",
+        "price": 61000
+      },
+      {
+        "doc": "Benefactor Glendale Custom",
+        "spawn": null,
+        "price": 20000
+      },
+      {
+        "doc": "Benefactor Schwartzer",
+        "spawn": null,
+        "price": 200000
+      },
+      {
+        "doc": "Benefactor Surano",
+        "spawn": "Surano",
+        "price": 340000
+      },
+      {
+        "doc": "Benefactor Serrano",
+        "spawn": "Serrano",
+        "price": 260000
+      },
+      {
+        "doc": "Benefactor Dubsta",
+        "spawn": "Dubsta",
+        "price": 380000
+      },
+      {
+        "doc": "Benefactor XLS",
+        "spawn": "XLS",
+        "price": 320000
+      },
+      {
+        "doc": "Benefactor Feltzer",
+        "spawn": null,
+        "price": 780000
+      },
+      {
+        "doc": "Benefactor Schafter",
+        "spawn": null,
+        "price": 400000
+      },
+      {
+        "doc": "Benefactor Stirling GT",
+        "spawn": null,
+        "price": 1600000
+      },
+      {
+        "doc": "Benefactor Dubsta №2",
+        "spawn": "Dubsta2",
+        "price": 780000
+      },
+      {
+        "doc": "Benefactor Dubsta 6x6",
+        "spawn": null,
+        "price": 2300000
+      },
+      {
+        "doc": "Benefactor Schlagen GT",
+        "spawn": null,
+        "price": 29000000
+      },
+      {
+        "doc": "Benefactor Krieger",
+        "spawn": null,
+        "price": 40000000
+      },
+      {
+        "doc": "Benefactor SM722",
+        "spawn": "sm722",
+        "price": 41000000
+      },
+      {
+        "doc": "Weeny Dynasty",
+        "spawn": "Dynasty",
+        "price": 27000
+      },
+      {
+        "doc": "Weeny Issi",
+        "spawn": null,
+        "price": 95010
+      },
+      {
+        "doc": "Weeny Issi Rally",
+        "spawn": null,
+        "price": 195000
+      },
+      {
+        "doc": "Zirconium Stratum",
+        "spawn": null,
+        "price": 32210
+      },
+      {
+        "doc": "Imponte Dukes",
+        "spawn": "Dukes",
+        "price": 38800
+      },
+      {
+        "doc": "Imponte Ruiner",
+        "spawn": null,
+        "price": 51850
+      },
+      {
+        "doc": "Imponte Phoenix",
+        "spawn": null,
+        "price": 59910
+      },
+      {
+        "doc": "Imponte Nightshade",
+        "spawn": null,
+        "price": 420000
+      },
+      {
+        "doc": "Imponte Ruiner ZZ-8",
+        "spawn": null,
+        "price": 61850
+      },
+      {
+        "doc": "Bollokan Prairie",
+        "spawn": "Prairie",
+        "price": 36030
+      },
+      {
+        "doc": "Ubermacht Oracle XS",
+        "spawn": "Oracle2",
+        "price": 56500
+      },
+      {
+        "doc": "Ubermacht Sentinel №3",
+        "spawn": "Sentinel3",
+        "price": 160000
+      },
+      {
+        "doc": "Ubermacht Zion Classic",
+        "spawn": null,
+        "price": 190000
+      },
+      {
+        "doc": "Ubermacht Zion Cabrio",
+        "spawn": null,
+        "price": 300000
+      },
+      {
+        "doc": "Ubermacht Sentinel XS",
+        "spawn": null,
+        "price": 130000
+      },
+      {
+        "doc": "Ubermacht Oracle",
+        "spawn": "Oracle",
+        "price": 260000
+      },
+      {
+        "doc": "Ubermacht Zion",
+        "spawn": "Zion",
+        "price": 260000
+      },
+      {
+        "doc": "Ubermacht Revolter",
+        "spawn": "Revolter",
+        "price": 410000
+      },
+      {
+        "doc": "Ubermacht Sentinel №2",
+        "spawn": "Sentinel2",
+        "price": 115000
+      },
+      {
+        "doc": "Ubermacht SC1",
+        "spawn": "Sc1",
+        "price": 2000000
+      },
+      {
+        "doc": "Ubermacht Rebla GTS",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Bravado Gauntlet",
+        "spawn": "Gauntlet",
+        "price": 67590
+      },
+      {
+        "doc": "Bravado Buffalo",
+        "spawn": "Buffalo",
+        "price": 70130
+      },
+      {
+        "doc": "Bravado Sprunk Buffalo",
+        "spawn": "Buffalo2",
+        "price": 82000
+      },
+      {
+        "doc": "Bravado Gauntlet Classic",
+        "spawn": null,
+        "price": 190000
+      },
+      {
+        "doc": "Bravado Gauntlet Classic Custom",
+        "spawn": null,
+        "price": 230000
+      },
+      {
+        "doc": "Bravado Gresley",
+        "spawn": "Gresley",
+        "price": 210000
+      },
+      {
+        "doc": "Bravado Dorado",
+        "spawn": null,
+        "price": 375000
+      },
+      {
+        "doc": "Bravado Banshee",
+        "spawn": "Banshee",
+        "price": 500000
+      },
+      {
+        "doc": "Bravado Buffalo S",
+        "spawn": null,
+        "price": 460000
+      },
+      {
+        "doc": "Bravado Buffalo STX",
+        "spawn": null,
+        "price": 465000
+      },
+      {
+        "doc": "Bravado Buffalo EVX",
+        "spawn": null,
+        "price": 495000
+      },
+      {
+        "doc": "Bravado Gauntlet Hellfire",
+        "spawn": null,
+        "price": 200000
+      },
+      {
+        "doc": "Bravado Hotring Hellfire",
+        "spawn": null,
+        "price": 215000
+      },
+      {
+        "doc": "Bravado Bison",
+        "spawn": null,
+        "price": 500000
+      },
+      {
+        "doc": "Bravado Banshee 900R",
+        "spawn": null,
+        "price": 815000
+      },
+      {
+        "doc": "Bravado Verlierer",
+        "spawn": null,
+        "price": 800000
+      },
+      {
+        "doc": "Bravado Greenwood",
+        "spawn": "greenwood",
+        "price": 195000
+      },
+      {
+        "doc": "Canis Seminole",
+        "spawn": "Seminole",
+        "price": 52850
+      },
+      {
+        "doc": "Canis Bodhi",
+        "spawn": "Bodhi2",
+        "price": 56050
+      },
+      {
+        "doc": "Canis Seminole Frontier",
+        "spawn": null,
+        "price": 69400
+      },
+      {
+        "doc": "Canis Freecrawler",
+        "spawn": null,
+        "price": 270000
+      },
+      {
+        "doc": "Canis         Terminus",
+        "spawn": null,
+        "price": 1500000
+      },
+      {
+        "doc": "Gallivanter Baller",
+        "spawn": "Baller",
+        "price": 98550
+      },
+      {
+        "doc": "Gallivanter Baller №2",
+        "spawn": "Gallivanterballer2",
+        "price": 460000
+      },
+      {
+        "doc": "Gallivanter Baller LE LWB",
+        "spawn": "Gallivanterballer2",
+        "price": 495000
+      },
+      {
+        "doc": "Gallivanter Baller LE",
+        "spawn": "Gallivanterballer2",
+        "price": 800000
+      },
+      {
+        "doc": "Gallivanter Baller ST",
+        "spawn": "Gallivanterballer2",
+        "price": 810000
+      },
+      {
+        "doc": "Gallivanter Baller ST-D",
+        "spawn": "Gallivanterballer2",
+        "price": 910000
+      },
+      {
+        "doc": "Mammoth Patriot",
+        "spawn": null,
+        "price": 144050
+      },
+      {
+        "doc": "BF Ingection",
+        "spawn": null,
+        "price": 66000
+      },
+      {
+        "doc": "BF Club",
+        "spawn": "Club",
+        "price": 100000
+      },
+      {
+        "doc": "BF Weevil",
+        "spawn": "Weevil",
+        "price": 110000
+      },
+      {
+        "doc": "BF Bifta",
+        "spawn": "Bifta",
+        "price": 180000
+      },
+      {
+        "doc": "BF Weevil Custom",
+        "spawn": null,
+        "price": 190000
+      },
+      {
+        "doc": "Grotti Brioso R/A",
+        "spawn": null,
+        "price": 121000
+      },
+      {
+        "doc": "Grotti Turismo Classic",
+        "spawn": null,
+        "price": 660000
+      },
+      {
+        "doc": "Grotti Turismo Omaggio",
+        "spawn": null,
+        "price": 1100000
+      },
+      {
+        "doc": "Grotti Cheetah Classic",
+        "spawn": null,
+        "price": 600000
+      },
+      {
+        "doc": "Grotti Brioso 300",
+        "spawn": null,
+        "price": 142000
+      },
+      {
+        "doc": "Grotti Carbonizzare",
+        "spawn": "Carbonizzare",
+        "price": 740000
+      },
+      {
+        "doc": "Grotti Bestia GTS",
+        "spawn": "BestiaGTS",
+        "price": 680000
+      },
+      {
+        "doc": "Grotti Stinger",
+        "spawn": "Stinger",
+        "price": 800000
+      },
+      {
+        "doc": "Grotti Itali GTO Stinger TT",
+        "spawn": "Italigto",
+        "price": 850000
+      },
+      {
+        "doc": "Grotti Turismo R",
+        "spawn": "Turismor",
+        "price": 1300000
+      },
+      {
+        "doc": "Grotti Itali GTO",
+        "spawn": "Italigto",
+        "price": 2500000
+      },
+      {
+        "doc": "Grotti Cheetah",
+        "spawn": "Cheetah",
+        "price": 1200000
+      },
+      {
+        "doc": "Grotti Visione",
+        "spawn": "Visione",
+        "price": 4500000
+      },
+      {
+        "doc": "Grotti GT500",
+        "spawn": "Gt500",
+        "price": 1250000
+      },
+      {
+        "doc": "Grotti Stinger GT",
+        "spawn": "Stingergt",
+        "price": 900000
+      },
+      {
+        "doc": "Grotti Furia",
+        "spawn": "Furia",
+        "price": 4000000
+      },
+      {
+        "doc": "Grotti Itali RSX",
+        "spawn": null,
+        "price": 2700000
+      },
+      {
+        "doc": "Annis Hellion",
+        "spawn": "Hellion",
+        "price": 160000
+      },
+      {
+        "doc": "Annis Savestra",
+        "spawn": "Savestra",
+        "price": 57000
+      },
+      {
+        "doc": "Annis Elegy Retro Custom",
+        "spawn": null,
+        "price": 380000
+      },
+      {
+        "doc": "Annis Euros",
+        "spawn": "euros",
+        "price": 670000
+      },
+      {
+        "doc": "Annis Remus",
+        "spawn": "remus",
+        "price": 690000
+      },
+      {
+        "doc": "Annis ZR350",
+        "spawn": "zr350",
+        "price": 750000
+      },
+      {
+        "doc": "Annis Elegy RH8",
+        "spawn": null,
+        "price": 600000
+      },
+      {
+        "doc": "Annis 300R",
+        "spawn": null,
+        "price": 910000
+      },
+      {
+        "doc": "Emperor Habanero",
+        "spawn": "Habanero",
+        "price": 61000
+      },
+      {
+        "doc": "Emperor Vectre",
+        "spawn": "vectre",
+        "price": 620000
+      },
+      {
+        "doc": "Emperor ETR1",
+        "spawn": null,
+        "price": 61000
+      },
+      {
+        "doc": "Enus Cognoscenti Cabrio",
+        "spawn": null,
+        "price": 2200000
+      },
+      {
+        "doc": "Enus Cognoscenti",
+        "spawn": "Cognoscenti",
+        "price": 600000
+      },
+      {
+        "doc": "Enus Huntley S",
+        "spawn": null,
+        "price": 1500000
+      },
+      {
+        "doc": "Enus Super Diamond",
+        "spawn": null,
+        "price": 840000
+      },
+      {
+        "doc": "Enus Windsor",
+        "spawn": "Windsor",
+        "price": 2000000
+      },
+      {
+        "doc": "Enus Windsor Drop",
+        "spawn": null,
+        "price": 700000
+      },
+      {
+        "doc": "Enus Jubilee",
+        "spawn": "Jubilee",
+        "price": 2000000
+      },
+      {
+        "doc": "Enus Paragon R",
+        "spawn": null,
+        "price": 2800000
+      },
+      {
+        "doc": "Enus Deity",
+        "spawn": null,
+        "price": 2300000
+      },
+      {
+        "doc": "Enus Stafford",
+        "spawn": "Stafford",
+        "price": 2300000
+      },
+      {
+        "doc": "Overflod Imorgon",
+        "spawn": "Imorgon",
+        "price": 900000
+      },
+      {
+        "doc": "Overflod Entity XF",
+        "spawn": "EntityXF",
+        "price": 850000
+      },
+      {
+        "doc": "Overflod Zeno",
+        "spawn": "zeno",
+        "price": 1550000
+      },
+      {
+        "doc": "Overflod Entity MT",
+        "spawn": null,
+        "price": 2550000
+      },
+      {
+        "doc": "Obey Tailgater",
+        "spawn": "Tailgater",
+        "price": 114000
+      },
+      {
+        "doc": "Obey Rocoto",
+        "spawn": "Rocoto",
+        "price": 270000
+      },
+      {
+        "doc": "Obey Tailgater S",
+        "spawn": null,
+        "price": 750000
+      },
+      {
+        "doc": "Obey 9F",
+        "spawn": null,
+        "price": 720000
+      },
+      {
+        "doc": "Obey 9F Cabrio",
+        "spawn": null,
+        "price": 740000
+      },
+      {
+        "doc": "Obey Omnis",
+        "spawn": "Omnis",
+        "price": 695000
+      },
+      {
+        "doc": "Obey I-Wagen",
+        "spawn": "iwagen",
+        "price": 810000
+      },
+      {
+        "doc": "Obey 8F Drafter",
+        "spawn": null,
+        "price": 1910000
+      },
+      {
+        "doc": "Obey Omnis e-GT",
+        "spawn": "omnisegt",
+        "price": 1210000
+      },
+      {
+        "doc": "Obey 10F",
+        "spawn": null,
+        "price": 1310000
+      },
+      {
+        "doc": "Ocelot F620",
+        "spawn": "F620",
+        "price": 136000
+      },
+      {
+        "doc": "Ocelot Jackal",
+        "spawn": "Jackal",
+        "price": 180000
+      },
+      {
+        "doc": "Ocelot Lynx",
+        "spawn": "Lynx",
+        "price": 600000
+      },
+      {
+        "doc": "Ocelot Pariah",
+        "spawn": "Pariah",
+        "price": 740000
+      },
+      {
+        "doc": "Ocelot Penetrator",
+        "spawn": "Penetrator",
+        "price": 1250000
+      },
+      {
+        "doc": "Ocelot XA-21",
+        "spawn": "Xa21",
+        "price": 2640000
+      },
+      {
+        "doc": "Ocelot Jugular",
+        "spawn": "Jugular",
+        "price": 1550000
+      },
+      {
+        "doc": "Ocelot Locust",
+        "spawn": "Locust",
+        "price": 2000000
+      },
+      {
+        "doc": "Ocelot Virtue",
+        "spawn": null,
+        "price": 2740000
+      },
+      {
+        "doc": "Dewbauchee Exemplar",
+        "spawn": null,
+        "price": 220000
+      },
+      {
+        "doc": "Dewbauchee Massacro №2",
+        "spawn": "Dewbaucheemassacro2",
+        "price": 505000
+      },
+      {
+        "doc": "Dewbauchee Rapid GT",
+        "spawn": "Rapidgt",
+        "price": 190000
+      },
+      {
+        "doc": "Dewbauchee JB 700W",
+        "spawn": null,
+        "price": 1400000
+      },
+      {
+        "doc": "Dewbauchee Specter Custom",
+        "spawn": null,
+        "price": 1010000
+      },
+      {
+        "doc": "Dewbauchee Seven-70",
+        "spawn": "Seven70",
+        "price": 1440000
+      },
+      {
+        "doc": "Dewbauchee Champion",
+        "spawn": null,
+        "price": 1450000
+      },
+      {
+        "doc": "Dewbauchee Vagner",
+        "spawn": null,
+        "price": 3358200
+      },
+      {
+        "doc": "Dewbauchee Rapid GT Classic",
+        "spawn": "Rapidgt",
+        "price": 1140000
+      },
+      {
+        "doc": "Lampadati Felon",
+        "spawn": "Felon",
+        "price": 166000
+      },
+      {
+        "doc": "Lampadati Tropos Rallye",
+        "spawn": null,
+        "price": 670000
+      },
+      {
+        "doc": "Lampadati Felon GT",
+        "spawn": null,
+        "price": 200000
+      },
+      {
+        "doc": "Lampadati Novak",
+        "spawn": "Novak",
+        "price": 440000
+      },
+      {
+        "doc": "Lampadati Komoda",
+        "spawn": "Komoda",
+        "price": 550000
+      },
+      {
+        "doc": "Lampadati Cinquemila",
+        "spawn": "cinquemila",
+        "price": 550000
+      },
+      {
+        "doc": "Lampadati Corsita",
+        "spawn": "corsita",
+        "price": 1600000
+      },
+      {
+        "doc": "Fathom FQ 2",
+        "spawn": "FQ2",
+        "price": 270000
+      },
+      {
+        "doc": "Fathom FR36",
+        "spawn": null,
+        "price": 550000
+      },
+      {
+        "doc": "Progen GP №1",
+        "spawn": "GP1",
+        "price": 540000
+      },
+      {
+        "doc": "Progen Itali GTB",
+        "spawn": "Italigtb",
+        "price": 1700000
+      },
+      {
+        "doc": "Progen T20",
+        "spawn": "T20",
+        "price": 3700000
+      },
+      {
+        "doc": "Progen Emerus",
+        "spawn": "Emerus",
+        "price": 2950000
+      },
+      {
+        "doc": "Pegassi Infernus Classic",
+        "spawn": null,
+        "price": 580000
+      },
+      {
+        "doc": "Pegassi Torero",
+        "spawn": "Torero",
+        "price": 540000
+      },
+      {
+        "doc": "Pegassi Infernus",
+        "spawn": "Infernus",
+        "price": 680000
+      },
+      {
+        "doc": "Pegassi Monroe",
+        "spawn": "Monroe",
+        "price": 1300000
+      },
+      {
+        "doc": "Pegassi Toros",
+        "spawn": "Toros",
+        "price": 2800000
+      },
+      {
+        "doc": "Pegassi Reaper",
+        "spawn": "Reaper",
+        "price": 2200000
+      },
+      {
+        "doc": "Pegassi Tempesta",
+        "spawn": "Tempesta",
+        "price": 2210000
+      },
+      {
+        "doc": "Pegassi Vacca",
+        "spawn": "Vacca",
+        "price": 1500000
+      },
+      {
+        "doc": "Pegassi Zentorno",
+        "spawn": "Zentorno",
+        "price": 5000000
+      },
+      {
+        "doc": "Pegassi Tezeract",
+        "spawn": null,
+        "price": 5500000
+      },
+      {
+        "doc": "Pegassi Zorrusso",
+        "spawn": "Zorrusso",
+        "price": 2550000
+      },
+      {
+        "doc": "Pegassi Ignus",
+        "spawn": null,
+        "price": 2550000
+      },
+      {
+        "doc": "Pegassi Osiris",
+        "spawn": "Osiris",
+        "price": 2900000
+      },
+      {
+        "doc": "Pegassi Torero XO",
+        "spawn": null,
+        "price": 840000
+      },
+      {
+        "doc": "Hijak Khamelion",
+        "spawn": null,
+        "price": 1000000
+      },
+      {
+        "doc": "Coil Raiden",
+        "spawn": null,
+        "price": 800000
+      },
+      {
+        "doc": "Coil Brawler",
+        "spawn": "Brawler",
+        "price": 280000
+      },
+      {
+        "doc": "Coil Voltic",
+        "spawn": "Voltic",
+        "price": 1000000
+      },
+      {
+        "doc": "Coil Cyclone",
+        "spawn": "Cyclone",
+        "price": 2500000
+      },
+      {
+        "doc": "Maibatsu MonstroCiti",
+        "spawn": null,
+        "price": 230000
+      },
+      {
+        "doc": "Maibatsu Penumbra",
+        "spawn": "Penumbra",
+        "price": 320000
+      },
+      {
+        "doc": "Maibatsu Penumbra FF",
+        "spawn": null,
+        "price": 280000
+      },
+      {
+        "doc": "Pfister Comet Retro Custom",
+        "spawn": null,
+        "price": 630000
+      },
+      {
+        "doc": "Pfister Comet Safari",
+        "spawn": null,
+        "price": 660000
+      },
+      {
+        "doc": "Pfister Comet SR",
+        "spawn": null,
+        "price": 690000
+      },
+      {
+        "doc": "Pfister Comet S2",
+        "spawn": null,
+        "price": 710000
+      },
+      {
+        "doc": "Pfister Comet S2 Cabrio",
+        "spawn": null,
+        "price": 720000
+      },
+      {
+        "doc": "Pfister Growler",
+        "spawn": "growler",
+        "price": 675000
+      },
+      {
+        "doc": "Pfister Comet",
+        "spawn": null,
+        "price": 600000
+      },
+      {
+        "doc": "Pfister Neon",
+        "spawn": "Neon",
+        "price": 1050000
+      },
+      {
+        "doc": "Pfister Astron",
+        "spawn": "astron",
+        "price": 2800000
+      },
+      {
+        "doc": "Pfister 811",
+        "spawn": null,
+        "price": 3000000
+      },
+      {
+        "doc": "Schyster Fusilade",
+        "spawn": null,
+        "price": 195000
+      },
+      {
+        "doc": "Schyster Deviant",
+        "spawn": null,
+        "price": 1200000
+      },
+      {
+        "doc": "Invetero Coquette",
+        "spawn": "Coquette",
+        "price": 680000
+      },
+      {
+        "doc": "Invetero Coquette Classic",
+        "spawn": null,
+        "price": 1050000
+      },
+      {
+        "doc": "Invetero Coquette D10",
+        "spawn": null,
+        "price": 1440000
+      },
+      {
+        "doc": "Truffade Nero",
+        "spawn": "Nero",
+        "price": 3500000
+      },
+      {
+        "doc": "Truffade Adder",
+        "spawn": "Adder",
+        "price": 3200000
+      },
+      {
+        "doc": "Truffade Thrax",
+        "spawn": "Thrax",
+        "price": 3900000
+      },
+      {
+        "doc": "Truffade Nero Custom",
+        "spawn": null,
+        "price": 3600000
+      },
+      {
+        "doc": "RUNE Cheburek",
+        "spawn": null,
+        "price": 25000
+      },
+      {
+        "doc": "Maxwell Asbo",
+        "spawn": null,
+        "price": 18000
+      },
+      {
+        "doc": "Penaud La Coureuse",
+        "spawn": null,
+        "price": 210000
+      },
+      {
+        "doc": "Cypher",
+        "spawn": "cypher",
+        "price": 650000
+      },
+      {
+        "doc": "Vysser Neo",
+        "spawn": null,
+        "price": 1250000
+      },
+      {
+        "doc": "Rhinehart",
+        "spawn": null,
+        "price": 860000
+      },
+      {
+        "doc": "Classique Broadway",
+        "spawn": null,
+        "price": 124500
+      },
+      {
+        "doc": "Toundra Panthere",
+        "spawn": null,
+        "price": 2550000
+      },
+      {
+        "doc": "Willard Eudora",
+        "spawn": null,
+        "price": 29500
+      }
+    ],
+    "water": [
+      {
+        "doc": "Seashark",
+        "spawn": "seashark",
+        "price": 250000
+      },
+      {
+        "doc": "Seashark №3",
+        "spawn": "seashark3",
+        "price": 280000
+      },
+      {
+        "doc": "Nagasaki Dinghy",
+        "spawn": "dinghy",
+        "price": 300000
+      },
+      {
+        "doc": "Nagasaki Dinghy №2",
+        "spawn": "dinghy2",
+        "price": 320000
+      },
+      {
+        "doc": "Nagasaki Dinghy №3",
+        "spawn": "dinghy3",
+        "price": 360000
+      },
+      {
+        "doc": "Nagasaki Dinghy №4",
+        "spawn": "dinghy4",
+        "price": 400000
+      },
+      {
+        "doc": "Shitzu Suntrap",
+        "spawn": "suntrap",
+        "price": 600000
+      },
+      {
+        "doc": "Shitzu Jetmax",
+        "spawn": "jetmax",
+        "price": 900000
+      },
+      {
+        "doc": "Shitzu Squalo",
+        "spawn": "squalo",
+        "price": 1300000
+      },
+      {
+        "doc": "Shitzu Tropic",
+        "spawn": "tropic",
+        "price": 1350000
+      },
+      {
+        "doc": "Shitzu Tropic №2",
+        "spawn": "tropic2",
+        "price": 1350000
+      },
+      {
+        "doc": "Pegassi Speeder",
+        "spawn": "speeder",
+        "price": 1500000
+      },
+      {
+        "doc": "Pegassi Speeder №2",
+        "spawn": "speeder2",
+        "price": 1500000
+      },
+      {
+        "doc": "Shitzu Longfin",
+        "spawn": "longfin",
+        "price": 2000000
+      },
+      {
+        "doc": "Lampadati Toro",
+        "spawn": "toro",
+        "price": 3000000
+      },
+      {
+        "doc": "Lampadati Toro №2",
+        "spawn": "toro2",
+        "price": 3000000
+      },
+      {
+        "doc": "Dinka Marquis*",
+        "spawn": "marquis",
+        "price": 10000000
+      }
+    ]
+  }
+}

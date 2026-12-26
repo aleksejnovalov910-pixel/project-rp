@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Freedom Casino</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            user-select: none;
+            -moz-user-select: none;
+            -webkit-user-select: none;
+            font-family: "Geometria Regular", "Geometria Light", sans-serif;
+            margin: 0;
+			overflow: hidden;
+        }
+		[v-cloak] {
+			display: none;
+		}
+    </style>
+	<link rel="stylesheet" href="./assets/fonts/geometria/stylesheet.css?v=roulette16">
+	<link rel="stylesheet" href="./assets/css/casinobet.css?v=roulette16">
+    <script src="./assets/js/library/vue.js"></script>
+</head>
+<body style="display:block">
+	<div id="casino-root">
+		<div v-cloak class="casino-bet casino-bet-modern" v-show="active">
+			<div class="backgroundcasino1"></div>
+			<div class="backgroundcasino2"></div>
+
+			<div class="casino-panel">
+				<div class="stake-block">
+					<div class="label">ставка</div>
+					<div class="stepper">
+						<button class="step-btn" @click="minusAct">-</button>
+						<input class="value-input" type="text" v-model="val" @input="onlyDigits">
+						<button class="step-btn" @click="plusAct">+</button>
+					</div>
+				</div>
+
+				<div class="chips-block">
+					<div class="bet-delta" v-if="betDelta !== null">-{{betDelta}}</div>
+					<div class="chip-icon"></div>
+					<div class="chips-count">{{chips}}</div>
+				</div>
+
+				<div class="timer-right">
+					<div class="countdown-label">{{ countdownText }}</div>
+				</div>
+
+				<div class="exit-text" @click="close">выйти (ESC)</div>
+			</div>
+
+			<div class="recent-numbers">
+				<div
+					v-for="number in recentNumbers"
+					:key="number"
+					class="recent-number"
+					:class="numberClass(number)"
+				>{{displayNumber(number)}}</div>
+			</div>
+
+			<button class="start-button-bottom" @click="accept" v-if="timeToStart != 0">ПОДТВЕРДИТЬ СТАВКУ</button>
+		</div>
+	</div>
+    <script src="./assets/js/jquery-3.2.1.min.js"></script>
+	<script src="./assets/js/casinobet.js?v=roulette16"></script>
+</body>
+</html>

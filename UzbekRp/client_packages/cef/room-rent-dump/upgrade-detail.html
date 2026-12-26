@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Покупка улучшения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar" class="hidden"></div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="upgrade-detail-mode buttons-vertical-mode">
+                <div id="location-header" class="room-location-title"></div>
+                <div id="upgrade-title" class="room-detail-title"></div>
+                <div id="dialog-content-area">
+                    <div id="upgrade-description"></div>
+                    <div class="room-price-block">
+                        <div><span class="label">Цена: </span><span class="value" id="upgrade-price"></span></div>
+                        <div class="room-muted-text" id="upgrade-rent"></div>
+                    </div>
+                    <div class="pay-hint">Оплата производится только наличными.</div>
+                </div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn green" id="btn-buy">Купить</button>
+                    <button type="button" class="yk-btn list-mt-10" id="btn-back">Назад</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var params = RoomRent.getQueryParams();
+            var state = RoomRent.getRoomState();
+            var upgradeId = params.get('upgrade') || 'warehouse_slots';
+            var slotLevel = parseInt(params.get('slotLevel') || '0', 10);
+            var upgrade = RoomRent.getUpgradeConfig(upgradeId);
+
+            if (!upgrade) {
+                window.location.replace(RoomRent.buildUpgradesUrl(state));
+                return;
+            }
+
+            document.getElementById('location-header').textContent = RoomRent.LOCATION_TITLE;
+            document.getElementById('upgrade-title').textContent = upgrade.title;
+            document.getElementById('upgrade-description').textContent = upgrade.description;
+            document.getElementById('upgrade-price').textContent = RoomRent.formatMoney(upgrade.price) + '$';
+            document.getElementById('upgrade-rent').textContent =
+                'Аренда помещения с улучшением: ' +
+                RoomRent.formatMoney(state.rent + upgrade.rentAdd) +
+                '$ / день';
+
+            function goBack() {
+                window.location.href = RoomRent.buildUpgradesUrl(state);
+            }
+
+            document.getElementById('btn-buy').addEventListener('click', function () {
+                RoomRent.buyUpgrade(state, upgradeId, slotLevel || null);
+            });
+
+            document.getElementById('btn-back').addEventListener('click', goBack);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    goBack();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

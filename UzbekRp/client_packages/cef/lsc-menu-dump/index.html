@@ -1,0 +1,608 @@
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var isRage = String(location.href).indexOf("package://") === 0;
+            window.LSC_MENU_BASE = isRage ? "package://cef/lsc-menu-dump/" : "";
+            window.LSC_MENU_IS_RAGE = isRage;
+            window.LSC_MENU_IS_BROWSER = !isRage;
+            if (!isRage) {
+                document.documentElement.className = "browser-preview";
+            }
+            var b = window.LSC_MENU_BASE;
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/fonts.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/help.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'css/style.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'css/lscMenu.css">');
+            if (!isRage) {
+                document.write('<link rel="stylesheet" href="' + b + 'css/preview.css">');
+            }
+            document.write('<script src="' + b + 'lib/js/jquery.js"><\/script>');
+            if (isRage) {
+                document.write('<script src="' + b + 'lib/js/rage-rpc.min.js"><\/script>');
+            } else {
+                document.write('<script src="' + b + 'lib/js/browserStub.js"><\/script>');
+            }
+            document.write('<script src="' + b + 'lib/js/vue.dev.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/vue-color.min.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/serverAPI.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/preventSelection.js"><\/script>');
+            document.write('<script src="' + b + 'js/menuManager.js"><\/script>');
+        })();
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+        html.browser-preview, html.browser-preview body {
+            background: #1a2332;
+        }
+        #shop_lsCustom {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body scroll="no" style="overflow: hidden; width: 100%; height: 100%;">
+<div id="lsc-preview-bar">
+    <span class="lsc-preview-title">LSC Menu dump</span>
+    <label for="lsc-preview-preset">Транспорт</label>
+    <select id="lsc-preview-preset">
+        <option value="car">Автомобиль</option>
+        <option value="moto">Мотоцикл</option>
+    </select>
+    <label for="lsc-preview-screen">Экран</label>
+    <select id="lsc-preview-screen">
+        <option value="">Главное меню</option>
+        <option value="color">Цвет — палитра</option>
+        <option value="color-type">Цвет — тип</option>
+        <option value="internal">Внутренние моды</option>
+        <option value="external">Внешние моды</option>
+        <option value="wheels">Колёса</option>
+        <option value="light">Свет / неон</option>
+        <option value="keys">Ключи</option>
+    </select>
+    <button type="button" id="lsc-preview-reload">Применить</button>
+</div>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;">
+    <defs>
+        <linearGradient id="ykTabGradActive" gradientTransform="rotate(90)">
+            <stop offset="0%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#FA5C01"/>
+        </linearGradient>
+    </defs>
+</svg>
+<div id="shop_lsCustom">
+    <template>
+    <div v-if="loaded">
+        <div class="yk-shadow-block-right" style="width: 297px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: relative; padding: 10px 00px;">
+                <div v-show="currentTab === -10" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(0)" :class="{'active': currentSub === 0}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Выбрать цвет</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(1)" :class="{'active': currentSub === 1}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Выбрать тип</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(2)" :class="{'active': currentSub === 2}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Перламутровый цвет</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(3)" :class="{'active': currentSub === 3}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Цвет колёс</div>
+                    </div>
+                </div>
+                <div v-show="currentTab === -20" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(0)" :class="{'active': currentSub === 0}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Сделать новый ключ</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(1)" :class="{'active': currentSub === 1}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Сменить замки</div>
+                    </div>
+                </div>
+                <div v-show="currentTab === -30" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div v-if="!data.isMoto" class="yk-shadow-block-item" v-on:click.stop="selectSub(0); setCamera(-30);" :class="{'active': currentSub === 0}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ data.neonPrice == 4000 ? 'Поменять цвет неона' : 'Поставить неон' }}</div>
+                    </div>
+                    <div v-if="!data.isMoto" class="yk-shadow-block-item" v-on:click.stop="selectSub(1); setCamera(-30);" :class="{'active': currentSub === 1}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Удалить неон</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="currentUniversalMod = -1; selectSub(2); setCamera(-1);" :class="{'active': currentSub === 2}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Цвет фар</div>
+                    </div>
+                </div>
+                <div v-for="mainModTab in [ 14, 23, 24, 48 ]" v-show="currentTab === mainModTab" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-for="i in data.modsCount['' + currentTab]" v-on:click.stop="selectSub(i); selectMod(currentTab, i);" :class="{'active': currentSub === i}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ i == -1 ? 'Стандартный вариант' : 'Вариант ' + (i + 1) }}</div>
+                    </div>
+                </div>
+                <div v-show="currentTab === 55" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(0); selectMod(currentTab, -1);" :class="{'active': currentSub === 0}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Без тонировки</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(3); selectMod(currentTab, 2);" :class="{'active': currentSub === 3}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Дымовые</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(2); selectMod(currentTab, 1);" :class="{'active': currentSub === 2}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Тёмные дымные стёкла</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectSub(1); selectMod(currentTab, 0);" :class="{'active': currentSub === 1}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Лимузин</div>
+                    </div>
+                </div>
+                <div v-show="currentMenuTab === 0" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectTab(11, 0);" :class="{'active': currentTab === 11}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Двигатель</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectTab(12, 0);" :class="{'active': currentTab === 12}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Тормоза</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectTab(13, 0);" :class="{'active': currentTab === 13}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Трансмиссия</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectTab(15, 0);" :class="{'active': currentTab === 15}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Подвеска</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-on:click.stop="selectTab(18, 0);" :class="{'active': currentTab === 18}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Турбо</div>
+                    </div>
+                </div>
+                <div v-show="currentMenuTab === 1" id="menuMainRightList" class="yk-scroll hidden" style="height: calc(100% - 50px);">
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['0'].length > 1" v-on:click.stop="selectTab(0, 1);" :class="{'active': currentTab === 0}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Спойлер</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['1'].length > 1" v-on:click.stop="selectTab(1, 1);" :class="{'active': currentTab === 1}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Бампер</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['2'].length > 1" v-on:click.stop="selectTab(2, 1);" :class="{'active': currentTab === 2}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Задний бампер</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['3'].length > 1" v-on:click.stop="selectTab(3, 1);" :class="{'active': currentTab === 3}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Боковая юбка</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['4'].length > 1" v-on:click.stop="selectTab(4, 1);" :class="{'active': currentTab === 4}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Выхлоп</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['5'].length > 1" v-on:click.stop="selectTab(5, 1);" :class="{'active': currentTab === 5}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Рама</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['6'].length > 1" v-on:click.stop="selectTab(6, 1);" :class="{'active': currentTab === 6}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Решётка</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['7'].length > 1" v-on:click.stop="selectTab(7, 1);" :class="{'active': currentTab === 7}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Капот</div>
+                    </div>
+                    <div class="yk-shadow-block-item" v-show="data.modsCount['10'].length > 1" v-on:click.stop="selectTab(10, 1);" :class="{'active': currentTab === 10}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">Крыша</div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; top: 50%; left: 100%; transform: translate(-50%, -50%);">
+                <div v-on:click.stop.capture="selectTab(-10)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === -10}" style="width: 55px; height: 55px;">
+                        <svg width="31" height="31" viewBox="0 0 31 31" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M24.6426 14.5918C22.6625 14.5918 21.0472 12.9992 21.0104 11.0276C20.4576 10.7988 19.8521 10.4865 19.1839 10.1417C17.5366 9.29195 15.4864 8.23438 13.623 8.23438C13.1215 8.23438 12.7148 7.82774 12.7148 7.32617C12.7148 6.8246 13.1215 6.41797 13.623 6.41797C15.4864 6.41797 17.5366 5.3604 19.1839 4.51062C19.8521 4.16587 20.4576 3.85357 21.0104 3.6247C21.0465 1.65366 22.6551 0 24.6426 0C26.4986 0 27.9789 1.42963 28.2348 3.14517C29.8917 3.84703 31 5.48149 31 7.32617C31 9.17116 29.8913 10.8058 28.234 11.5075C27.9688 13.2513 26.4593 14.5918 24.6426 14.5918ZM4.48047 3.63281C3.97847 3.63281 3.57227 4.03902 3.57227 4.54102V6.35742H9.08203V4.54102C9.08203 4.03902 8.67582 3.63281 8.17383 3.63281H4.48047ZM11.8066 31H0.847656C0.345662 31 0 30.5938 0 30.0918V15.4395C0 14.4258 0.360072 13.4698 0.823256 12.7148H11.831C12.2942 13.4698 12.7148 14.4258 12.7148 15.4395V18.2246H6.29688C5.79488 18.2246 5.38867 18.6308 5.38867 19.1328V24.582C5.38867 25.084 5.79488 25.4902 6.29688 25.4902H12.7148V30.0918C12.7148 30.5938 12.3086 31 11.8066 31ZM1.75586 10.8984H10.8984V9.08203C10.8984 8.58004 10.4922 8.17383 9.99023 8.17383H2.66406C2.16207 8.17383 1.75586 8.58004 1.75586 9.08203V10.8984ZM12.7148 20.041H7.20508V23.6738H12.7148V20.041Z" />
+                        </svg>                                                                                 
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ЦВЕТ
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectMenuTab(0, -1, -1, -1)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentMenuTab === 0}" style="width: 55px; height: 55px;">
+                        <svg width="28" height="28" viewBox="0 0 28 28" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M26.3047 2.51562H12.3047C5.51959 2.51562 0 8.03522 0 14.8203C0 21.6054 5.51959 27.125 12.3047 27.125C19.0898 27.125 24.6094 21.6054 24.6094 14.8203C24.6094 13.4034 24.3695 12.0295 23.9046 10.7188H16.3105C17.3787 11.7621 18.0469 13.213 18.0469 14.8203C18.0469 17.9862 15.4706 20.5625 12.3047 20.5625C9.13879 20.5625 6.5625 17.9862 6.5625 14.8203C6.5625 11.6544 9.13879 9.07812 12.3047 9.07812H26.3047V10.7188H28V0.875H26.3047V2.51562ZM16.3384 15.4911C16.3749 15.2715 16.4063 15.05 16.4063 14.8201C16.4063 14.2487 16.2875 13.705 16.0754 13.2104L15.2703 13.2587C14.955 13.278 14.6548 13.3668 14.3754 13.5014C14.513 13.7169 14.6142 13.9556 14.6796 14.2091C15.3371 14.4815 15.9052 14.922 16.3384 15.4911ZM8.20312 14.8203C8.20312 14.5904 8.23453 14.3689 8.27106 14.1493C8.70428 14.7184 9.27231 15.1589 9.92984 15.4312C9.99521 15.6848 10.0965 15.9234 10.234 16.139C9.95462 16.2735 9.65448 16.3624 9.33917 16.3816L8.53403 16.4299C8.3219 15.9354 8.20312 15.3917 8.20312 14.8203ZM12.7873 10.7677L12.4353 11.471C12.2939 11.7544 12.221 12.0599 12.1986 12.3701C12.2149 12.3694 12.2309 12.3671 12.2468 12.3649C12.2659 12.3621 12.285 12.3594 12.3048 12.3594C12.5338 12.3594 12.7512 12.4011 12.9619 12.4598C13.5237 12.0279 14.1859 11.757 14.8924 11.6645C14.3028 11.1802 13.5829 10.8626 12.7873 10.7677ZM10.8684 10.9922C10.5938 11.6504 10.496 12.3596 10.5877 13.0626C10.4024 13.2436 10.2533 13.4574 10.1322 13.689C9.87415 13.514 9.64536 13.2982 9.46976 13.0331L9.03354 12.3726C9.49903 11.752 10.1305 11.2701 10.8684 10.9922ZM15.5759 17.268L15.1397 16.6075C14.9641 16.3424 14.7353 16.1264 14.4772 15.9517C14.3561 16.1832 14.207 16.3971 14.0218 16.578C14.1134 17.281 14.0156 17.9903 13.7411 18.6482C14.4789 18.3705 15.1102 17.8886 15.5759 17.268ZM12.3047 14C12.7574 14 13.125 14.3676 13.125 14.8203C13.125 15.273 12.7574 15.6406 12.3047 15.6406C11.852 15.6406 11.4844 15.273 11.4844 14.8203C11.4844 14.3676 11.852 14 12.3047 14ZM12.1742 18.1699C12.3156 17.8864 12.3885 17.5809 12.4109 17.2707C12.3946 17.2714 12.3786 17.2737 12.3627 17.276H12.3627H12.3626C12.3436 17.2787 12.3245 17.2814 12.3048 17.2814C12.0757 17.2814 11.8583 17.2398 11.6476 17.181C11.0858 17.613 10.4236 17.8838 9.71714 17.9763C10.3067 18.4606 11.0269 18.7785 11.8222 18.8733L12.1742 18.1699ZM23.7297 22.7927C24.2635 23.2441 24.6094 23.9104 24.6094 24.6641C24.6094 26.0231 23.5075 27.125 22.1484 27.125C21.3948 27.125 20.7285 26.7791 20.2771 26.2453C21.6206 25.3051 22.7895 24.1362 23.7297 22.7927ZM4.33228 3.39532C3.88089 2.86148 3.2146 2.51562 2.46094 2.51562C1.10187 2.51562 0 3.61749 0 4.97656C0 5.73022 0.345856 6.39651 0.8797 6.8479C1.81985 5.50443 2.9888 4.33548 4.33228 3.39532ZM0 24.6641C0 23.9104 0.345856 23.2441 0.8797 22.7927C1.81985 24.1362 2.9888 25.3051 4.33228 26.2453C3.88089 26.7791 3.2146 27.125 2.46094 27.125C1.10187 27.125 0 26.0231 0 24.6641Z" />
+                        </svg>
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ВНУТРЕННИЕ МОДИФИКАЦИИ
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectMenuTab(1, -1, -1, -1)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentMenuTab === 1}" style="width: 55px; height: 55px;">
+                        <svg width="40" height="14" viewBox="0 0 40 14" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M32.5 4.3125C37.0787 4.3125 39.463 8.35938 39.5625 8.53195C39.6444 8.67434 39.6875 8.83573 39.6875 9V11.5C39.6875 11.7486 39.5887 11.9871 39.4129 12.1629C39.2371 12.3387 38.9986 12.4375 38.75 12.4375H36.2864C36.6713 11.7725 36.8744 11.0178 36.875 10.2494C36.8756 9.48104 36.6739 8.72604 36.2901 8.06038C35.9063 7.39472 35.3539 6.84189 34.6886 6.45751C34.0232 6.07312 33.2684 5.87075 32.5 5.87075C31.7316 5.87075 30.9768 6.07312 30.3114 6.45751C29.6461 6.84189 29.0937 7.39472 28.7099 8.06038C28.3261 8.72604 28.1244 9.48104 28.125 10.2494C28.1256 11.0178 28.3287 11.7725 28.7136 12.4375H12.5364C12.9084 11.7946 13.1105 11.0676 13.1238 10.325C13.1372 9.58237 12.9612 8.84858 12.6125 8.19276C12.2639 7.53695 11.754 6.9807 11.1309 6.57642C10.5078 6.17214 9.79209 5.93314 9.05112 5.88194C8.31015 5.83074 7.56834 5.96903 6.89559 6.28378C6.22283 6.59852 5.64128 7.07936 5.20573 7.68099C4.77018 8.28262 4.49497 8.98523 4.40603 9.72263C4.31709 10.46 4.41734 11.2079 4.69734 11.8959L1.06609 11.1693C0.853584 11.1268 0.662366 11.012 0.524973 10.8444C0.387579 10.6768 0.312497 10.4667 0.3125 10.25V5.25C0.3125 5.05324 0.37441 4.86147 0.489457 4.70185C0.604503 4.54223 0.766855 4.42285 0.953516 4.36062L4.58844 3.14898C5.25586 2.71781 8.71914 0.5625 11.25 0.5625H18.75C21.3563 0.5625 24.9514 2.8482 25.4637 3.18281C25.7645 3.32117 28.0761 4.3125 32.5 4.3125ZM15 9.9375H18.75C18.9986 9.9375 19.2371 9.83873 19.4129 9.66291C19.5887 9.4871 19.6875 9.24864 19.6875 9C19.6875 8.75136 19.5887 8.5129 19.4129 8.33709C19.2371 8.16127 18.9986 8.0625 18.75 8.0625H15C14.7514 8.0625 14.5129 8.16127 14.3371 8.33709C14.1613 8.5129 14.0625 8.75136 14.0625 9C14.0625 9.24864 14.1613 9.4871 14.3371 9.66291C14.5129 9.83873 14.7514 9.9375 15 9.9375ZM21.9792 9.7795C22.1333 9.88252 22.3146 9.9375 22.5 9.9375C22.7486 9.9375 22.9871 9.83873 23.1629 9.66291C23.3387 9.4871 23.4375 9.24864 23.4375 9C23.4375 8.81458 23.3825 8.63332 23.2795 8.47915C23.1765 8.32498 23.0301 8.20482 22.8588 8.13386C22.6875 8.06291 22.499 8.04434 22.3171 8.08051C22.1352 8.11669 21.9682 8.20598 21.8371 8.33709C21.706 8.4682 21.6167 8.63525 21.5805 8.8171C21.5443 8.99896 21.5629 9.18746 21.6339 9.35876C21.7048 9.53007 21.825 9.67649 21.9792 9.7795ZM22.5 4.625C22.6456 4.62499 22.7891 4.5911 22.9193 4.52602L24.688 3.64164C23.3733 2.86719 20.7656 1.5 18.75 1.5H11.25C9.44992 1.5 7.1782 2.59031 5.77633 3.375H8.75C11.0625 3.375 14.657 4.56148 14.7035 4.57688C14.7991 4.60875 14.8992 4.625 15 4.625H22.5ZM25.7292 9.7795C25.8833 9.88252 26.0646 9.9375 26.25 9.9375C26.4986 9.9375 26.7371 9.83873 26.9129 9.66291C27.0887 9.4871 27.1875 9.24864 27.1875 9C27.1875 8.81458 27.1325 8.63332 27.0295 8.47915C26.9265 8.32498 26.7801 8.20482 26.6088 8.13386C26.4375 8.06291 26.249 8.04434 26.0671 8.08051C25.8852 8.11669 25.7182 8.20598 25.5871 8.33709C25.456 8.4682 25.3667 8.63525 25.3305 8.8171C25.2943 8.99896 25.3129 9.18746 25.3839 9.35876C25.4548 9.53007 25.575 9.67649 25.7292 9.7795ZM8.75 6.8125C8.07013 6.8125 7.40552 7.01411 6.84023 7.39182C6.27493 7.76954 5.83434 8.30641 5.57417 8.93453C5.31399 9.56265 5.24592 10.2538 5.37855 10.9206C5.51119 11.5874 5.83858 12.1999 6.31932 12.6807C6.80006 13.1614 7.41257 13.4888 8.07938 13.6215C8.74619 13.7541 9.43736 13.686 10.0655 13.4258C10.6936 13.1657 11.2305 12.7251 11.6082 12.1598C11.9859 11.5945 12.1875 10.9299 12.1875 10.25C12.1865 9.33863 11.824 8.46488 11.1796 7.82044C10.5351 7.176 9.66137 6.81351 8.75 6.8125ZM8.75 11.8125C8.44097 11.8125 8.13887 11.7209 7.88192 11.5492C7.62497 11.3775 7.4247 11.1335 7.30644 10.8479C7.18818 10.5624 7.15723 10.2483 7.21752 9.94517C7.27781 9.64208 7.42663 9.36367 7.64515 9.14515C7.86367 8.92663 8.14208 8.77781 8.44517 8.71752C8.74827 8.65723 9.06244 8.68818 9.34794 8.80644C9.63345 8.9247 9.87748 9.12497 10.0492 9.38192C10.2209 9.63887 10.3125 9.94097 10.3125 10.25C10.312 10.6643 10.1473 11.0614 9.85433 11.3543C9.56141 11.6473 9.16426 11.812 8.75 11.8125ZM32.5 6.8125C31.8201 6.8125 31.1555 7.01411 30.5902 7.39182C30.0249 7.76954 29.5843 8.30641 29.3242 8.93453C29.064 9.56265 28.9959 10.2538 29.1286 10.9206C29.2612 11.5874 29.5886 12.1999 30.0693 12.6807C30.5501 13.1614 31.1626 13.4888 31.8294 13.6215C32.4962 13.7541 33.1874 13.686 33.8155 13.4258C34.4436 13.1657 34.9805 12.7251 35.3582 12.1598C35.7359 11.5945 35.9375 10.9299 35.9375 10.25C35.9365 9.33863 35.574 8.46488 34.9296 7.82044C34.2851 7.176 33.4114 6.81351 32.5 6.8125ZM32.5 11.8125C32.191 11.8125 31.8889 11.7209 31.6319 11.5492C31.375 11.3775 31.1747 11.1335 31.0564 10.8479C30.9382 10.5624 30.9072 10.2483 30.9675 9.94517C31.0278 9.64208 31.1766 9.36367 31.3951 9.14515C31.6137 8.92663 31.8921 8.77781 32.1952 8.71752C32.4983 8.65723 32.8124 8.68818 33.0979 8.80644C33.3835 8.9247 33.6275 9.12497 33.7992 9.38192C33.9709 9.63887 34.0625 9.94097 34.0625 10.25C34.062 10.6643 33.8973 11.0614 33.6043 11.3543C33.3114 11.6473 32.9143 11.812 32.5 11.8125Z"/>
+                        </svg>                       
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ВНЕШНИЕ МОДИФИКАЦИИ
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectTab(23)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === 23}" style="width: 55px; height: 55px;">
+                        <svg width="30" height="26" viewBox="0 0 30 26" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M17.2032 0.203125H5.37827C4.84149 0.203125 4.40632 0.638302 4.40632 1.17508C4.40632 1.71186 4.84149 2.14704 5.37827 2.14704H10.4306C9.36465 2.8146 8.40353 3.63444 7.57824 4.57634H0.971955C0.435177 4.5764 0 5.01163 0 5.54841C0 6.08519 0.435177 6.52036 0.971955 6.52036H6.17216C5.05079 8.42209 4.40626 10.6371 4.40626 13C4.40626 15.7494 5.27808 18.2991 6.75945 20.3873H4.00167C3.46489 20.3873 3.02971 20.8225 3.02971 21.3593C3.02971 21.896 3.46489 22.3312 4.00167 22.3312H8.45591C9.06195 22.8997 9.72318 23.4098 10.4306 23.8528H1.07221C0.535431 23.8528 0.100254 24.288 0.100254 24.8248C0.100254 25.3616 0.535431 25.7967 1.07221 25.7967H17.2032C24.2594 25.7967 30 20.0561 30 12.9999C30 5.94374 24.2594 0.203125 17.2032 0.203125ZM21.9245 19.3785C21.9067 19.3936 21.8889 19.4088 21.8696 19.4227C21.848 19.4385 21.8257 19.4532 21.8033 19.4669C20.5046 20.3933 18.9164 20.939 17.2032 20.939C15.4899 20.939 13.9017 20.3933 12.603 19.4669C12.5805 19.4532 12.5584 19.4385 12.5367 19.4227C12.5201 19.4106 12.5045 19.3976 12.4891 19.3846L12.489 19.3846L12.4818 19.3785C10.5309 17.9306 9.2641 15.6106 9.2641 13C9.2641 8.62236 12.8256 5.06091 17.2032 5.06091C21.5808 5.06091 25.1422 8.62236 25.1422 13C25.1422 15.6106 23.8755 17.9306 21.9245 19.3785ZM18.1752 7.08398V9.73026C18.9288 9.95467 19.5739 10.4327 20.0111 11.0655L22.5281 10.2476C21.6721 8.59811 20.0719 7.39447 18.1752 7.08398ZM17.2032 11.5322C16.394 11.5322 15.7357 12.1905 15.7357 12.9997C15.7357 13.8089 16.394 14.4672 17.2032 14.4672C18.0124 14.4672 18.6707 13.8089 18.6707 12.9997C18.6707 12.1905 18.0124 11.5322 17.2032 11.5322ZM20.6125 12.9138L23.1302 12.0957C23.175 12.3905 23.1983 12.6924 23.1983 12.9995C23.1983 14.6397 22.5359 16.128 21.4649 17.2115L19.9104 15.072C20.3516 14.4971 20.6147 13.7786 20.6147 12.9995C20.6147 12.9809 20.6141 12.9623 20.6134 12.9438L20.6125 12.9138ZM14.3951 11.0655L11.8782 10.2476C12.7342 8.59811 14.3344 7.39453 16.2311 7.08398V9.73026C15.4774 9.95473 14.8324 10.4328 14.3951 11.0655ZM18.3386 16.2163C17.9832 16.3422 17.6012 16.4114 17.2032 16.4114C16.8052 16.4114 16.4231 16.3422 16.0677 16.2163L14.5128 18.3563C15.3224 18.7645 16.2363 18.9949 17.2032 18.9949C18.17 18.9949 19.084 18.7646 19.8935 18.3563L18.3386 16.2163ZM13.793 12.9424C13.7923 12.9614 13.7917 12.9804 13.7917 12.9995C13.7917 13.7786 14.0548 14.4971 14.4959 15.072L12.9414 17.2116C11.8704 16.1281 11.208 14.6398 11.208 12.9995C11.208 12.6924 11.2313 12.3905 11.2761 12.0957L13.7938 12.9138C13.7936 12.9233 13.7933 12.9329 13.793 12.9424Z" />
+                        </svg>                                                                                                                                                                                       
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        {{ data.isMoto ? 'ПЕРЕДНЕЕ КОЛЕСО' : 'КОЛЕСА' }}
+                    </div>
+                </div>
+                <div v-if="data.modsCount['24'].length > 1" v-on:click.stop.capture="selectTab(24)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === 24}" style="width: 55px; height: 55px;">
+                        <svg width="30" height="26" viewBox="0 0 30 26" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M17.2032 0.203125H5.37827C4.84149 0.203125 4.40632 0.638302 4.40632 1.17508C4.40632 1.71186 4.84149 2.14704 5.37827 2.14704H10.4306C9.36465 2.8146 8.40353 3.63444 7.57824 4.57634H0.971955C0.435177 4.5764 0 5.01163 0 5.54841C0 6.08519 0.435177 6.52036 0.971955 6.52036H6.17216C5.05079 8.42209 4.40626 10.6371 4.40626 13C4.40626 15.7494 5.27808 18.2991 6.75945 20.3873H4.00167C3.46489 20.3873 3.02971 20.8225 3.02971 21.3593C3.02971 21.896 3.46489 22.3312 4.00167 22.3312H8.45591C9.06195 22.8997 9.72318 23.4098 10.4306 23.8528H1.07221C0.535431 23.8528 0.100254 24.288 0.100254 24.8248C0.100254 25.3616 0.535431 25.7967 1.07221 25.7967H17.2032C24.2594 25.7967 30 20.0561 30 12.9999C30 5.94374 24.2594 0.203125 17.2032 0.203125ZM21.9245 19.3785C21.9067 19.3936 21.8889 19.4088 21.8696 19.4227C21.848 19.4385 21.8257 19.4532 21.8033 19.4669C20.5046 20.3933 18.9164 20.939 17.2032 20.939C15.4899 20.939 13.9017 20.3933 12.603 19.4669C12.5805 19.4532 12.5584 19.4385 12.5367 19.4227C12.5201 19.4106 12.5045 19.3976 12.4891 19.3846L12.489 19.3846L12.4818 19.3785C10.5309 17.9306 9.2641 15.6106 9.2641 13C9.2641 8.62236 12.8256 5.06091 17.2032 5.06091C21.5808 5.06091 25.1422 8.62236 25.1422 13C25.1422 15.6106 23.8755 17.9306 21.9245 19.3785ZM18.1752 7.08398V9.73026C18.9288 9.95467 19.5739 10.4327 20.0111 11.0655L22.5281 10.2476C21.6721 8.59811 20.0719 7.39447 18.1752 7.08398ZM17.2032 11.5322C16.394 11.5322 15.7357 12.1905 15.7357 12.9997C15.7357 13.8089 16.394 14.4672 17.2032 14.4672C18.0124 14.4672 18.6707 13.8089 18.6707 12.9997C18.6707 12.1905 18.0124 11.5322 17.2032 11.5322ZM20.6125 12.9138L23.1302 12.0957C23.175 12.3905 23.1983 12.6924 23.1983 12.9995C23.1983 14.6397 22.5359 16.128 21.4649 17.2115L19.9104 15.072C20.3516 14.4971 20.6147 13.7786 20.6147 12.9995C20.6147 12.9809 20.6141 12.9623 20.6134 12.9438L20.6125 12.9138ZM14.3951 11.0655L11.8782 10.2476C12.7342 8.59811 14.3344 7.39453 16.2311 7.08398V9.73026C15.4774 9.95473 14.8324 10.4328 14.3951 11.0655ZM18.3386 16.2163C17.9832 16.3422 17.6012 16.4114 17.2032 16.4114C16.8052 16.4114 16.4231 16.3422 16.0677 16.2163L14.5128 18.3563C15.3224 18.7645 16.2363 18.9949 17.2032 18.9949C18.17 18.9949 19.084 18.7646 19.8935 18.3563L18.3386 16.2163ZM13.793 12.9424C13.7923 12.9614 13.7917 12.9804 13.7917 12.9995C13.7917 13.7786 14.0548 14.4971 14.4959 15.072L12.9414 17.2116C11.8704 16.1281 11.208 14.6398 11.208 12.9995C11.208 12.6924 11.2313 12.3905 11.2761 12.0957L13.7938 12.9138C13.7936 12.9233 13.7933 12.9329 13.793 12.9424Z" />
+                        </svg>                                                                                                                                                                                       
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ЗАДНЕЕ КОЛЕСО
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectTab(-30)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === -30}" style="width: 55px; height: 55px;">
+                        <svg width="28" height="28" viewBox="0 0 28 28" class="yk-btn-circle-ico">
+                            <path d="M27.9753 3.97423C27.8655 3.53443 27.4193 3.26367 26.9811 3.37742L20.4186 5.01804C19.9788 5.1278 19.7112 5.57317 19.8218 6.0122C19.9323 6.45621 20.3819 6.71887 20.816 6.609L27.3785 4.96839C27.8183 4.85863 28.0858 4.41325 27.9753 3.97423Z" />
+                            <path d="M27.9753 8.89571C27.8655 8.45509 27.4193 8.18914 26.9811 8.2989L20.4186 9.93953C19.9788 10.0493 19.7112 10.4947 19.8218 10.9337C19.9323 11.3777 20.3819 11.6404 20.816 11.5305L27.3785 9.88987C27.8183 9.78011 28.0858 9.33474 27.9753 8.89571Z" />
+                            <path d="M27.9753 13.8179C27.8655 13.3773 27.4193 13.1097 26.9811 13.2211L20.4186 14.8617C19.9788 14.9715 19.7112 15.4168 19.8218 15.8559C19.9323 16.2999 20.3819 16.5625 20.816 16.4527L27.3785 14.8121C27.8183 14.7023 28.0858 14.2569 27.9753 13.8179Z" />
+                            <path d="M27.9753 18.7396C27.8655 18.2998 27.4193 18.0306 26.9811 18.1427L20.4186 19.7834C19.9788 19.8931 19.7112 20.3385 19.8218 20.7775C19.9323 21.2215 20.3819 21.4842 20.816 21.3743L27.3785 19.7337C27.8183 19.624 28.0858 19.1786 27.9753 18.7396Z" />
+                            <path d="M0 14.0167C0 19.685 5.92723 24.3214 13.2343 24.649V3.38437C5.92723 3.71189 0 8.34839 0 14.0167Z" />
+                            <path d="M15.938 3.44864C15.5907 3.41288 15.2304 3.41031 14.875 3.39439V24.6387C15.2304 24.6228 15.5907 24.6202 15.938 24.5845C17.2022 24.4539 18.1562 23.398 18.1562 22.1275V5.90558C18.1562 4.63508 17.2022 3.57924 15.938 3.44864Z" />
+                        </svg>                                                                                                                                    
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        СВЕТ
+                    </div>
+                </div>
+                <div v-if="data.modsCount['48'].length > 1" v-on:click.stop.capture="selectTab(48)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === 48}" style="width: 55px; height: 55px;">
+                        <svg width="25" height="29" viewBox="0 0 25 29" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M1.92974 0.0387823C1.04507 0.207423 0.338198 0.891741 0.065784 1.84329C0.0138439 2.02466 0.0110053 2.58534 0.00300285 14.1786C-0.0044258 25.0113 -0.000318903 26.3545 0.0412936 26.6072C0.147952 27.2555 0.352723 27.6648 0.810582 28.145C1.27058 28.6274 1.73696 28.879 2.3321 28.9658C2.49335 28.9893 4.42613 29 8.52772 29H14.489L14.4973 24.6375C14.5055 20.3107 14.5061 20.2732 14.569 20.0533C14.892 18.9236 15.662 18.1744 16.72 17.9604C16.9042 17.9232 17.6212 17.9156 20.9708 17.9156H25L24.992 10.1803L24.9839 2.44501L24.9157 2.19165C24.8303 1.8747 24.6442 1.46325 24.4727 1.21217C24.3212 0.990265 23.9915 0.650355 23.7838 0.501982C23.5705 0.349525 23.1732 0.158905 22.9003 0.078021L22.6587 0.00644762L12.4066 0.00119046C3.90625 -0.00314828 2.11603 0.00328065 1.92974 0.0387823ZM16.9601 19.8602C16.6764 19.9403 16.4322 20.1958 16.3432 20.5058C16.3097 20.6226 16.3021 21.2099 16.3021 23.6651V26.6809L18.6344 24.2222C19.9172 22.8699 21.3811 21.3253 21.8876 20.7896L22.8084 19.8158L19.9553 19.8179C17.7526 19.8196 17.0699 19.8292 16.9601 19.8602Z" />
+                        </svg>                                                                                                                                                             
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ВИНИЛ
+                    </div>
+                </div>
+                <div v-if="!data.isMoto" v-on:click.stop.capture="selectTab(55)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === 55}" style="width: 55px; height: 55px;">
+                        <svg width="30" height="30" viewBox="0 0 30 30" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M17.8942 0.7725L29.2275 12.1058C29.7253 12.6036 30 13.2662 30 13.97V22.0898C30 22.5756 29.6069 22.9688 29.1211 22.9688H28.1933C23.6786 22.9688 19.5619 25.4767 17.544 29.5142C17.3947 29.812 17.0909 30 16.7578 30H2.63672C1.18277 30 0 28.8172 0 27.3633V2.63672C0 1.18277 1.18277 0 2.63672 0H16.03C16.7338 0 17.3964 0.274687 17.8942 0.7725ZM4.39453 15.8789H25.6055C26.5798 15.8789 26.6979 14.5483 26.2269 14.0773L15.9227 3.77314C15.7579 3.60832 15.5347 3.51562 15.3013 3.51562H4.39453C3.90873 3.51562 3.51562 3.90873 3.51562 4.39453V15C3.51562 15.4858 3.90873 15.8789 4.39453 15.8789ZM4.45312 4.80482H15.2225L25.0822 14.6645H4.45312V4.80482Z" />
+                        </svg>                                                                                                                                                                                                                 
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        ТОНИРОВКА
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectTab(14)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === 14}" style="width: 55px; height: 55px;">
+                        <svg width="30" height="30" viewBox="0 0 30 30" class="yk-btn-circle-ico">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M20.5594 -0.000183105L19.8686 3.45429L21.7847 3.83747L22.4755 0.382994L20.5594 -0.000183105ZM26.093 2.2232L27.4748 3.605L24.7113 6.36852L23.3295 4.98671L26.093 2.2232ZM26.5459 10.1303L26.1627 8.21424L29.6171 7.52341L30.0003 9.43949L26.5459 10.1303ZM14.6085 5.7192C13.8453 4.95606 13.8453 3.71877 14.6085 2.95569L15.9903 1.574L28.4262 14.0099L27.0445 15.3916C26.2813 16.1547 25.044 16.1547 24.2809 15.3916L14.6085 5.7192ZM9.99214 28.2827C11.7944 26.4805 12.1555 23.8051 11.1201 21.6277L13.309 19.4384L10.5455 16.6749L8.35642 18.8642C6.17888 17.8289 3.50369 18.1898 1.70141 19.9921C-0.58797 22.2815 -0.58797 25.9933 1.70141 28.2827C3.99079 30.5722 7.7027 30.5722 9.99214 28.2827ZM11.5285 15.6647C13.4946 13.4851 14.6093 10.7245 14.6995 7.78158L22.218 15.3002C19.2749 15.3903 16.5146 16.505 14.3349 18.4712L11.5285 15.6647Z" />
+                        </svg>                                                                                                                                                                                                                                          
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        КЛАКСОНЫ
+                    </div>
+                </div>
+                <div v-on:click.stop.capture="selectTab(-20)" class="list-mt-10" style="position: relative;">
+                    <div class="d-flex center yk-btn-circle" :class="{'active': currentTab === -20}" style="width: 55px; height: 55px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" class="yk-btn-circle-ico">
+                            <path d="M20.5 9H19V6.99998C19 3.14016 15.8599 0 12 0C8.14012 0 5.00002 3.14016 5.00002 6.99998V9H3.50002C3.22364 9 3 9.22364 3 9.50002V22C3 23.103 3.89695 24 5.00002 24H19C20.103 24 21 23.103 21 22V9.50002C21 9.22364 20.7764 9 20.5 9ZM13.4971 19.4448C13.5127 19.5859 13.4673 19.7275 13.3726 19.8335C13.2779 19.9395 13.1421 20 13 20H11C10.8579 20 10.7222 19.9395 10.6275 19.8335C10.5327 19.7276 10.4873 19.586 10.503 19.4448L10.8184 16.6084C10.3062 16.2359 10 15.6465 10 15C10 13.897 10.897 13 12 13C13.1031 13 14.0001 13.8969 14.0001 15C14.0001 15.6465 13.6939 16.2359 13.1817 16.6084L13.4971 19.4448ZM16 9H8.00002V6.99998C8.00002 4.79442 9.79444 3 12 3C14.2056 3 16 4.79442 16 6.99998V9Z" />
+                        </svg>                                                                                                           
+                    </div>
+                    <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">
+                        КЛЮЧИ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-show="currentTab === -10 && currentSub === 0" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div class="yk-shadow-block-main-content-left">
+                <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ОСНОВНОЙ ЦВЕТ:</div>
+                <div class="d-flex center mt-10">
+                    <div class="lsCustom-color-picker">
+                        <chrome-picker style="width: 270px;" v-model="pfColors" @input="selectColor([pfColors.rgba.r, pfColors.rgba.g, pfColors.rgba.b], 0);" />
+                    </div>
+                </div>
+                <div class="yk-text w-7 s-16 text-center mt-20" style="color: #758CC8;">ВЫБЕРИТЕ ВТОРОЙ ЦВЕТ:</div>
+                <div class="d-flex center mt-10">
+                    <div class="lsCustom-color-picker">
+                        <chrome-picker style="width: 270px;" v-model="psColors" @input="selectColor([psColors.rgba.r, psColors.rgba.g, psColors.rgba.b], 1);" />
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.colorPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyColor(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyColor(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -10 && currentSub === 1" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div class="yk-shadow-block-main-content-left">
+                <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ОСНОВНОЙ ЦВЕТ:</div>
+                <div class="d-flex wrap center mt-10" style="justify-content: space-around;">
+                    <button @click="selectColorType(0, 0)" :class="{'orange': selectedColorType[0] == 0}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Обычный</button>
+                    <button @click="selectColorType(0, 1)" :class="{'orange': selectedColorType[0] == 1}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Металик</button>
+                    <button @click="selectColorType(0, 2)" :class="{'orange': selectedColorType[0] == 2}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Жемчужный</button>
+                    <button @click="selectColorType(0, 3)" :class="{'orange': selectedColorType[0] == 3}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Матовый</button>
+                    <button @click="selectColorType(0, 4)" :class="{'orange': selectedColorType[0] == 4}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Метал</button>
+                    <button @click="selectColorType(0, 5)" :class="{'orange': selectedColorType[0] == 5}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Хром</button>
+                </div>
+                <div class="yk-text w-7 s-16 text-center mt-20" style="color: #758CC8;">ВЫБЕРИТЕ ВТОРОЙ ЦВЕТ:</div>
+                <div class="d-flex wrap center mt-10" style="justify-content: space-around;">
+                    <button @click="selectColorType(1, 0)" :class="{'orange': selectedColorType[1] == 0}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Обычный</button>
+                    <button @click="selectColorType(1, 1)" :class="{'orange': selectedColorType[1] == 1}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Металик</button>
+                    <button @click="selectColorType(1, 2)" :class="{'orange': selectedColorType[1] == 2}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Жемчужный</button>
+                    <button @click="selectColorType(1, 3)" :class="{'orange': selectedColorType[1] == 3}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Матовый</button>
+                    <button @click="selectColorType(1, 4)" :class="{'orange': selectedColorType[1] == 4}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Метал</button>
+                    <button @click="selectColorType(1, 5)" :class="{'orange': selectedColorType[1] == 5}" class="yk-btn s-15 p-10-15 flex-1" style="margin: 2.5px; flex-shrink: 0;">Хром</button>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.colorTypePrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyColorType(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyColorType(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -10 && currentSub === 2" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div class="yk-shadow-block-main-content-left">
+                <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ОСНОВНОЙ ЦВЕТ:</div>
+                <div class="yk-scroll dark mt-10" style="height: 420px;">
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                        <div v-for="(c, cIndex) in vehicleColorList"
+                            @click="selectColorP(cIndex)"
+                            style="display: inline-block; width: 26px; height: 26px; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); margin: 2.5px;" 
+                            :style="{'background': 'rgb(' + c[0] + ', ' + c[1] + ', ' + c[2] + ')'}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.colorPPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyColorP(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyColorP(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -10 && currentSub === 3" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div class="yk-shadow-block-main-content-left">
+                <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ОСНОВНОЙ ЦВЕТ:</div>
+                <div class="yk-scroll dark mt-10" style="height: 420px;">
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                        <div v-for="(c, cIndex) in vehicleColorList"
+                            @click="selectColorWheel(cIndex)"
+                            style="display: inline-block; width: 26px; height: 26px; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); margin: 2.5px;" 
+                            :style="{'background': 'rgb(' + c[0] + ', ' + c[1] + ', ' + c[2] + ')'}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.colorWheelPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyColorWheel(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyColorWheel(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+        <div v-show="currentTab === -20 && currentSub === 0" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.keyPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyNewKey(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyNewKey(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -20 && currentSub === 1" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.resetKeyPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyResetKey(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyResetKey(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+        <div v-show="currentTab === -30 && currentSub === 0" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90%;">
+                <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ЦВЕТ:</div>
+                <div class="d-flex center mt-10">
+                    <div class="lsCustom-color-picker">
+                        <chrome-picker style="width: 270px;" v-model="pNeonColor" @input="selectNeonColor([pNeonColor.rgba.r, pNeonColor.rgba.g, pNeonColor.rgba.b]);" />
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.neonPrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyNeon(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyNeon(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -30 && currentSub === 1" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.neonDeletePrice) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyDeleteNeon(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyDeleteNeon(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+        <div v-show="currentTab === -30 && currentSub === 2" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%;">
+                <div class="yk-text w-7 s-17 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ЦВЕТ:</div>
+                <div class="yk-scroll dark mt-10" style="height: 420px;">
+                    <div 
+                        v-for="(i, index) in data.universalMods" 
+                        v-if="i.type === 22" class="yk-shadow-block-item-left" 
+                        v-on:click.stop="selectUniversalMod(index);" 
+                        :class="{'active': currentUniversalMod === index}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ i.name }}</div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div  class="yk-text w-7 s-38 text-center">{{ currentUniversalMod > 0 ? data.universalMods[currentUniversalMod].price : 0 }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyUniversalMod(0, currentUniversalMod);" :disabled="currentUniversalMod < 0" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyUniversalMod(1, currentUniversalMod);" :disabled="currentUniversalMod < 0" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+        <div v-show="currentTab === 11 || currentTab === 12 || currentTab === 13 || currentTab === 15 || currentTab === 18" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%;">
+                <div class="yk-scroll dark mt-10" style="height: 420px;">
+                    <div 
+                        v-for="(i, index) in data.universalMods" 
+                        v-show="i.type === currentTab" class="yk-shadow-block-item-left" 
+                        v-on:click.stop="selectUniversalMod(index);" 
+                        :class="{'active': currentUniversalMod === index}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ i.name }}</div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>  
+                <div class="yk-text w-7 s-38 text-center">{{ currentUniversalMod >= 0 && data.universalMods[currentUniversalMod] ? formatMoney(data.universalMods[currentUniversalMod].price) : 0 }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyUniversalMod(0, currentUniversalMod);" :disabled="!(currentUniversalMod >= 0)" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyUniversalMod(1, currentUniversalMod);" :disabled="!(currentUniversalMod >= 0)" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+        <div v-show="isCurrentVisualMod" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%;">
+                <div class="yk-scroll dark mt-10" style="height: 420px;">
+                    <div 
+                        v-for="i in data.modsCount['' + currentTab]"
+                        v-on:click.stop="selectSub(i); selectMod(currentTab, i);"
+                        class="yk-shadow-block-item-left" 
+                        :class="{'active': currentSub === i}">
+                        <div class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ i == -1 ? 'Стандартный вариант' : 'Вариант ' + (i + 1) }}</div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ currentMod >= 0 ? formatMoney(data.modPrice[currentMod + '']) : 0 }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyMod(0, currentMod, currentSub);" :disabled="!(currentMod >= 0)" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyMod(1, currentMod, currentSub);" :disabled="!(currentMod >= 0)" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+        <div v-if="currentMod !== -1 && currentMenuTab !== 1" class="yk-shadow-block-left" style="width: 320px;" @mouseover="disableMouse" @mouseleave="enableMouse">
+            <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+                <div class="d-flex center">
+                    <svg @click="selectCameraMode(!cameraMode)" class="lsCustom-camera-ico" width="53" height="53" viewBox="0 0 53 53">
+                        <path d="M46.7113 36.7025C55.0962 28.3174 55.096 14.6739 46.7113 6.28879C38.3262 -2.09626 24.6828 -2.09626 16.2979 6.28879C9.18433 13.4024 8.10698 23.9821 13.063 32.2437C13.063 32.2437 13.4189 32.8409 12.9382 33.3214C10.1953 36.0641 1.96609 44.2935 1.96609 44.2935C-0.217807 46.4772 -0.7377 49.5308 1.19897 51.4678L1.53242 51.8009C3.46909 53.7379 6.52289 53.2182 8.70661 51.0343C8.70661 51.0343 16.9184 42.8224 19.6556 40.0853C20.1595 39.5815 20.7565 39.9375 20.7565 39.9375C29.018 44.8933 39.5977 43.8161 46.7113 36.7025ZM20.2682 32.732C14.0725 26.5363 14.0727 16.4553 20.2684 10.2596C26.4641 4.06409 36.5451 4.06392 42.7406 10.2596C48.9363 16.4552 48.9363 26.5363 42.7406 32.732C36.5449 38.9274 26.4641 38.9274 20.2682 32.732Z" />
+                        <path d="M21.6411 20.2194C21.3527 20.2194 21.0596 20.1627 20.777 20.0434C19.6483 19.5656 19.1202 18.2633 19.5979 17.1344C22.6005 10.0387 30.8158 6.70881 37.9113 9.71139C39.0401 10.1891 39.5681 11.4915 39.0904 12.6204C38.6125 13.7493 37.3105 14.2771 36.1812 13.7995C31.3402 11.751 25.7345 14.023 23.6862 18.8641C23.3278 19.7108 22.5059 20.2194 21.6411 20.2194Z" />
+                    </svg>
+                </div>                
+                <div class="yk-text w-7 s-38 text-center">{{ formatMoney(data.modPrice[currentMod + '']) }}$</div>
+                <div class="d-flex center mt-10">
+                    <button @click="buyMod(0, currentMod, currentSub);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                    <button @click="buyMod(1, currentMod, currentSub);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+                </div>
+                <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+            </div>
+        </div>
+
+    </div>
+    </template>
+    </div>
+
+    <script>
+        (function () {
+            var b = window.LSC_MENU_BASE || "";
+            document.write('<script src="' + b + 'mockData.js"><\/script>');
+            document.write('<script src="' + b + 'js/lscMenu.js"><\/script>');
+            if (!window.LSC_MENU_IS_RAGE) {
+                document.write('<script src="' + b + 'js/preview.js"><\/script>');
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <link rel="stylesheet" href="../PlayerMenu/Lib/css/fonts.css">
+    <link rel="stylesheet" href="../PlayerMenu/Lib/css/help.css">
+    <link rel="stylesheet" href="../PlayerMenu/Menu/UI/style.css">
+    <script type="text/javascript" src="../PlayerMenu/Lib/js/jquery.js"></script>
+    <script type="text/javascript" src="../PlayerMenu/Lib/js/vue.dev.js"></script>
+    <script type="text/javascript" src="../PlayerMenu/Lib/js/rage-rpc.min.js"></script>
+    <script type="text/javascript" src="../PlayerMenu/Lib/js/preventSelection.js"></script>
+    <script type="text/javascript" src="../PlayerMenu/Lib/js/serverAPI.js"></script>
+    <script type="text/javascript" src="../PlayerMenu/Menu/UI/script.js"></script>
+    <style>
+        html, body { margin: 0; overflow: hidden; background: transparent; }
+        [v-cloak] { display: none !important; }
+        #club_shop { position: absolute; inset: 0; pointer-events: none; }
+        #club_shop .content-block.center { pointer-events: auto; }
+    </style>
+    <title>Магазин в клубе</title>
+</head>
+<body scroll="no" style="overflow: hidden;">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+        <linearGradient id="ykTabGradActive" gradientTransform="rotate(90)">
+            <stop offset="0%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#FA5C01"/>
+        </linearGradient>
+    </defs>
+</svg>
+
+<div id="club_shop" v-cloak>
+    <template>
+    <div v-if="loaded" class="content-block center">
+
+        <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+            <div class="yk-tab-block-h">
+                <button class="yk-tab-button active">
+                    <svg class="yk-tab-button-ico" width="22" height="24" viewBox="0 0 22 24">
+                        <path d="M17.3128 0C14.9756 0 13.0336 1.72476 12.6927 3.96832H0.570241L0.015625 5.10843L8.41528 15.814V21.5527C8.41528 22.1247 7.94991 22.5901 7.37786 22.5901H3.8931V24H14.3474V22.5901H10.8626C10.2906 22.5901 9.8252 22.1247 9.8252 21.5527V15.814L15.2686 8.87625C15.902 9.18502 16.5978 9.34651 17.3129 9.34651C19.8897 9.34651 21.9861 7.25009 21.9861 4.67323C21.9861 2.09636 19.8897 0 17.3128 0V0ZM16.221 5.37824L14.2017 7.95186C13.7291 7.63731 13.1917 7.46929 12.6288 7.46929C11.7535 7.46929 10.9391 7.87347 10.336 8.60691L10.3205 8.62566C9.98983 9.02777 9.5622 9.24922 9.11638 9.24922C8.67056 9.24922 8.24298 9.02777 7.91269 8.62613L7.89713 8.60724C7.29368 7.87342 6.47931 7.46929 5.60403 7.46929C5.04312 7.46929 4.50754 7.63604 4.03601 7.94852L2.01936 5.37824H16.221ZM13.3254 9.06875L9.12024 14.4284L4.91266 9.06574C5.12974 8.94388 5.36421 8.87916 5.60408 8.87916C6.04985 8.87916 6.47748 9.10062 6.80844 9.50301L6.82333 9.52115C7.42678 10.255 8.24115 10.6591 9.11643 10.6591C9.99171 10.6591 10.8061 10.255 11.4099 9.52068L11.4247 9.50268C11.7553 9.10057 12.183 8.87912 12.6288 8.87912C12.8705 8.87921 13.1068 8.94482 13.3254 9.06875ZM17.3128 7.93659C16.9176 7.93659 16.5311 7.86581 16.168 7.7298L18.2248 5.10838L17.6701 3.96827H14.127C14.4503 2.50675 15.7555 1.40992 17.3128 1.40992C19.1122 1.40992 20.5762 2.87384 20.5762 4.67328C20.5762 6.47271 19.1122 7.93659 17.3128 7.93659Z"/>
+                    </svg>
+                    <span class="yk-tab-button-text">НАПИТКИ</span>
+                </button>
+                <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" style="cursor:pointer;">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="yk-block d-flex flex-1 mt-20" style="height: 520px; width: 800px; position: relative;">
+            <div class="yk-content d-flex flex-1" style="padding: 10px 10px 30px 10px;">
+                <div class="yk-scroll text-center flex-1" style="flex-shrink: 0;">
+                    <div
+                        v-for="p in products"
+                        @click="selectedProduct = p"
+                        style="display: inline-block; width: 166px; height: 229px; border-radius: 4px; position: relative; margin: 5px 12px; cursor: pointer;"
+                        :style="{'background': p !== selectedProduct ? '#233045' : '#30405A'}"
+                    >
+                        <div>
+                            <img :src="'../PlayerMenu/Menu/UI/Inventory/Items/' + p.bigIco" style="max-width: 94px; max-height: 94px; position: absolute; top: 30px; left: 50%; transform: translateX(-50%);" @click="selectedProduct = p">
+                            <div style="position: absolute; top: 130px; left: 50%; transform: translateX(-50%); width: 95%; text-align: center;" class="yk-text w-7 s-14">{{ p.name }}</div>
+                            <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); text-align: center; width: 90%; display: flex;">
+                                <button class="yk-btn s-16 p-5 orange flex-1 pe-none">{{ p.price }}$</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-if="selectedProduct" class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); text-align: center;">
+                <button @click="buy(0);" class="yk-btn s-18 p-10-15 green" style="width: 150px;">Наличные</button>
+                <button @click="buy(1);" class="yk-btn s-18 p-10-15 purple" style="width: 150px;">Карта</button>
+            </div>
+        </div>
+    </div>
+    </template>
+</div>
+
+<script src="club_shop.js"></script>
+</body>
+</html>

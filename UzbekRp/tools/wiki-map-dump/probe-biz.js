@@ -1,0 +1,14 @@
+const fs = require("fs");
+const p = "C:/Users/Admin/Desktop/Life5RP-full-backup-20260725-064512/DB/backups/pre_open_wipe_20260719_161946.sql";
+const s = fs.readFileSync(p, "utf8");
+const marker = "CREATE TABLE `businesses`";
+const i = s.indexOf(marker);
+console.log("create", i);
+console.log(s.slice(i, i + 1500));
+const lock = "LOCK TABLES `businesses`";
+const j = s.indexOf(lock);
+console.log("\nLOCK", j);
+console.log(s.slice(j, j + 400));
+const ins = s.indexOf("INSERT INTO `businesses`", i);
+console.log("\nINSERT", ins);
+console.log(s.slice(ins, ins + 400));

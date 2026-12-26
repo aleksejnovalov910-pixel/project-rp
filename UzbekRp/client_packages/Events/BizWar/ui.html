@@ -1,0 +1,211 @@
+<html>
+<head>
+    <script src="package://rage-rpc.min.js"></script>
+    <script src="package://interface/lifehud/lib/jquery.js"></script>
+    <script src="package://interface/lifehud/lib/vue.js"></script>
+    <meta charset="utf-8" />
+</head>
+<body scroll="no" style="overflow: hidden;">
+
+    <style>
+        @font-face {
+            font-family: 'Geometria Regular';
+            src: url('package://cef/PlayerMenu/Lib/fonts/Geometria.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Geometria Medium';
+            src: url('package://cef/PlayerMenu/Lib/fonts/Geometria-Medium.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Geometria-Light';
+            src: url('package://cef/PlayerMenu/Lib/fonts/Geometria-Light.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+            font-family: 'Geometria Regular', Arial, sans-serif;
+            user-select: none;
+        }
+
+        html {
+            background: transparent;
+        }
+
+        #bizWarInfoBlock {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .b-elem {
+            position: absolute;
+        }
+
+        .menu-text {
+            font-family: 'Geometria Regular', Arial, sans-serif;
+            color: #fff;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .9);
+        }
+
+        .f-m {
+            font-family: 'Geometria Medium', Arial, sans-serif;
+            font-weight: normal;
+            letter-spacing: 0;
+        }
+
+        .menu-color-red {
+            color: #e72139;
+        }
+
+        .menu-color-green {
+            color: #4eff00;
+        }
+
+        .menu-color-blue {
+            color: #22d4fa;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .time-bg {
+            padding: 3px;
+            border-radius: 5px;
+            background: #232323;
+        }
+
+        .time-char {
+            display: inline-block;
+            min-width: 0px;
+            width: 10px;
+            padding: 1px 2px;
+            background: linear-gradient(to left top, #0a5ad2, #22d4fa);
+            text-align: center;
+            border-radius: 2px;
+        }
+
+        #gameCounterStart {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            font-family: 'Geometria-Light', 'Geometria Regular', Arial, sans-serif;
+            font-weight: normal;
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+        }
+    </style>
+
+    <div id="vueApp">
+        <template>
+            <div>
+                <div v-if="loaded" id="bizWarInfoBlock">
+                    <img src="bg.png" style="display: block; height: calc(50px * 0.8); width: calc(1084px * 0.8);">
+                    <div class="menu-text menu-color-red b-elem" style="top: 12px; left: 53px; font-size: 13px;">Атака</div>
+                    <div class="menu-text f-m menu-color-red b-elem" style="top: 13px; left: 130px; font-size: 13px;">{{ data.attackerCount }}</div>
+                    <div class="menu-text menu-color-green b-elem" style="top: 12px; right: 53px; font-size: 13px;">Защита</div>
+                    <div class="menu-text f-m menu-color-green b-elem" style="top: 13px; right: 130px; font-size: 13px;">{{ data.defenderCount }}</div>
+                    <div class="menu-text f-m b-elem" style="top: 12px; left: 210px; font-size: 13px;">{{ data.attacker }}</div>
+                    <div class="menu-text f-m b-elem" style="top: 12px; right: 210px; font-size: 13px;">{{ data.defender }}</div>
+                    <div v-if="data.time > 0" class="b-elem d-flex" style="left: 50%; transform: translateX(-50%);">
+                        <div class="time-bg">
+                            <span class="menu-text f-m time-char">{{ getTime(0) }}</span>
+                            <span class="menu-text f-m time-char">{{ getTime(1) }}</span>
+                        </div>
+                        <div class="time-bg" style="margin-left: 2px;">
+                            <span class="menu-text f-m time-char">{{ getTime(2) }}</span>
+                            <span class="menu-text f-m time-char">{{ getTime(3) }}</span>
+                        </div>
+                    </div>
+                    <div v-else class="menu-text menu-color-blue b-elem text-center" style="left: 50%; width: 180px; transform: translateX(-50%); line-height: 0.9;">Время вышло, убейте всех противников</div>
+                </div>
+            </div>
+        </template>
+    </div>
+    <div id="gameCounterStart"></div>
+
+    <script>
+        let gameCounterInterval = null;
+
+        function startGameCounterSec(a) {
+            if (gameCounterInterval !== null) {
+                clearInterval(gameCounterInterval);
+                gameCounterInterval = null;
+            }
+
+            const b = $("#gameCounterStart");
+            a = Math.max(0, Number(a) || 0);
+            if (a <= 0) {
+                b.text("");
+                return;
+            }
+
+            b.hide().text(a + "").slideDown();
+            a--;
+            gameCounterInterval = setInterval(() => 0 >= a
+                ? (b.text(""), clearInterval(gameCounterInterval), gameCounterInterval = null)
+                : (b.hide().text(a + "").slideDown(), a--), 1000);
+        }
+
+        let vueApp = new Vue({
+            el: "#vueApp",
+            data: {
+                data: null,
+                interval: null,
+                loaded: false
+            },
+            methods: {
+                getTime(a) {
+                    function b(a) {
+                        return 10 <= a ? a.toString() : "0" + a.toString()
+                    }
+                    return `${b(Math.floor(this.data.time / 60))}${b(this.data.time % 60)}`[a]
+                },
+                update({ attackerCount: a, defenderCount: b, time: c, centerCounter: d }) {
+                    if (this.data) {
+                        this.data.attackerCount = a;
+                        this.data.defenderCount = b;
+                        this.data.time = c;
+                    }
+                },
+                load: function(a) {
+                    this.data = a;
+                    if (this.interval !== null)
+                        clearInterval(this.interval);
+                    this.interval = setInterval(() => {
+                        this.data.time--;
+                    }, 1000);
+                    this.loaded = true;
+                    startGameCounterSec(a.centerCounter || 0);
+                }
+            }
+        });
+
+        rpc.on("load_data", vueApp.load);
+        rpc.on("update_data", vueApp.update);
+    </script>
+</body>
+</html>

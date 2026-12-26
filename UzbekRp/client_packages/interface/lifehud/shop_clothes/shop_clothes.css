@@ -1,0 +1,34 @@
+#shop_clothes {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: auto;
+    cursor: grab;
+}
+#shop_clothes:active {
+    cursor: grabbing;
+}
+#shop_clothes .yk-shadow-block-right,
+#shop_clothes .yk-btn,
+#shop_clothes .yk-btn-circle,
+#shop_clothes .list-mt-10 {
+    pointer-events: auto;
+    cursor: default;
+}
+#shop_clothes .shop-clothes-search {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+}
+#shop_clothes .shop-clothes-list .yk-shadow-block-item {
+    text-align: left;
+}
+#shop_clothes .shop-clothes-panel-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#shop_clothes .shop-clothes-list {
+    flex: 1;
+    min-height: 0;
+}

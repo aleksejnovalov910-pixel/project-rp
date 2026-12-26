@@ -1,0 +1,320 @@
+{
+  "classic": [
+    {
+      "name": "Куртка рейсера",
+      "price": 4780,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Пиджак Блейзер закрытый",
+      "price": 66500,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Худи открытое",
+      "price": 8520,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка рейсера №2",
+      "price": 21040,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Худи закрытое",
+      "price": 4390,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Рубашка с узорами",
+      "price": 61040,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Поло длинное разноцветное",
+      "price": 1300,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Худи спортивное",
+      "price": 1300,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка брутальная",
+      "price": 650,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка кожаная открытая",
+      "price": 910,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка кожаная закрытая",
+      "price": 910,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Олимпийка спортивная",
+      "price": 1170,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "кожаная куртка преследователя",
+      "price": 910,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка с узорами",
+      "price": 2080,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Худи необычное",
+      "price": 1170,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Тишка",
+      "price": 1690,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "КУртка стёганая разноцветная",
+      "price": 1170,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Жилет вязаный",
+      "price": 650,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Бомбер разноцветный",
+      "price": 1430,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка стритрейсера",
+      "price": 1430,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка гонщика",
+      "price": 1430,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка с вырезом",
+      "price": 1820,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка с принтами",
+      "price": 2600,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "КУртка из старой кожи",
+      "price": 1300,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка с принтами 2",
+      "price": 2600,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка стрийтрейсера 2",
+      "price": 3900,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Жилетка кожаная",
+      "price": 1040,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка черная",
+      "price": 1170,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка кожаная расстегнутая",
+      "price": 1430,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка жилет джинсовый",
+      "price": 1560,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Ветровка с капюшоном",
+      "price": 2080,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Жилет с капюшоном",
+      "price": 7410,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Бомбер открытый",
+      "price": 2340,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Куртка с принтами 3",
+      "price": 2600,
+      "componentHint": "Tops",
+      "tier": "classic"
+    },
+    {
+      "name": "Свитер вязаный",
+      "price": 6500,
+      "componentHint": "Tops",
+      "tier": "classic"
+    }
+  ],
+  "premium": [
+    {
+      "name": "Пиджак с узорами",
+      "price": 19800,
+      "componentHint": "Tops",
+      "tier": "premium"
+    },
+    {
+      "name": "Бомбер с тигром",
+      "price": 44000,
+      "componentHint": "Tops",
+      "tier": "premium"
+    },
+    {
+      "name": "Брюки обычные",
+      "price": 3300,
+      "componentHint": "Legs",
+      "tier": "premium"
+    },
+    {
+      "name": "Цепочка NS",
+      "price": 22000,
+      "componentHint": "Accessories",
+      "tier": "premium"
+    },
+    {
+      "name": "Цепочка LC",
+      "price": 22000,
+      "componentHint": "Accessories",
+      "tier": "premium"
+    },
+    {
+      "name": "Цепочка DIx",
+      "price": 22000,
+      "componentHint": "Accessories",
+      "tier": "premium"
+    },
+    {
+      "name": "Часы хронометр",
+      "price": 27500,
+      "componentHint": "Watches",
+      "tier": "premium"
+    },
+    {
+      "name": "Перчатки с вырезом",
+      "price": 5500,
+      "componentHint": "Torsos",
+      "tier": "premium"
+    },
+    {
+      "name": "Перчатки из кожи",
+      "price": 5500,
+      "componentHint": "Torsos",
+      "tier": "premium"
+    },
+    {
+      "name": "Перчатки по крою",
+      "price": 7700,
+      "componentHint": "Torsos",
+      "tier": "premium"
+    },
+    {
+      "name": "Перчатки с протектором",
+      "price": 7700,
+      "componentHint": "Torsos",
+      "tier": "premium"
+    }
+  ],
+  "lux": [
+    {
+      "name": "Nice Vaporize x All-White",
+      "price": 2000000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    },
+    {
+      "name": "Nice с носками",
+      "price": 500000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    },
+    {
+      "name": "Beerok Action",
+      "price": 750000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    },
+    {
+      "name": "Beerok Bump D-Time",
+      "price": 600000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    },
+    {
+      "name": "FAPE STA",
+      "price": 1000000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    },
+    {
+      "name": "Vanz",
+      "price": 450000,
+      "componentHint": "Shoes",
+      "tier": "lux"
+    }
+  ]
+}

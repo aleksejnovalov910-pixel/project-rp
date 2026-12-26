@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Browser</title>
+  <link rel="stylesheet" href="package://interface/lifehud/RPBrowser/browser.css">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: auto;
+    }
+    #vueBrowser {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    body.rp-browser-visible {
+      background: rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <script src="package://interface/lifehud/Smartphone2/Lib/js/jquery.js"></script>
+  <script src="package://interface/lifehud/Smartphone2/Lib/js/vue.js"></script>
+  <script src="package://interface/lifehud/Smartphone2/Lib/js/rage-rpc.min.js"></script>
+  <script src="package://interface/lifehud/RPBrowser/rp-browser-bridge.js"></script>
+  <script src="package://interface/lifehud/RPBrowser/browser.js"></script>
+  <script>
+    const openRpSite = window.mainBrowser.openSite;
+    window.mainBrowser.openSite = function (url) {
+      const value = String(url || '');
+      // Any donate checkout URL → iframe with login/amount query intact.
+      if (!/^https?:\/\/[^/]*life5rp\.ru\/donate(?:[?#]|$)/i.test(value) && !/\/donate(?:[?#]|$)/i.test(value)) {
+        return openRpSite.call(this, url);
+      }
+      return window.browserApp.selectNewSite({
+        getName: () => 'Пополнение',
+        getUrl: () => value,
+        getPage: () => value
+      });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿{
+  "IsCheck": false,
+  "IsSaleEnable": false,
+  "Convert": 5,
+  "Multiplier": 2,
+  "HappyHoursRB": 250,
+  "Name": "MainDB",
+  "Server": "127.0.0.1",
+  "DataBase": "life5rp",
+  "User": "root",
+  "Password": "root"
+}

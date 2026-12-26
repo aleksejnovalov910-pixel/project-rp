@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Фон круга -->
+  <defs>
+    <!-- Градиент для круга -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E90FF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000814" stop-opacity="1"/>
+    </radialGradient>
+    
+    <!-- Градиент для буквы -->
+    <linearGradient id="lGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#00BFFF"/>
+    </linearGradient>
+
+    <!-- Эффект свечения -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Круг -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgGradient)" />
+
+  <!-- Буква L -->
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central"
+        font-family="Arial Black, sans-serif" font-size="120" font-weight="900"
+        fill="url(#lGradient)" stroke="#FFFFFF" stroke-width="2" filter="url(#glow)">
+    L
+  </text>
+</svg>

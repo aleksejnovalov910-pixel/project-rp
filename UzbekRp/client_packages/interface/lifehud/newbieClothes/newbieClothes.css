@@ -1,0 +1,101 @@
+#newbieClothesWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 195;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#newbieClothesWrapper.newbie-clothes-open {
+    display: flex;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.newbie-clothes-root {
+    position: relative;
+}
+
+.newbie-clothes-root .yk-block {
+    background: #1d2634;
+    border-radius: 10px;
+    border: 1px solid #30343a;
+}
+
+.newbie-clothes-root .header-block {
+    background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%);
+    width: 606px;
+}
+
+.newbie-clothes-root .yk-tab-block-h {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    min-height: 52px;
+}
+
+.newbie-clothes-root .yk-tab-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    background: none;
+    border: none;
+}
+
+.newbie-clothes-root .yk-tab-button-text {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.newbie-clothes-root .close-btn {
+    margin-left: auto;
+    cursor: pointer;
+    padding: 8px;
+    border: none;
+    background: none;
+}
+
+.newbie-clothes-root .mt-20 { margin-top: 20px; }
+.newbie-clothes-root .yk-content { padding: 15px; }
+.newbie-clothes-root .yk-scroll {
+    overflow-y: auto;
+    height: 500px;
+    padding-right: 5px;
+}
+
+.newbie-clothes-root .category-block { margin-bottom: 20px; }
+.newbie-clothes-root .category-title { color: #637999; text-align: center; font-size: 18px; font-weight: 600; }
+.newbie-clothes-root .clothes-grid { width: 565px; text-align: center; margin-top: 10px; line-height: 0; }
+.newbie-clothes-root .clothes-item {
+    display: inline-block;
+    width: 181px;
+    height: 181px;
+    margin: 2.5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+.newbie-clothes-root .clothes-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.newbie-clothes-root .clothes-item:not(.active) { filter: brightness(50%); }
+.newbie-clothes-root .clothes-item.active { filter: brightness(150%); border-color: #ff7800; }
+.newbie-clothes-root .content-panel { position: relative; width: 606px; }
+.newbie-clothes-root .yk-btn-h-list {
+    position: absolute;
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+}
+.newbie-clothes-root .yk-btn.orange {
+    min-width: 150px;
+    padding: 10px 15px;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(270deg, #fc5e1c 0%, #fcc22c 100%);
+}

@@ -1,0 +1,11 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const sql = fs.readFileSync(path.join(__dirname, "..", "DB/migrations/2026-07-28_army_fraction_vehicles.sql"), "utf8");
+assert.ok((sql.match(/'ARMY\d+'/g) || []).length === 52, "52 ARMY plates");
+assert.ok(sql.includes("'ARMY37', 'crusader'"), "ARMY37 crusader");
+assert.ok(sql.includes("'ARMY38', 'crusader'"), "ARMY38 crusader");
+assert.ok(sql.includes("-2308.92"), "ARMY01 x");
+assert.ok(sql.includes("-2291.04"), "ARMY52 x");
+assert.ok(!/"y":-\d/.test(sql), "no port Y<0 spawns");
+console.log("OK army fleet coords migration");

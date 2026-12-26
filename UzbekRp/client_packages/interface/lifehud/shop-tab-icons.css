@@ -1,0 +1,27 @@
+/* SVG вкладки — как Damp LIFE shop_barbershop + Menu/UI/style.css */
+
+.yk-tab-button.active {
+    color: #FFF;
+    fill: url(#ykTabGradActive);
+}
+
+.yk-tab-button-ico {
+    fill: inherit;
+}
+
+.yk-btn-circle {
+    fill: #495779;
+}
+
+.yk-btn-circle:hover {
+    fill: #6C7BA2;
+}
+
+.yk-btn-circle.active {
+    fill: url(#ykTabGradActive);
+}
+
+.yk-btn-circle-ico {
+    pointer-events: none;
+    fill: inherit;
+}

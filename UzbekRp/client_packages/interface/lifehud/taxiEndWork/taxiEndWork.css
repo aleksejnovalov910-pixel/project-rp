@@ -1,0 +1,118 @@
+#taxiEndWorkWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#taxiEndWorkWrapper.taxi-end-work-open {
+    display: flex;
+    pointer-events: auto;
+}
+
+#taxiEndWork .taxi-end-work-root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#taxiEndWork #dialog-block {
+    display: inline-block;
+    position: relative;
+    z-index: 1000;
+}
+
+#taxiEndWork #dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 30px 30px 50px 30px;
+    text-align: center;
+}
+
+#taxiEndWork #dialog-content-area {
+    min-width: 350px;
+    max-width: 700px;
+    margin-top: 10px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #fff;
+}
+
+#taxiEndWork #dialog-buttons-area {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    min-width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#taxiEndWork .yk-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 30px;
+    min-width: 170px;
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0px 1px 2px rgba(0, 103, 47, 0.46);
+    text-align: center;
+    background: linear-gradient(270deg, #2D3957 0%, #4C6283 100%);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#taxiEndWork .yk-btn.s-18 {
+    font-size: 18px;
+}
+
+#taxiEndWork .yk-btn:hover {
+    box-shadow: 4px 1px 31px #1C3356;
+}
+
+#taxiEndWork .yk-btn.green {
+    background: linear-gradient(270deg, #00CE3A 0%, #BDFF00 100%);
+}
+
+#taxiEndWork .yk-btn.green:hover {
+    box-shadow: -2px 1px 31px rgba(51, 255, 0, 0.46);
+}
+
+#taxiEndWork .yk-btn.purple {
+    background: linear-gradient(270deg, #AC43FF 0%, #4232FF 100%);
+}
+
+#taxiEndWork .yk-btn.purple:hover {
+    box-shadow: -2px 1px 31px #4232FF;
+}
+
+#taxiEndWork .list-ml-10 {
+    margin-left: 10px;
+}
+
+#taxiEndWork .list-ml-10:first-child {
+    margin-left: 0;
+}

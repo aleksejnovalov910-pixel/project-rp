@@ -1,0 +1,25 @@
+.lifehud-chat-wrap :global(#hudevo) {
+    position: relative;
+}
+
+.lifehud-chat-wrap :global(.hudevo__chat) {
+    margin: 15px 0 0 15px;
+    line-height: 24px;
+    font-weight: 700;
+    width: 50%;
+}
+
+.lifehud-chat-wrap :global(.hudevo__chat_messages) {
+    height: 240px;
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+}
+
+.lifehud-chat-wrap :global(.hudevo__chat_input) {
+    background-color: rgba(27, 30, 34, 0.5);
+    border-radius: 4px;
+}
+
+.lifehud-chat-wrap :global(.hudevo__chat_input input) {
+    font-family: 'Geometria Regular', sans-serif;
+    color: #fff;
+}

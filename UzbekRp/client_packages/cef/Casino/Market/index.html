@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Market</title>
+    <link rel="stylesheet" href="./assets/css/font.css">
+    <link rel="stylesheet" href="./assets/fonts/bebas-neue/stylesheet.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: transparent; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        :root { --main-bg-color: rgb(27, 30, 34); --font-r: 'Geometria Regular'; --font-m: 'Geometria Medium'; --font-b: 'Geometria Bold'; --c-green: #4eff00; --c-red: #e72139; --c-gold: #fcc22c; --c-blue: #19b9fa; --c-gray: #747a81; }
+        .content-block { position: absolute; }
+        .content-block.center { top: 50%; left: 50%; transform: translateX(-50%) translateY(-50%); }
+        .d-flex { display: flex; }
+        .column { flex-direction: column; }
+        .center-align { align-items: center; }
+        .ml-auto { margin-left: auto; }
+        .ml-10 { margin-left: 10px; }
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .flex-1 { flex: 1; }
+        .yk-block { background: #1D2634; border-radius: 10px; border: 1px solid #30343A; }
+        .yk-content { padding: 10px; }
+        .yk-tab-block-h { display: flex; align-items: center; padding: 0px 20px; }
+        .yk-tab-button { position: relative; display: inline-flex; align-items: center; padding: 15px 15px; font-family: Montserrat; font-weight: 600; font-size: 14px; color: #4D5E77; fill: #4D5E77; background: none; border: none; outline: none; cursor: pointer; }
+        .yk-tab-button.active { color: #FFF; fill: #FFF; }
+        .yk-tab-button.active:before { content: ''; position: absolute; width: 130%; height: 3px; top: -1px; left: 50%; transform: translateX(-50%); border-radius: 50%; background: linear-gradient(to left, transparent 0%, #FF7A00 36.98%, #FFB800 52.08%, #FF7A00 65.62%, transparent 100%); }
+        .yk-tab-button-text { position: relative; z-index: 2; }
+        .yk-tab-button-ico { position: relative; z-index: 2; margin-right: 5px; fill: inherit; }
+        .yk-input-block { display: flex; padding: 10px; background: #171D27; box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.07); border-radius: 4px; border: none; }
+        .yk-input { min-width: 0px; flex: 1; background: none; border: none; outline: none; font-family: Montserrat; font-weight: 500; font-size: 16px; color: #fff; }
+        .yk-btn { display: inline-flex; justify-content: center; align-items: center; background: none; border: none; outline: none; padding: 10px 30px; font-family: Montserrat; font-weight: 500; font-size: 20px; color: #fff; text-align: center; border-radius: 4px; cursor: pointer; }
+        .yk-btn.s-12 { font-size: 12px; }
+        .yk-btn.s-15 { font-size: 15px; }
+        .yk-btn.p-10-15 { padding: 10px 15px; }
+        .yk-btn.green { background: linear-gradient(270deg, #00CE3A 0%, #BDFF00 100%); }
+        .yk-btn.purple { background: linear-gradient(270deg, #AC43FF 0%, #4232FF 100%); }
+        .yk-text { font-family: Montserrat; font-size: 14px; color: #fff; }
+        .yk-text.w-5 { font-weight: 500; }
+        .yk-text.w-6 { font-weight: 600; }
+        .yk-text.w-7 { font-weight: 700; }
+        .yk-text.s-15 { font-size: 15px; }
+        .yk-text.s-16 { font-size: 16px; }
+
+        [v-cloak] { display: none; }
+        .casino-fade-enter-active, .casino-fade-leave-active { transition: opacity .3s; }
+        .casino-fade-enter, .casino-fade-leave-to { opacity: 0; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <transition name="casino-fade">
+            <div class="content-block center" v-if="active">
+                <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+                    <div class="yk-tab-block-h">
+                        <button class="yk-tab-button active">
+                            <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M8.75798 2.01209L8.29528 0.584921C7.78801 0.750193 7.29222 0.948838 6.8112 1.17964L7.46063 2.52956C7.88095 2.32811 8.3144 2.15519 8.75798 2.01209Z"/>
+                                <path d="M22.0331 5.41836C19.8162 2.0382 16.0465 0.00145307 12.0044 2.54189e-08C11.2806 -4.6847e-05 10.5583 0.0647308 9.84615 0.193489L10.1139 1.66941C10.4913 1.60332 10.8721 1.55799 11.2545 1.53367V3.78799C9.59052 3.93789 8.0119 4.59195 6.7295 5.66289L5.13219 4.06548C5.48404 3.7595 5.85553 3.4769 6.24431 3.21953L5.4194 1.96559C-0.121712 5.60018 -1.66747 13.0388 1.96689 18.5803C5.60126 24.1217 13.0394 25.6676 18.5806 22.033C24.1217 18.3984 25.6675 10.9598 22.0331 5.41836ZM22.465 11.2493H20.2152C20.0651 9.58532 19.4111 8.00665 18.3404 6.72408L19.9302 5.13417C21.4162 6.84361 22.3058 8.98994 22.465 11.2493ZM12.7543 1.53812C15.0137 1.69758 17.1599 2.58755 18.8691 4.07373L17.2793 5.66364C15.997 4.59247 14.4184 3.93808 12.7543 3.78799V1.53812ZM4.07781 5.13192L5.66913 6.72408C4.59815 8.00656 3.94385 9.58522 3.79359 11.2493H1.5521C1.70841 8.99027 2.59485 6.84323 4.07781 5.13192ZM1.54385 12.7493H3.79359C3.94367 14.4133 4.59769 15.9919 5.66838 17.2745L4.07856 18.8644C2.59265 17.155 1.70297 15.0087 1.54385 12.7493ZM11.2545 22.4605C8.99514 22.301 6.84893 21.411 5.13969 19.9249L6.7295 18.3349C8.01181 19.4061 9.59043 20.0605 11.2545 20.2106V22.4605ZM12.0044 18.7489C8.27864 18.7448 5.2593 15.7253 5.25517 11.9993C5.25517 8.27158 8.2769 5.24966 12.0044 5.24966C15.7319 5.24966 18.7536 8.27158 18.7536 11.9993C18.7536 15.727 15.7319 18.7489 12.0044 18.7489ZM12.7543 22.4605V20.2106C14.4183 20.0607 15.9969 19.4066 17.2793 18.3357L18.8691 19.9256C17.1598 21.4116 15.0136 22.3012 12.7543 22.4605ZM19.9295 18.8644V18.8607L18.3397 17.2708C19.4099 15.9893 20.0642 14.412 20.2152 12.7493H22.465C22.3056 15.0088 21.4157 17.1552 19.9295 18.8644Z"/>
+                                <path d="M12.0044 6.4661L8.32982 9.94891C7.21746 11.05 7.20832 12.8445 8.30938 13.9569C9.07753 14.7329 10.2232 14.9987 11.2545 14.6399V15.9366H10.5046V17.4365H13.5042V15.9366H12.7543V14.6564C13.7791 15.0129 14.9174 14.7475 15.679 13.9747C16.7842 12.8512 16.7768 11.0468 15.6625 9.93241L12.0044 6.4661ZM14.6111 12.9187V12.9157C14.0874 13.4239 13.2547 13.4239 12.7311 12.9157L12.0044 12.1853L11.2785 12.9187C10.7405 13.4282 9.89132 13.405 9.3819 12.8669C8.89286 12.3504 8.89192 11.542 9.3797 11.0243L12.0044 8.53298L14.6111 11.0078C15.1325 11.5381 15.1325 12.3885 14.6111 12.9187Z"/>
+                            </svg>
+                            <span class="yk-tab-button-text">КАЗИНО</span>
+                        </button>
+                        <svg @click="closeMenu()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14" style="cursor: pointer;">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="yk-block d-flex column mt-20" style="height: 484px; width: 800px; padding: 10px;">
+                    <!-- Покупка -->
+                    <div class="d-flex center-align flex-1" style="background: linear-gradient(89.89deg, #2E3A4E 0.1%, rgba(39, 49, 66, 0.55) 99.91%); border-radius: 8px; padding: 20px; position: relative;">
+                        <svg width="60" height="60" viewBox="0 0 93 93" fill="none">
+                            <path d="M78.3378 30.5771L88.4408 26.3923C83.9214 16.9833 76.3281 9.33207 66.9636 4.73547L62.7773 14.8421C69.4812 18.3026 74.9498 23.8306 78.3378 30.5771Z" fill="#495779"/>
+                            <path d="M46.4973 82.1014C42.5657 82.1014 38.7814 81.4593 35.2423 80.277L31.0605 90.3726C35.8911 92.0722 41.0855 92.9998 46.4973 92.9998C51.7701 92.9998 56.8371 92.1207 61.5618 90.5035L57.3764 80.3992C53.9456 81.5029 50.2903 82.1014 46.4973 82.1014Z" fill="#495779"/>
+                            <path d="M46.5 65.7539C57.1336 65.7539 65.7539 57.1336 65.7539 46.5C65.7539 35.8664 57.1336 27.2461 46.5 27.2461C35.8664 27.2461 27.2461 35.8664 27.2461 46.5C27.2461 57.1336 35.8664 65.7539 46.5 65.7539Z" fill="#495779"/>
+                            <path d="M62.4238 78.3356L66.6086 88.4386C76.0176 83.9192 83.6689 76.3259 88.2655 66.9614L78.1588 62.7751C74.6984 69.479 69.1703 74.9476 62.4238 78.3356Z" fill="#495779"/>
+                            <path d="M46.5 16.3477C29.8739 16.3477 16.3477 29.8739 16.3477 46.5C16.3477 63.1261 29.8739 76.6523 46.5 76.6523C63.1261 76.6523 76.6523 63.1261 76.6523 46.5C76.6523 29.8739 63.1261 16.3477 46.5 16.3477ZM46.5 71.2031C32.8786 71.2031 21.7969 60.1214 21.7969 46.5C21.7969 32.8786 32.8786 21.7969 46.5 21.7969C60.1214 21.7969 71.2031 32.8786 71.2031 46.5C71.2031 60.1214 60.1214 71.2031 46.5 71.2031Z" fill="#495779"/>
+                            <path d="M14.6636 62.4226L4.56055 66.6074C9.07995 76.0164 16.6733 83.6677 26.0377 88.2642L30.224 78.1576C23.5202 74.6971 18.0515 69.1691 14.6636 62.4226Z" fill="#495779"/>
+                            <path d="M90.5039 31.4354L80.3996 35.6208C81.5032 39.0516 82.1017 42.707 82.1017 46.5C82.1017 50.4316 81.4596 54.2159 80.2773 57.755L90.3729 61.9367C92.0725 57.1061 93.0002 51.9118 93.0002 46.5C93.0002 41.2271 92.121 36.1601 90.5039 31.4354Z" fill="#495779"/>
+                            <path d="M10.8984 46.5002C10.8984 42.5686 11.5405 38.7843 12.7228 35.2452L2.62725 31.0635C0.927639 35.894 0 41.0884 0 46.5002C0 51.773 0.879141 56.8401 2.49629 61.5647L12.6006 57.3794C11.4969 53.9485 10.8984 50.2932 10.8984 46.5002Z" fill="#495779"/>
+                            <path d="M30.578 14.6643L26.3932 4.56128C16.9842 9.0805 9.33293 16.6738 4.73633 26.0383L14.843 30.2246C18.3034 23.5209 23.8315 18.0523 30.578 14.6643Z" fill="#495779"/>
+                            <path d="M46.5001 10.8984C50.4317 10.8984 54.216 11.5405 57.7551 12.7228L61.9368 2.62725C57.1063 0.927639 51.9119 0 46.5001 0C41.2272 0 36.1602 0.879141 31.4355 2.49629L35.6209 12.6006C39.0517 11.4969 42.7071 10.8984 46.5001 10.8984Z" fill="#495779"/>
+                        </svg>
+                        <div class="d-flex column" style="margin-left: 40px;">
+                            <div class="yk-text w-7 s-16" style="color: #495779;">ПОКУПКА ФИШЕК</div>
+                            <div class="d-flex center-align mt-10">
+                                <div class="yk-input-block" style="width: 165px">
+                                    <input v-model="buyValue" @input="onlyDigits('buyValue')" @keyup.enter="buy" class="yk-input" type="text" inputmode="numeric" maxlength="9">
+                                </div>
+                                <button @click="buy" class="yk-btn s-15 p-10-15 green ml-10" style="width: 160px;">КУПИТЬ</button>
+                            </div>
+                            <div class="yk-text w-5 s-15 mt-10">У вас <span>{{ cash | formatThousands }}</span>$</div>
+                        </div>
+                        <div style="position: absolute; top: 50%; right: 25px; transform: translateY(-50%);" class="yk-text w-6 s-15">1 фишка = <span>{{ buyRate | formatThousands }}</span>$</div>
+                    </div>
+
+                    <!-- Продажа -->
+                    <div class="d-flex center-align flex-1 mt-10" style="background: linear-gradient(89.89deg, #2E3A4E 0.1%, rgba(39, 49, 66, 0.55) 99.91%); border-radius: 8px; padding: 20px; position: relative;">
+                        <svg width="60" height="60" viewBox="0 0 93 93" fill="none">
+                            <path d="M49.2246 59.75C52.357 58.9807 54.6738 56.9645 54.6738 54.6473C54.6738 52.3301 52.357 50.3139 49.2246 49.5447V59.75Z" fill="#495779"/>
+                            <path d="M46.5 16.5293C29.9742 16.5293 16.5293 29.9742 16.5293 46.5C16.5293 63.0258 29.9742 76.4707 46.5 76.4707C63.0258 76.4707 76.4707 63.0258 76.4707 46.5C76.4707 29.9742 63.0258 16.5293 46.5 16.5293ZM60.123 54.6473C60.123 59.9113 55.4351 64.3128 49.2246 65.3252V68.2969C49.2246 69.8029 48.006 71.0215 46.5 71.0215C44.994 71.0215 43.7754 69.8029 43.7754 68.2969V65.3252C37.5649 64.3128 32.877 59.9113 32.877 54.6473C32.877 53.1413 34.0956 51.9227 35.6016 51.9227C37.1075 51.9227 38.3262 53.1413 38.3262 54.6473C38.3262 56.9645 40.643 58.9807 43.7754 59.75V48.9776C37.5649 47.9651 32.877 43.5636 32.877 38.2997C32.877 33.0357 37.5649 28.6342 43.7754 27.6217V24.6766C43.7754 23.1706 44.994 21.952 46.5 21.952C48.006 21.952 49.2246 23.1706 49.2246 24.6766V27.6217C55.4351 28.6342 60.123 33.0357 60.123 38.2997C60.123 39.8056 58.9044 41.0243 57.3984 41.0243C55.8925 41.0243 54.6738 39.8056 54.6738 38.2997C54.6738 35.9825 52.357 33.9663 49.2246 33.197V43.9694C55.4351 44.9817 60.123 49.3832 60.123 54.6473Z" fill="#495779"/>
+                            <path d="M43.7754 33.1968C40.643 33.966 38.3262 35.9822 38.3262 38.2994C38.3262 40.6166 40.643 42.6328 43.7754 43.4021V33.1968Z" fill="#495779"/>
+                            <path d="M46.5 0C20.9595 0 0 20.9595 0 46.5C0 72.0405 20.9595 93 46.5 93C72.0405 93 93 72.0405 93 46.5C93 20.9595 72.0405 0 46.5 0ZM46.5 81.9199C26.97 81.9199 11.0801 66.03 11.0801 46.5C11.0801 26.97 26.97 11.0801 46.5 11.0801C66.03 11.0801 81.9199 26.97 81.9199 46.5C81.9199 66.03 66.03 81.9199 46.5 81.9199Z" fill="#495779"/>
+                        </svg>
+                        <div class="d-flex column" style="margin-left: 40px;">
+                            <div class="yk-text w-7 s-16" style="color: #495779;">ПРОДАЖА ФИШЕК</div>
+                            <div class="d-flex center-align mt-10">
+                                <div class="yk-input-block" style="width: 165px">
+                                    <input v-model="sellValue" @input="onlyDigits('sellValue')" @keyup.enter="sell" class="yk-input" type="text" inputmode="numeric" maxlength="9">
+                                </div>
+                                <button @click="sell" class="yk-btn s-15 p-10-15 purple ml-10" style="width: 160px;">ПРОДАТЬ</button>
+                            </div>
+                            <div class="yk-text w-5 s-15 mt-10">У вас <span>{{ chips | formatThousands }}</span> фишек</div>
+                        </div>
+                        <div style="position: absolute; top: 50%; right: 25px; transform: translateY(-50%);" class="yk-text w-6 s-15">1 фишка = <span>{{ sellRate | formatThousands }}</span>$</div>
+                    </div>
+
+                    <!-- Турнирные фишки -->
+                    <div class="d-flex center-align flex-1 mt-10" style="background: linear-gradient(89.89deg, #2E3A4E 0.1%, rgba(39, 49, 66, 0.55) 99.91%); border-radius: 8px; padding: 20px;">
+                        <svg width="60" height="60" viewBox="0 0 93 93" fill="none">
+                            <path d="M22.1858 32.4408C23.4542 44.9986 33.882 54.4922 46.5 54.4922C58.9952 54.4922 69.5362 45.089 70.8142 32.4408C83.1405 31.1601 92.8184 20.8336 92.8184 8.17383V5.44922H71.0215V0H21.9785V5.44922H0.181641V8.17383C0.181641 20.8336 9.85945 31.1601 22.1858 32.4408ZM71.0215 10.8984H87.1775C85.9761 19.2328 79.3522 25.7901 71.0215 26.9947V10.8984ZM40.8219 16.7015L46.5 9.05442L52.1781 16.7015L61.214 19.7402L55.6903 27.5095L55.5946 37.0349L46.5 34.188L37.4056 37.0351L37.3099 27.5097L31.7862 19.7403L40.8219 16.7015ZM21.9785 10.8984V26.9947C13.6477 25.7901 7.02368 19.2328 5.82249 10.8984H21.9785Z" fill="#495779"/>
+                            <path d="M46.4988 59.9414C42.5864 59.9414 40.4856 59.3438 38.3249 58.7504V65.7539H28.0225L21.2109 93H71.7866L64.9751 65.7539H54.6726V58.734C52.5883 59.3202 50.5301 59.9414 46.4988 59.9414ZM54.6726 82.1016H38.3249V76.6523H54.6726V82.1016Z" fill="#495779"/>
+                        </svg>
+                        <div class="d-flex column" style="margin-left: 40px;">
+                            <div class="yk-text w-7 s-16" style="color: #495779;">ТУРНИРНЫЕ ФИШКИ ДЛЯ ПОКЕРА</div>
+                            <div class="yk-text w-6 s-15 mt-10">Фишки для игры за турнирным столом</div>
+                            <div class="yk-text w-6 s-15">Нельзя обменять или продать</div>
+                            <button @click="takeTestChips()" class="yk-btn s-12 mt-10" style="padding: 10px 30px; background: linear-gradient(270deg, #2D3957 0%, #4C6283 100%); width: 200px;">ВЗЯТЬ 5000 ФИШЕК</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </transition>
+    </div>
+
+    <script src="js/market.js"></script>
+</body>
+</html>

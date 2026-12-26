@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G Menu</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/yk-text.css">
+  <link rel="stylesheet" href="css/gmenu.css">
+  <link rel="stylesheet" href="css/demo-panel.css">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a1018;
+      color: #fff;
+      user-select: none;
+    }
+
+    #playerTargetMenuBlock {
+      pointer-events: auto;
+    }
+
+    #playerTargetMenuHeader,
+    #playerTargetMenuDesc {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="playerTargetMenuBlock">
+    <div id="playerTargetMenuBackground">
+      <div id="playerTargetMenuHeader" class="yk-text w-7 s-25"></div>
+      <div id="playerTargetMenuDesc" class="yk-text w-6 s-20"></div>
+    </div>
+    <div id="playerTargetMenuSub"></div>
+    <div id="playerTargetMenu"></div>
+  </div>
+
+  <aside id="demoPanel">
+    <h2>G-меню (демо)</h2>
+
+    <label>Цель</label>
+    <select id="ctxType">
+      <option value="vehicle">Машина (G)</option>
+      <option value="player">Игрок (G)</option>
+    </select>
+
+    <label>Фракция (код)</label>
+    <input type="text" id="ctxFaction" placeholder="F_LSPD, F_GANG...">
+
+    <label>Тип фракции</label>
+    <select id="ctxFactionType">
+      <option value="0">Нет</option>
+      <option value="1">1 — Полиция</option>
+      <option value="2">2 — Армия</option>
+      <option value="3">3 — Банда (криминал)</option>
+      <option value="4">4 — Мафия (криминал)</option>
+      <option value="5">5 — СМИ</option>
+      <option value="6">6 — Мэрия</option>
+      <option value="7">7 — EMS</option>
+      <option value="9">9 — Тюрьма</option>
+    </select>
+
+    <label>Работа (jobId)</label>
+    <select id="ctxJob">
+      <option value="-1">Нет</option>
+      <option value="1">1 — Механик</option>
+      <option value="2">2 — Казино/алко</option>
+      <option value="3">3 — Пожарный</option>
+    </select>
+
+    <div class="row-check"><input type="checkbox" id="ctxFamily"> <span>Семья (организация)</span></div>
+    <div class="row-check"><input type="checkbox" id="famRob"> <span>Семья: ROB</span></div>
+    <div class="row-check"><input type="checkbox" id="famAbduct"> <span>Семья: ABDUCT</span></div>
+
+    <div class="player-only">
+      <div class="row-check"><input type="checkbox" id="ctxPrison"> <span>Цель в тюрьме</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxDeath"> <span>Цель мёртв</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxCuff"> <span>Цель в наручниках</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxOffers"> <span>Предмет в руках (оффер)</span></div>
+    </div>
+
+    <div class="veh-only">
+      <div class="row-check"><input type="checkbox" id="ctxDoor"> <span>Двери открыты</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxTrunk"> <span>Багажник открыт</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxHood"> <span>Капот открыт</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxTheft"> <span>Можно взломать</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxBoat"> <span>Лодка-трейлер</span></div>
+      <div class="row-check"><input type="checkbox" id="ctxWater"> <span>Игрок в воде</span></div>
+      <label>Мест в машине</label>
+      <input type="number" id="ctxSeats" min="1" max="8" value="4">
+      <label>Dimension</label>
+      <input type="number" id="ctxDim" min="0" value="0">
+    </div>
+
+    <button type="button" id="btnOpen">Открыть G-меню</button>
+    <button type="button" id="btnClose" style="background:#2a3f66;color:#fff;margin-top:6px;">Закрыть</button>
+
+    <label style="margin-top:14px;">Пресеты</label>
+    <button type="button" data-preset="vehicle_default" style="margin-top:4px;background:#334">Машина — гражданская</button>
+    <button type="button" data-preset="vehicle_police" style="background:#334">Машина — полиция</button>
+    <button type="button" data-preset="vehicle_gang" style="background:#334">Машина — банда</button>
+    <button type="button" data-preset="player_civilian" style="background:#334">Игрок — гражданский</button>
+    <button type="button" data-preset="player_police" style="background:#334">Игрок — полиция</button>
+    <button type="button" data-preset="player_gang" style="background:#334">Игрок — банда</button>
+    <button type="button" data-preset="player_ems" style="background:#334">Игрок — EMS</button>
+    <button type="button" data-preset="player_mechanic" style="background:#334">Игрок — механик</button>
+    <button type="button" data-preset="player_family" style="background:#334">Игрок — семья</button>
+
+    <label>Лог действий</label>
+    <div id="actionLog"></div>
+  </aside>
+
+  <script src="lib/raphael.min.js"></script>
+  <script src="lib/wheelnav.min.js"></script>
+  <script src="js/gMenuConfig.js"></script>
+  <script src="js/gMenuBuilder.js"></script>
+  <script src="js/gMenuWheel.js"></script>
+  <script src="js/demoPanel.js"></script>
+</body>
+</html>

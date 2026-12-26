@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Спортивный магазин",
+    "check": false,
+    "marks": [
+      "C_DEF_SPORT"
+    ]
+  },
+  {
+    "name": "Премиум магазин",
+    "check": false,
+    "marks": [
+      "C_DEF_PREM"
+    ]
+  },
+  {
+    "name": "Люкс магазин",
+    "check": false,
+    "marks": [
+      "C_LUXE"
+    ]
+  },
+  {
+    "name": "Ювелирный магазин",
+    "check": false,
+    "marks": [
+      "C_DEF_GOLD"
+    ]
+  },
+  {
+    "name": "Свадебный магазин",
+    "check": false,
+    "marks": [
+      "C_WEDDING"
+    ]
+  },
+  {
+    "name": "Клубы",
+    "check": false,
+    "marks": [
+      "C_CLUBS"
+    ]
+  },
+  {
+    "name": "Хэллоуин",
+    "check": false,
+    "marks": [
+      "C_HALLO"
+    ]
+  },
+  {
+    "name": "Первое сентября",
+    "check": false,
+    "marks": [
+      "C_FS"
+    ]
+  },
+  {
+    "name": "Новый год",
+    "check": false,
+    "marks": [
+      "C_NY"
+    ]
+  },
+  {
+    "name": "Летний фестиваль",
+    "check": false,
+    "marks": [
+      "C_SUM"
+    ]
+  },
+  {
+    "name": "День святого Валентина",
+    "check": false,
+    "marks": [
+      "C_VALDAY"
+    ]
+  },
+  {
+    "name": "День дурака",
+    "check": false,
+    "marks": [
+      "C_FDAY"
+    ]
+  },
+  {
+    "name": "Bonus Points",
+    "check": false,
+    "marks": [
+      "C_BP"
+    ]
+  },
+  {
+    "name": "Акции и события",
+    "check": false,
+    "marks": [
+      "C_AWARDS"
+    ]
+  },
+  {
+    "name": "Лето 21",
+    "check": false,
+    "marks": [
+      "C_SP_SUM21"
+    ]
+  },
+  {
+    "name": "Зима 21",
+    "check": false,
+    "marks": [
+      "C_SP_WIN21"
+    ]
+  },
+  {
+    "name": "Лето 22",
+    "check": false,
+    "marks": [
+      "C_SP_SUM22"
+    ]
+  },
+  {
+    "name": "Зима 22",
+    "check": false,
+    "marks": [
+      "C_SP_WIN22"
+    ]
+  },
+  {
+    "name": "Лето 23",
+    "check": false,
+    "marks": [
+      "C_SP_SUM23"
+    ]
+  },
+  {
+    "name": "Зима 23",
+    "check": false,
+    "marks": [
+      "C_SP_WIN23"
+    ]
+  },
+  {
+    "name": "Лето 24",
+    "check": false,
+    "marks": [
+      "C_SP_SUM24"
+    ]
+  },
+  {
+    "name": "Зима 24",
+    "check": false,
+    "marks": [
+      "C_SP_WIN24"
+    ]
+  },
+  {
+    "name": "Лето 25",
+    "check": false,
+    "marks": [
+      "C_SP_SUM25"
+    ]
+  },
+  {
+    "name": "Зима 25",
+    "check": false,
+    "marks": [
+      "C_SP_WIN25"
+    ]
+  }
+]

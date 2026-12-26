@@ -1,0 +1,88 @@
+<style>
+#apartmentBuyBlock {
+    position: relative;
+    width: 520px;
+    padding: 28px 32px 24px;
+    border-radius: 20px;
+    background: rgba(12, 18, 32, 0.96);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
+    color: #fff;
+}
+#apartmentBuyBlock .buy-title {
+    font-family: 'Geometria Medium';
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+#apartmentBuyBlock .buy-subtitle {
+    color: #658de5;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+#apartmentBuyBlock .buy-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+#apartmentBuyBlock .buy-row .label {
+    color: #8ea4d8;
+}
+#apartmentBuyBlock .buy-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+#apartmentBuyBlock .buy-btn {
+    flex: 1;
+    font-family: 'Geometria Medium';
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+}
+#apartmentBuyBlock .buy-btn-preview {
+    background: rgba(101, 141, 229, 0.25);
+    border: 1px solid #658de5;
+}
+#apartmentBuyBlock .buy-btn-buy {
+    background: linear-gradient(90deg, #ffc339, #fe8926);
+    box-shadow: 0 0 16px -2px #ff9c00;
+}
+#apartmentBuyBlock .buy-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+</style>
+<div id="apartmentsBuyMenu">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <div id="apartmentBuyBlock">
+                <svg @click="currentMenu.close()" class="buy-close" viewBox="0 0 492 492">
+                    <path style="fill: #658de5" d="M300.188,246L484.14,62.04c5.06-5.064,7.852-11.82,7.86-19.024c0-7.208-2.792-13.972-7.86-19.028L468.02,7.872
+                    c-5.068-5.076-11.824-7.856-19.036-7.856c-7.2,0-13.956,2.78-19.024,7.856L246.008,191.82L62.048,7.872
+                    c-5.06-5.076-11.82-7.856-19.028-7.856c-7.2,0-13.96,2.78-19.02,7.856L7.872,23.988c-10.496,10.496-10.496,27.568,0,38.052
+                    L191.828,246L7.872,429.952c-5.064,5.072-7.852,11.828-7.852,19.032c0,7.204,2.788,13.96,7.852,19.028l16.124,16.116
+                    c5.06,5.072,11.824,7.856,19.02,7.856c7.208,0,13.968-2.784,19.028-7.856l183.96-183.952l183.952,183.952
+                    c5.068,5.072,11.824,7.856,19.024,7.856h0.008c7.204,0,13.96-2.784,19.028-7.856l16.12-16.116
+                    c5.06-5.064,7.852-11.824,7.852-19.028c0-7.204-2.792-13.96-7.852-19.028L300.188,246z"/>
+                </svg>
+                <div class="buy-title">{{ name }}</div>
+                <div class="buy-subtitle">{{ buildingName }} · {{ street }}</div>
+                <div class="buy-row"><span class="label">Класс</span><span>{{ className }}</span></div>
+                <div class="buy-row"><span class="label">Цена</span><span>{{ formatMoney(price) }}$</span></div>
+                <div class="buy-row"><span class="label">Налог</span><span>{{ formatMoney(tax) }}$ / день</span></div>
+                <div class="buy-row"><span class="label">Парковка</span><span>{{ hasGarage ? 'Есть' : 'Нет' }}</span></div>
+                <div class="buy-actions">
+                    <button @click="preview()" class="buy-btn buy-btn-preview">Осмотреть</button>
+                    <button @click="buy()" class="buy-btn buy-btn-buy">Купить</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

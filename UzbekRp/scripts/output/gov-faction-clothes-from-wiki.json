@@ -1,0 +1,26 @@
+{
+  "ARMY": {
+    "male": {},
+    "female": {}
+  },
+  "POLICE": {
+    "male": {},
+    "female": {}
+  },
+  "SHERIFF": {
+    "male": {},
+    "female": {}
+  },
+  "EMS": {
+    "male": {},
+    "female": {}
+  },
+  "FIB": {
+    "male": {},
+    "female": {}
+  },
+  "PRISON": {
+    "male": {},
+    "female": {}
+  }
+}

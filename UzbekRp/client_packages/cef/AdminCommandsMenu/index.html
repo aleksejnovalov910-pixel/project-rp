@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin commands</title>
+  <link rel="stylesheet" href="listMenu.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body class="admin-cmd-ingame">
+  <!-- Interface 2: player context actions -->
+  <div id="actionMenu" class="acm-root acm-hidden">
+    <div class="acm-actions">
+      <div id="actionColLeft" class="acm-col"></div>
+      <div id="actionColRight" class="acm-col"></div>
+    </div>
+  </div>
+
+  <!-- Interface 1: players_find_jobs -->
+  <div id="jobsModal" class="acm-root acm-hidden">
+    <div class="acm-jobs">
+      <div class="acm-jobs-title">PLAYERS ONLINE</div>
+      <div id="jobsStats" class="acm-jobs-stats"></div>
+      <button type="button" id="jobsExit" class="acm-jobs-exit">Exit</button>
+    </div>
+  </div>
+
+  <!-- Interface 3: faction keys / org list -->
+  <div id="listModal" class="acm-root acm-hidden">
+    <div class="acm-list">
+      <div id="listTitle" class="acm-list-title">FACTION KEYS</div>
+      <div id="listMenuBlock" class="acm-list-scroll"></div>
+      <button type="button" id="listMenuCloseBtn" class="acm-jobs-exit">Отмена</button>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планшет LSPD</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../Menu/UI/style.css">
+<link rel="stylesheet" href="../css/help.css">
+<style>
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.35);
+    user-select: none;
+}
+.factionPoliceDispatcher-list-item {
+    display: flex;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.factionPoliceDispatcher.menu-input-block {
+    background: #fff;
+    border: none;
+    border-radius: 7.5px;
+    padding: 5px;
+}
+.factionPoliceDispatcher-textBtn {
+    text-decoration: underline;
+    cursor: pointer;
+}
+</style>
+<script src="../js/stubs.js"></script>
+<script src="../lib/jquery.js"></script>
+<script src="../lib/vue.js"></script>
+</head>
+<body scroll="no" style="overflow: hidden;">
+<div id="faction_police_dispatcher">
+    <template v-if="loaded">
+        <div class="content-block center">
+            <div class="d-flex" style="background: url('../Menu/UI/Police/t-bg.png') no-repeat; background-size: 100% 100%; height: 600px; width: 800px;">
+                <div class="d-flex column flex-1" style="padding: 40px 50px;">
+                    <div class="d-flex center-align" style="position: relative;">
+                        <img src="../Menu/UI/Police/police-ico.png" style="height: 40px;">
+                        <div class="menu-text s-16 f-l ml-20">Добро пожаловать</div>
+                        <img src="../Menu/UI/Police/police-logo.png" class="ml-auto" style="height: 100px;">
+                        <div class="menu-text s-20 f-m text-center" style="position: absolute; top: 40%; left: 60%; transform: translate(-50%, -50%);">LOS SANTOS</div>
+                        <div class="menu-text s-20 f-m text-center" style="position: absolute; top: 60%; left: 60%; transform: translate(-50%, -50%);">POLICE DERAPTMENT</div>
+                    </div>
+                    <div v-if="characterData == null && vehicleData == null">
+                        <div class="d-flex column mt-10">
+                            <div class="d-flex center-align">
+                                <div class="menu-text f-m s-20 menu-color-gold upper">Поиск по базе данных</div>
+                                <div class="d-flex ml-auto">
+                                    <div @click="searchType = 0" class="menu-text f-m s-18 list-ml-10" :class="{'menu-color-gold factionPoliceDispatcher-textBtn': searchType != 0}">Имя</div>
+                                    <div @click="searchType = 1" class="menu-text f-m s-18 list-ml-10" :class="{'menu-color-gold factionPoliceDispatcher-textBtn': searchType != 1}">Номер телефона</div>
+                                    <div @click="searchType = 2" class="menu-text f-m s-18 list-ml-10" :class="{'menu-color-gold factionPoliceDispatcher-textBtn': searchType != 2}">Номер авто</div>
+                                </div>
+                            </div>
+                            <div class="factionPoliceDispatcher menu-input-block mt-10">
+                                <input v-model="searchText" class="menu-input" placeholder="Данные для поиска">
+                                <button @click="startSearch(searchType, searchText)" class="menu-btn blue upper ml-20" style="border-radius: 20px; box-shadow: none; padding: 10px 30px;">Поиск</button>
+                            </div>
+                        </div>
+                        <div class="d-flex mt-10">
+                            <div @click="openCodeModal = 0;" class="d-flex center flex-1" style="border: 1px solid #f72e47; padding: 10px 20px;">
+                                <img class="pe-none" src="../Menu/UI/Police/shield-red-ico.png" style="height: 18px;">
+                                <div class="menu-text f-m ml-10 pe-none menu-color-red">КОД - 0</div>
+                            </div>
+                            <div @click="openCodeModal = 1;" class="d-flex center flex-1 ml-10" style="border: 1px solid #ffffff; padding: 10px 20px;">
+                                <img class="pe-none" src="../Menu/UI/Police/shield-white-ico.png" style="height: 18px;">
+                                <div class="menu-text f-m ml-10 pe-none">КОД - 1</div>
+                            </div>
+                            <div @click="openCodeModal = 2;" class="d-flex center flex-1 ml-10" style="border: 1px solid #ffffff; padding: 10px 20px;">
+                                <img class="pe-none" src="../Menu/UI/Police/shield-white-ico.png" style="height: 18px;">
+                                <div class="menu-text f-m ml-10 pe-none">КОД - 2</div>
+                            </div>
+                            <div @click="openCodeModal = 3;" class="d-flex center flex-1 ml-10" style="border: 1px solid #ffffff; padding: 10px 20px;">
+                                <img class="pe-none" src="../Menu/UI/Police/shield-white-ico.png" style="height: 18px;">
+                                <div class="menu-text f-m ml-10 pe-none">КОД - 3</div>
+                            </div>
+                            <div @click="openCodeModal = 4;" class="d-flex center flex-1 ml-10" style="border: 1px solid #54b81f; padding: 10px 20px;">
+                                <img class="pe-none" src="../Menu/UI/Police/shield-green-ico.png" style="height: 18px;">
+                                <div class="menu-text f-m ml-10 pe-none" style="color: #54b81f;">КОД - 4</div>
+                            </div>
+                        </div>
+                        <div class="d-flex column mt-10">
+                            <div class="d-flex">
+                                <div @click="openTab(0)" class="menu-text s-18" :class="{'menu-color-gold factionPoliceDispatcher-textBtn': tab != 0}">Список вызовов</div>
+                                <div @click="openTab(1)" class="menu-text s-18 ml-10" :class="{'menu-color-gold factionPoliceDispatcher-textBtn': tab != 1}">GPS Tracker</div>
+                            </div>
+                            <div v-if="tab === 0" class="menu-scroll opacity" style="height: 240px;">
+                                <div class="d-flex flex-1 mt-10">
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 20%;">Тип</div>
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 25%;">Отправил</div>
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 25%;">Расстояние</div>
+                                </div>
+                                <div v-for="e in callList" class="d-flex mt-15">
+                                    <div class="factionPoliceDispatcher-list-item flex-1">
+                                        <div class="d-flex column flex-1">
+                                            <div class="d-flex center-align flex-1">
+                                                <div class="menu-text f-l" style="flex: 0 0 20%;">{{ e.time }} {{ e.type }}</div>
+                                                <div class="menu-text f-l" style="flex: 0 0 25%;">{{ e.sender }}</div>
+                                                <div class="menu-text f-l" style="flex: 0 0 25%;">{{ e.dist }} м.</div>
+                                                <div class="ml-auto">
+                                                    <div @click="selectCall(e.id);" class="d-flex center flex-1" style="border: 1px solid #fe8c2b; padding: 7.5px 20px;">
+                                                        <div class="menu-text s-12 f-m pe-none">ВЗЯТЬ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div v-if="e.desc.length > 0" class="d-flex center-align flex-1" style="margin-top: 20px;">
+                                                <span class="d-flex menu-text menu-color-gold">Сообщение:</span>
+                                                <span class="menu-text f-l ml-10 text-center">{{ e.desc }}</span>
+                                            </div>
+                                            <div v-if="e.policemans.length > 0" class="d-flex center-align flex-1" style="margin-top: 15px;">
+                                                <span class="d-flex menu-text menu-color-gold">Сотрудники:</span>
+                                                <span class="menu-text f-l ml-10 text-center">{{ e.policemans }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-if="tab === 1" class="menu-scroll opacity" style="height: 240px;">
+                                <div class="d-flex center-align flex-1 mt-10">
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 25%;">Cотрудник</div>
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 30%;">Модель машины</div>
+                                    <div class="menu-text s-16 f-m menu-color-gold upper" style="flex: 0 0 15%;">Расстояние</div>
+                                    <div class="ml-auto">
+                                        <div @click="disableTracker()" v-show="gpsTrackerStatus" class="d-flex center flex-1" style="position: relative; height: 30px; width: 150px; border: 1px solid #fe8c2b;">
+                                            <div style="position: absolute; top: calc(50% + 1px); left: 50%; transform: translate(-50%, -50%);" class="menu-text s-12 f-m pe-none">ВЫКЛЮЧИТЬ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div v-for="t in gpsTrackerList" class="d-flex mt-15">
+                                    <div class="factionPoliceDispatcher-list-item flex-1">
+                                        <div class="d-flex column flex-1">
+                                            <div class="d-flex center-align flex-1">
+                                                <div class="menu-text f-l" style="flex: 0 0 25%;">{{ t.owner }}</div>
+                                                <div class="menu-text f-l" style="flex: 0 0 30%;">{{ t.model }}</div>
+                                                <div class="menu-text f-l text-center" style="flex: 0 0 15%;">{{ t.dist }} км.</div>
+                                                <div class="d-flex ml-auto">
+                                                    <div @click="activeTracker(t.id)" class="d-flex center flex-1" style="position: relative; height: 30px; width: 80px; border: 1px solid #fe8c2b;">
+                                                        <div style="position: absolute; top: calc(50% + 1px); left: 50%; transform: translate(-50%, -50%);" class="menu-text s-10 f-m pe-none">СЛЕДИТЬ</div>
+                                                    </div>
+                                                    <div @click="deleteGPSTracker(t)" class="d-flex center flex-1 ml-10" style="position: relative; height: 30px; width: 80px; border: 1px solid #fe8c2b;">
+                                                        <div style="position: absolute; top: calc(50% + 1px); left: 50%; transform: translate(-50%, -50%);" class="menu-text s-10 f-m pe-none">ОТКЛЮЧИТЬ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="characterData != null">
+                        <div class="d-flex mt-20">
+                            <div>
+                                <img :src="'../Menu/UI/Police/person-' + (characterData.isMan ? 'm' : 'f') + '.png'" style="height: 160px;">
+                            </div>
+                            <div class="d-flex column ml-20" style="border: 1px solid #265f87">
+                                <div class="d-flex menu-text f-m s-16 upper" style="background: #002c4c; padding: 15px 20px;">Данные</div>
+                                <div class="d-flex flex-1 column" style="padding: 20px;">
+                                    <div class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Имя:</div>
+                                        <div class="menu-text ml-10">{{ characterData.name }}</div>
+                                    </div>
+                                    <div class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Возраст:</div>
+                                        <div class="menu-text ml-10">{{ characterData.age }}</div>
+                                    </div>
+                                    <div class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Номер телефона:</div>
+                                        <div class="menu-text ml-10">{{ characterData.phoneNumber }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-1 column ml-20" style="border: 1px solid #265f87">
+                                <div class="d-flex menu-text f-m s-16 upper" style="background: #002c4c; padding: 15px 20px;">Прочее</div>
+                                <div class="d-flex column" style="padding: 20px;">
+                                    <div class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Организация:</div>
+                                        <div class="menu-text ml-10">{{ characterData.faction }}</div>
+                                    </div>
+                                    <div v-if="characterData.houseInfo" class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Дом:</div>
+                                        <div class="menu-text ml-10">{{ characterData.houseInfo }}</div>
+                                    </div>
+                                    <div v-if="characterData.aptInfo" class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Квартира:</div>
+                                        <div class="menu-text ml-10">{{ characterData.aptInfo }}</div>
+                                    </div>
+                                    <div v-if="characterData.guestHouseInfo" class="d-flex center-align list-mt-10">
+                                        <div class="menu-text f-m menu-color-gold">Прописан:</div>
+                                        <div class="menu-text ml-10">{{ characterData.guestHouseInfo }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-20">
+                            <div @click="characterData = null" style="border: 1px solid #fe8c2b; padding: 7.5px 20px; display: inline-block;">
+                                <div class="menu-text s-12 f-m pe-none">ВЕРНУТЬСЯ НАЗАД</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="vehicleData != null">
+                        <div class="menu-scroll opacity" style="height: 400px;">
+                            <div class="d-flex column">
+                                <div v-for="v in vehicleData">
+                                    <div class="d-flex column mt-20" style="border: 1px solid #265f87">
+                                        <div class="d-flex menu-text f-m s-16 upper" style="background: #002c4c; padding: 15px 20px;">{{ v.model }}</div>
+                                        <div class="d-flex column" style="padding: 20px;">
+                                            <div class="d-flex center-align list-mt-10">
+                                                <div class="menu-text f-m menu-color-gold">Владелец:</div>
+                                                <div class="menu-text ml-10">{{ v.owner }}</div>
+                                            </div>
+                                            <div class="d-flex center-align list-mt-10">
+                                                <div class="menu-text f-m menu-color-gold">Цвет:</div>
+                                                <div class="d-flex ml-10">
+                                                    <div style="height: 20px; width: 20px;" :style="{'background': v.rgbColor1}"></div>
+                                                    <div style="height: 20px; width: 20px;" :style="{'background': v.rgbColor2}"></div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex center-align list-mt-10">
+                                                <div class="menu-text f-m menu-color-gold">Всего владельцев:</div>
+                                                <div class="menu-text ml-10">{{ v.ownerCount }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-20">
+                                    <div @click="vehicleData = null" style="border: 1px solid #fe8c2b; padding: 7.5px 20px; display: inline-block;">
+                                        <div class="menu-text s-12 f-m pe-none">ВЕРНУТЬСЯ НАЗАД</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div @click="tabletClose()" class="yk-text w-5 s-13" style="position: absolute; top: calc(100% + 20px); left: 50%; transform: translateX(-50%); width: 200%; text-align: center; text-shadow: 1px 1px rgba(0, 0, 0, 0.6);">ЗАКРЫТЬ МЕНЮ (ESC)</div>
+        </div>
+
+        <div class="menu-modal" v-bind:class="{'open': openCodeModal == 0}">
+            <div class="menu-header">
+                <div class="menu-modal-header-text">Подтверждение</div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-text menu-color-red">Вы уверены, что Вам необходима немедленная поддержка?</div>
+                <div class="menu-buttons text-center mt-20">
+                    <button v-on:click="sendPoliceCode(0)" class="menu-btn red shadow">Отправить</button>
+                    <button v-on:click="openCodeModal = -1;" class="menu-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-modal" v-bind:class="{'open': openCodeModal == 1}">
+            <div class="menu-header">
+                <div class="menu-modal-header-text">Подтверждение</div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-text">Вы уверены, что Вам необходима поддержка?</div>
+                <div class="menu-buttons text-center mt-20">
+                    <button v-on:click="sendPoliceCode(1)" class="menu-btn">Отправить</button>
+                    <button v-on:click="openCodeModal = -1;" class="menu-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-modal" v-bind:class="{'open': openCodeModal == 2}">
+            <div class="menu-header">
+                <div class="menu-modal-header-text">Подтверждение</div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-text">Вы уверены, что хотите вызвать экипаж без сирен и с люстрой?</div>
+                <div class="menu-buttons text-center mt-20">
+                    <button v-on:click="sendPoliceCode(2)" class="menu-btn">Отправить</button>
+                    <button v-on:click="openCodeModal = -1;" class="menu-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-modal" v-bind:class="{'open': openCodeModal == 3}">
+            <div class="menu-header">
+                <div class="menu-modal-header-text">Подтверждение</div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-text">Вы уверены, что хотите вызвать экипаж с сиренами и люстрой?</div>
+                <div class="menu-buttons text-center mt-20">
+                    <button v-on:click="sendPoliceCode(3)" class="menu-btn">Отправить</button>
+                    <button v-on:click="openCodeModal = -1;" class="menu-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-modal" v-bind:class="{'open': openCodeModal == 4}">
+            <div class="menu-header">
+                <div class="menu-modal-header-text">Подтверждение</div>
+            </div>
+            <div class="menu-content">
+                <div class="menu-text menu-color-green">Вы уверены, что хотите завершить данный вызов?</div>
+                <div class="menu-buttons text-center mt-20">
+                    <button v-on:click="cancelPoliceCall()" class="menu-btn green">Отправить</button>
+                    <button v-on:click="openCodeModal = -1;" class="menu-btn">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+    </template>
+    </div>
+
+<script src="../FracMenu/js/menuManager.js"></script>
+<script src="js/tabletMockData.js"></script>
+<script src="js/policeTablet.js"></script>
+<script>
+if (typeof factionPoliceDispatcherMenu !== "undefined") {
+    factionPoliceDispatcherMenu.load(getPoliceTabletMockLoadData());
+}
+</script>
+</body>
+</html>

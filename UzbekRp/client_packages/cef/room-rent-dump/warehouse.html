@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Склад — аренда помещения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar" class="hidden"></div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="buttons-vertical-mode">
+                <div id="dialog-header">СКЛАД</div>
+                <div id="dialog-content-area">
+                    <div id="room-description"></div>
+                    <div class="room-price-block">
+                        <div><span class="label">Цена: </span><span class="value" id="room-price"></span></div>
+                        <div><span class="label">Аренда: </span><span class="value" id="room-rent"></span></div>
+                    </div>
+                </div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn green" id="btn-buy">Купить</button>
+                    <button type="button" class="yk-btn purple list-mt-10" id="btn-back">Назад</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var room = RoomRent.ROOMS.warehouse;
+            var factionType = RoomRent.resolveFactionType();
+
+            document.getElementById('room-description').textContent = room.description;
+            document.getElementById('room-price').textContent = RoomRent.formatMoney(room.price) + '$';
+            document.getElementById('room-rent').textContent = RoomRent.formatMoney(room.rent) + '$ / день';
+
+            document.getElementById('btn-buy').addEventListener('click', function () {
+                RoomRent.buyRoom(room.id, factionType);
+            });
+
+            document.getElementById('btn-back').addEventListener('click', function () {
+                RoomRent.goBack(factionType);
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    RoomRent.goBack(factionType);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

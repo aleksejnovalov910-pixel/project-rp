@@ -1,0 +1,263 @@
+@font-face {
+    font-family: Montserrat;
+    src: url("./fonts/Montserrat-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url("./fonts/Montserrat-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+}
+
+#dialog-block {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2147483647;
+}
+
+#dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 30px 30px 50px 30px;
+    text-align: center;
+}
+
+#dialog-header {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    color: #6779A5;
+    text-transform: uppercase;
+}
+
+#dialog-content-area {
+    flex: 1;
+    min-width: 350px;
+    max-width: 700px;
+    max-height: 500px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin-top: 10px;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #fff;
+}
+
+#dialog-buttons-area {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    min-width: 100%;
+    text-align: center;
+}
+
+#dialog-list-box {
+    text-align: center;
+}
+
+.dialog-list-item {
+    margin-top: 10px;
+    padding: 15px;
+    background: linear-gradient(270deg, #374976 0%, #556D91 100%);
+    border-radius: 4px;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: 0px 1px 2px rgba(0, 103, 47, 0.46);
+}
+
+.dialog-list-item:first-child {
+    margin-top: 0px;
+}
+
+.dialog-list-item:hover {
+    box-shadow: 4px 1px 31px #1C3356;
+}
+
+#dialog-content.buttons-vertical-mode {
+    padding: 15px 30px;
+}
+
+#dialog-buttons-area.buttons-vertical-mode {
+    position: static !important;
+    transform: none !important;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+#dialog-content.dialog-content-left {
+    text-align: left;
+}
+
+#dialog-content-area.width-large {
+    max-width: 900px;
+}
+
+.yk-scroll {
+    overflow-x: visible;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.yk-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.yk-scroll::-webkit-scrollbar-track {
+    width: 8px;
+    border-radius: 2px;
+    background-color: #121924;
+}
+
+.yk-scroll::-webkit-scrollbar-thumb {
+    width: 8px;
+    background: linear-gradient(180deg, #FF7A00 0%, #FFB800 100%);
+    border-radius: 2px;
+}
+
+.yk-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 30px;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0px 1px 2px rgba(0, 103, 47, 0.46);
+    text-align: center;
+    background: linear-gradient(270deg, #2D3957 0%, #4C6283 100%);
+    border-radius: 4px;
+}
+
+.yk-btn.s-18 {
+    font-size: 18px;
+}
+
+.yk-btn:hover {
+    box-shadow: 4px 1px 31px #1C3356;
+}
+
+.yk-btn.red {
+    background: linear-gradient(270deg, #FF005C 0%, #FA0101 100%);
+}
+
+.yk-btn.red:hover {
+    box-shadow: -2px 1px 31px rgba(255, 15, 0, 0.46);
+}
+
+.yk-btn.orange {
+    background: linear-gradient(270deg, #FFB800 0%, #FA5C01 100%);
+}
+
+.yk-btn.orange:hover {
+    box-shadow: -2px 1px 31px rgba(255, 122, 0, 0.46);
+}
+
+.yk-btn.purple {
+    background: linear-gradient(270deg, #AC43FF 0%, #4232FF 100%);
+}
+
+.yk-btn.purple:hover {
+    box-shadow: -2px 1px 31px #4232FF;
+}
+
+.yk-btn.green {
+    background: linear-gradient(270deg, #00CE3A 0%, #BDFF00 100%);
+}
+
+.yk-btn.green:hover {
+    box-shadow: -2px 1px 31px rgba(51, 255, 0, 0.46);
+}
+
+.yk-input-block {
+    display: flex;
+    padding: 10px;
+    background: #171D27;
+    box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.07);
+    border-radius: 4px;
+    border: none;
+}
+
+.yk-input {
+    min-width: 0px;
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    color: #fff;
+    resize: none;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.list-ml-10 {
+    margin-left: 10px;
+}
+
+.list-ml-10:first-child {
+    margin-left: 0px;
+}
+
+.list-mt-10 {
+    margin-top: 10px;
+}
+
+.list-mt-10:first-child {
+    margin-top: 0px;
+}

@@ -1,0 +1,15 @@
+﻿const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const ui = fs.readFileSync(path.join(root, "client_packages/interface/lifehud/CasinoMenu/UI/script.js"), "utf8");
+const fix = fs.readFileSync(path.join(root, "client_packages/interface/lifehud/CasinoMenu/rouletteFix.js"), "utf8");
+const html = fs.readFileSync(path.join(root, "client_packages/interface/lifehud/CasinoMenu/roulette.html"), "utf8");
+assert.ok(ui.includes("rpcOnly"), "case spin uses RPC only");
+assert.ok(ui.includes('event === "server_gRoulette_spin"'), "case spin in rpcOnly");
+assert.ok(fix.includes("setInterval(function ()"), "reel uses setInterval not rAF");
+assert.ok(html.includes("object-fit: contain"), "prize images keep aspect");
+assert.ok(html.includes("roulette-case-image"), "case hero image style");
+assert.ok(html.includes("script.js?v=18"), "cache bust UI");
+assert.ok(html.includes("rouletteFix.js?v=61"), "cache bust fix");
+console.log("OK case spin rpc + images");

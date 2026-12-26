@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Название набора</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body scroll="no" style="overflow: hidden;">
+<svg><defs><linearGradient id="ykTabGradActive" gradientTransform="rotate(90)"><stop offset="0%" stop-color="#FFB800"/><stop offset="100%" stop-color="#FA5C01"/></linearGradient></defs></svg>
+
+<div id="dialog-block" style="display: inline-block;">
+    <div id="dialog-content">
+        <div id="dialog-header">НАЗВАНИЕ НАБОРА</div>
+        <div id="dialog-content-area" class="yk-scroll">
+            <div>
+                Укажите название набора:
+                <br>
+                <div class="yk-input-block mt-10 w-100">
+                    <input id="dialog-input" class="yk-input" placeholder="Название набора" value="" autocomplete="off">
+                </div>
+            </div>
+            <p id="error" aria-live="polite"></p>
+        </div>
+        <div id="dialog-buttons-area">
+            <button class="dialog-btn yk-btn green s-18 list-ml-10" id="save">Сохранить</button>
+            <button class="dialog-btn yk-btn purple s-18 list-ml-10" id="cancel">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<script src="menu.js"></script>
+</body>
+</html>

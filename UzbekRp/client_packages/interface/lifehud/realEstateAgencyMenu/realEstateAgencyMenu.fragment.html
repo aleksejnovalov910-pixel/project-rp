@@ -1,0 +1,154 @@
+<style>
+#realEstateAgencyMenuWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+#realEstateAgencyMenuWrapper.active {
+    display: flex;
+    pointer-events: auto;
+    z-index: 999999;
+}
+#realEstateAgencyMenuWrapper.active .yk-btn,
+#realEstateAgencyMenuWrapper.active button {
+    pointer-events: auto;
+    cursor: pointer;
+}
+.realEstateAgency-houseClass-image {
+    width: 180px;
+    cursor: pointer;
+    transition: width 0.15s ease;
+}
+.realEstateAgency-houseClass-image:hover {
+    width: 190px;
+}
+
+</style>
+<div id="realEstateAgencyMenu">
+<div class="content-block center" v-if="loaded">
+<div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+<div class="yk-tab-block-h">
+<button class="yk-tab-button active">
+<svg class="yk-tab-button-ico" height="24" viewBox="0 0 24 24" width="24">
+<path d="M8.06989 6.45537H9.47614V7.86162H8.06989V6.45537Z"></path>
+<path d="M8.06989 9.68303H9.47614V11.0893H8.06989V9.68303Z"></path>
+<path d="M14.5239 9.68303H15.9301V11.0893H14.5239V9.68303Z"></path>
+<path d="M17.7524 9.68303H19.1587V11.0893H17.7524V9.68303Z"></path>
+<path d="M14.5239 12.9108H15.9301V14.317H14.5239V12.9108Z"></path>
+<path d="M17.7524 12.9108H19.1587V14.317H17.7524V12.9108Z"></path>
+<path d="M14.5239 16.1384H15.9301V17.5447H14.5239V16.1384Z"></path>
+<path d="M17.7524 16.1384H19.1587V17.5447H17.7524V16.1384Z"></path>
+<path d="M14.5239 19.3661H15.9301V20.7723H14.5239V19.3661Z"></path>
+<path d="M17.7524 19.3661H19.1587V20.7723H17.7524V19.3661Z"></path>
+<path d="M4.84131 9.68303H6.24755V11.0893H4.84131V9.68303Z"></path>
+<path d="M8.06989 12.9108H9.47614V14.317H8.06989V12.9108Z"></path>
+<path d="M4.84131 12.9108H6.24755V14.317H4.84131V12.9108Z"></path>
+<path d="M8.06989 16.1384H9.47614V17.5447H8.06989V16.1384Z"></path>
+<path d="M4.84131 16.1384H6.24755V17.5447H4.84131V16.1384Z"></path>
+<path d="M22.3861 22.5938V6.45534H12.7031V3.10078L11.0893 3.36975V0H3.22767V4.68005L1.61386 4.94902V22.5938H0V24H24V22.5938H22.3861ZM20.9799 7.86159V22.5938H12.7031V7.86159H20.9799ZM4.63392 1.40625H9.68302V3.60413L4.63392 4.44567V1.40625ZM3.02011 6.1403L11.2969 4.76081V22.5938H9.47545V19.3661H4.84153V22.5938H3.02011V6.1403ZM8.0692 22.5938H6.24778V20.7723H8.0692V22.5938Z"></path>
+</svg>
+<span class="yk-tab-button-text">АГЕНСТВО ПО НЕДВИЖИМОСТИ</span>
+</button>
+<div @click.capture="currentMenu.close()" class="ml-auto" v-if="menuTab == 0">
+<svg height="14" viewBox="0 0 14 14" width="14">
+<path clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div @click.capture="menuTab = 0" class="ml-auto" v-if="menuTab == 1">
+<svg height="14" viewBox="0 0 14 14" width="14">
+<path clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div @click.capture="menuTab = 1" class="ml-auto" v-if="menuTab == 2">
+<svg height="14" viewBox="0 0 14 14" width="14">
+<path clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="yk-block d-flex mt-20" style="height: 450px;" v-if="menuTab == 0">
+<div class="yk-content d-flex column flex-1" style="padding: 10px;">
+<div class="d-flex center flex-1" style="justify-content: space-around;">
+<div class="d-flex center flex-1 column">
+<img @click="selectHouseClass('N')" class="realEstateAgency-houseClass-image" src="package://interface/lifehud/realEstateAgencyMenu/h_N.png"/>
+</div>
+<div class="d-flex center flex-1 column">
+<img @click="selectHouseClass('D')" class="realEstateAgency-houseClass-image" src="package://interface/lifehud/realEstateAgencyMenu/h_D.png"/>
+</div>
+<div class="d-flex center flex-1 column">
+<img @click="selectHouseClass('C')" class="realEstateAgency-houseClass-image" src="package://interface/lifehud/realEstateAgencyMenu/h_C.png"/>
+</div>
+<div class="d-flex center flex-1 column">
+<img @click="selectHouseClass('B')" class="realEstateAgency-houseClass-image" src="package://interface/lifehud/realEstateAgencyMenu/h_B.png"/>
+</div>
+</div>
+</div>
+</div>
+<div class="yk-block d-flex mt-20" style="height: 450px;" v-if="menuTab == 1">
+<div class="yk-content d-flex column flex-1" style="padding: 10px;">
+<div class="yk-scroll flex-1 mt-10" style="flex-shrink: 0;">
+<div v-if="houseListLoading" class="yk-text w-5 s-18 text-center" style="color: #6B7CA4; margin-top: 40px;">Загрузка...</div>
+<div v-else-if="!houseList.length" class="yk-text w-5 s-18 text-center" style="color: #6B7CA4; margin-top: 40px;">Сейчас нет домов в этой категории</div>
+<div class="d-flex center-align list-mt-10" style="background: linear-gradient(89.89deg, #2E3A4E 0.1%, rgba(39, 49, 66, 0.55) 99.91%); border-radius: 8px; padding: 15px;" v-for="h in houseList">
+<div class="yk-text w-6 s-16">{{ h.name }}</div>
+<div class="ml-auto">
+<button v-if="Number(h.price) === -1" @click.stop="buyInfo(h)" type="button" class="yk-btn s-15 green" style="width: 210px; pointer-events: auto;">Информация {{ h.infoPrice }}$</button>
+                            <button v-else @click.stop="openHouse(h)" type="button" class="yk-btn s-15 purple" style="width: 210px; pointer-events: auto;">Посмотреть</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="yk-block d-flex mt-20" style="height: 450px;" v-if="menuTab == 2">
+<div class="yk-content d-flex column center flex-1" style="padding: 10px 80px;">
+<div class="d-flex center-align text-center">
+<svg height="42" viewBox="0 0 42 42" width="42">
+<path fill="url(#realEstateAgency_houseIco_gradient)" d="M40.9501 18.186C40.9488 18.185 40.9478 18.1837 40.9469 18.1828L23.8141 1.05071C23.0839 0.320115 22.113 -0.0820312 21.0802 -0.0820312C20.0474 -0.0820312 19.0765 0.320115 18.3459 1.05071L1.22218 18.1741C1.21641 18.1799 1.21033 18.186 1.20488 18.1917C-0.294757 19.7 -0.292194 22.1472 1.21225 23.6516C1.89958 24.3393 2.80706 24.7373 3.77765 24.7793C3.81739 24.7831 3.85712 24.785 3.89718 24.785H4.5797V37.3929C4.5797 39.8881 6.60998 41.9181 9.10521 41.9181H15.8081C16.4877 41.9181 17.0385 41.3669 17.0385 40.6876V30.8028C17.0385 29.6643 17.9649 28.7382 19.1034 28.7382H23.057C24.1955 28.7382 25.1215 29.6643 25.1215 30.8028V40.6876C25.1215 41.3669 25.6723 41.9181 26.352 41.9181H33.0549C35.5504 41.9181 37.5804 39.8881 37.5804 37.3929V24.785H38.2135C39.246 24.785 40.2169 24.3829 40.9478 23.652C42.4539 22.1453 42.4545 19.6936 40.9501 18.186ZM39.2075 21.912C38.9419 22.1776 38.5888 22.3241 38.2135 22.3241H36.3499C35.6702 22.3241 35.1194 22.8749 35.1194 23.5546V37.3929C35.1194 38.5311 34.1934 39.4571 33.0549 39.4571H27.5825V30.8028C27.5825 28.3076 25.5525 26.2773 23.057 26.2773H19.1034C16.6079 26.2773 14.5776 28.3076 14.5776 30.8028V39.4571H9.10521C7.96702 39.4571 7.04064 38.5311 7.04064 37.3929V23.5546C7.04064 22.8749 6.48982 22.3241 5.81017 22.3241H3.97857C3.95934 22.3228 3.94043 22.3218 3.92089 22.3215C3.55431 22.3151 3.21048 22.1696 2.95285 21.9117C2.40491 21.3637 2.40491 20.472 2.95285 19.9237C2.95317 19.9237 2.95317 19.9234 2.95349 19.9231L2.95446 19.9221L20.0865 2.79067C20.3518 2.52503 20.7046 2.37891 21.0802 2.37891C21.4554 2.37891 21.8082 2.52503 22.0739 2.79067L39.2021 19.9186C39.2046 19.9211 39.2075 19.9237 39.2101 19.9263C39.7552 20.4752 39.7542 21.365 39.2075 21.912Z"></path>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="realEstateAgency_houseIco_gradient" x1="21.08" x2="21.08" y1="-0.0820313" y2="41.9181">
+<stop stop-color="#FFB800"></stop>
+<stop offset="1" stop-color="#FF5C00"></stop>
+</linearGradient>
+</defs>
+</svg>
+<div class="yk-text w-6 s-24 ml-10">{{ openedHouse.name }}</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Класс</div>
+<div class="ml-auto">{{ openedHouse.className }}</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Количество машин</div>
+<div class="ml-auto">{{ openedHouse.vehCount }}</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Улица</div>
+<div class="ml-auto">{{ openedHouse.streetName }}</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Цена</div>
+<div class="ml-auto">{{ formatMoney(openedHouse.price) }}$</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Оплата за сутки</div>
+<div class="ml-auto">{{ Math.round(openedHouse.payment * 24) }}$</div>
+</div>
+<div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+<div style="color: #6B7CA4">Желающих купить</div>
+<div class="ml-auto">{{ openedHouse.contractCount }}</div>
+</div>
+<div class="d-flex center flex-1 mt-20" v-if="!openedHouse.buyContract">
+<button @click="buyContract(openedHouse)" class="yk-btn s-15 purple">Купить контракт на покупку дома {{ openedHouse.contractPrice }}$</button>
+</div>
+<div v-else class="text-center mt-20">
+                            <button @click="setPoint(openedHouse)" class="yk-btn s-15 orange" style="width: 280px;">Точка на карте</button>
+                            <button @click="sendSMS(openedHouse)" class="yk-btn s-15 orange ml-10" style="width: 280px;">Отправить данные по СМС</button>
+                        </div>
+</div>
+</div>
+</div>
+</div>

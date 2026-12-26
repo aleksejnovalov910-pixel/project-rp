@@ -1,0 +1,108 @@
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        (function () {
+            var isRage = String(location.href).indexOf("package://") === 0;
+            window.FAMILY_CREATE_BASE = isRage ? "package://FamilyCreate/" : "";
+            window.FAMILY_CREATE_IS_RAGE = isRage;
+            if (!isRage) {
+                document.documentElement.className = "browser-preview";
+            }
+            var b = window.FAMILY_CREATE_BASE;
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/fonts.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'lib/css/help.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'UI/style.css">');
+            document.write('<link rel="stylesheet" href="' + b + 'UI/dialog.css">');
+            document.write('<script src="' + b + 'lib/js/jquery.js"><\/script>');
+            if (isRage) {
+                document.write('<script src="' + b + 'lib/js/rage-rpc.min.js"><\/script>');
+            } else {
+                document.write('<script src="' + b + 'lib/js/browserStub.js"><\/script>');
+            }
+            document.write('<script src="' + b + 'lib/js/vue.dev.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/serverAPI.js"><\/script>');
+            document.write('<script src="' + b + 'lib/js/preventSelection.js"><\/script>');
+            document.write('<script src="' + b + 'UI/script.js"><\/script>');
+        })();
+    </script>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+        html.browser-preview, html.browser-preview body {
+            background: #0d1834;
+        }
+        #playerFamily_create {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body scroll="no" style="overflow: hidden; width: 100%; height: 100%;">
+
+    <div id="playerFamily_create">
+        <template v-if="loaded">
+            <div id="dialog-block">
+                <div id="dialog-content">
+                    <div id="dialog-header">РЕГИСТРАЦИЯ ОРГАНИЗАЦИИ</div>
+                    <div id="dialog-content-area">
+                        <div>
+                            Введите название будущей организации:
+                            <br>
+                            <div class="yk-input-block mt-10 w-100">
+                                <input
+                                    v-model="familyName"
+                                    id="dialog-input"
+                                    class="yk-input"
+                                    type="text"
+                                    maxlength="32"
+                                    spellcheck="false"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dialog-buttons-area">
+                        <button
+                            @click="create(0)"
+                            :disabled="waitRequest"
+                            class="dialog-btn yk-btn green s-18 list-ml-10"
+                            tabindex="-1"
+                        >{{ priceDp }} DP</button>
+                        <button
+                            @click="create(1)"
+                            :disabled="waitRequest"
+                            class="dialog-btn yk-btn purple s-18 list-ml-10"
+                            tabindex="-1"
+                        >{{ formatCash(priceCash) }}</button>
+                        <button
+                            @click="cancel()"
+                            :disabled="waitRequest"
+                            class="dialog-btn yk-btn s-18 list-ml-10"
+                            tabindex="-1"
+                        >Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <script>
+        (function () {
+            var b = window.FAMILY_CREATE_BASE || "";
+            document.write('<script src="' + b + 'mockData.js"><\/script>');
+            document.write('<script src="' + b + 'familyCreate.js"><\/script>');
+            if (!window.FAMILY_CREATE_IS_RAGE) {
+                document.write('<script>$(function(){ playerFamilyCreateMenu.load(FAMILY_CREATE_MOCK_DATA); });<\/script>');
+            }
+        })();
+    </script>
+</body>
+</html>

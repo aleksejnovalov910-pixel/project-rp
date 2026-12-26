@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Аренда помещения — выбор</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar">
+        <label for="preview-faction">Дамп: фракция игрока</label>
+        <select id="preview-faction">
+            <option value="none">Без фракции</option>
+            <option value="gov">Госслужащий</option>
+            <option value="gang">Банда</option>
+            <option value="mafia">Мафия</option>
+        </select>
+        <span id="preview-hint">Склад доступен всем. Теплица — бандам, лаборатория — мафии.</span>
+        <a href="manage.html?roomId=warehouse">Арендованный склад</a>
+        <a href="manage.html?roomId=greenhouse&factionType=gang">Арендованная теплица</a>
+        <a href="manage.html?roomId=laboratory&factionType=mafia">Арендованная лаборатория</a>
+    </div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="selection-mode buttons-vertical-mode">
+                <div id="dialog-header">ПОКУПКА ПОМЕЩЕНИЯ</div>
+                <div id="dialog-content-area">
+                    <div id="dialog-list-box"></div>
+                </div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn" id="btn-close">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var listBox = document.getElementById('dialog-list-box');
+            var closeBtn = document.getElementById('btn-close');
+
+            function renderSelection(factionType) {
+                var rooms = RoomRent.getAvailableRooms(factionType);
+                listBox.innerHTML = '';
+
+                rooms.forEach(function (roomId) {
+                    var room = RoomRent.ROOMS[roomId];
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'dialog-list-item';
+                    btn.textContent = room.title.charAt(0) + room.title.slice(1).toLowerCase();
+                    btn.addEventListener('click', function () {
+                        RoomRent.selectRoom(roomId, factionType);
+                    });
+                    listBox.appendChild(btn);
+                });
+            }
+
+            closeBtn.addEventListener('click', RoomRent.closeMenu);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    RoomRent.closeMenu();
+                }
+            });
+
+            RoomRent.initPreviewBar(function (factionType) {
+                renderSelection(factionType);
+            });
+
+            renderSelection(RoomRent.resolveFactionType());
+        })();
+    </script>
+</body>
+</html>

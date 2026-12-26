@@ -1,0 +1,30 @@
+@font-face {
+    font-family: 'Geometria Bold';
+    src: url('fonts/Geometria-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Geometria Medium';
+    src: url('fonts/Geometria-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Geometria Regular';
+    src: url('fonts/Geometria.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Geometria-Light';
+    src: url('fonts/Geometria-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Geometria-ExtraLight';
+    src: url('fonts/Geometria-ExtraLight.ttf') format('truetype');
+}
+
+:root {
+    --font-r: 'Geometria Regular';
+    --font-m: 'Geometria Medium';
+    --font-b: 'Geometria Bold';
+}

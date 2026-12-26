@@ -1,0 +1,51 @@
+.site-main-wrapper {
+    padding: 50px 80px 40px 80px;
+}
+
+.site-text {
+    font-family: 'Geometria Regular';
+    font-size: 18px;
+    color: #fff;
+    text-transform: none
+}
+.site-text.f-m {
+    font-family: 'Geometria Medium';
+}
+.site-text.upper {
+    text-transform: uppercase;
+}
+
+.site-color-white {
+    color: #fff!important;
+}
+.site-color-green {
+    color: #4eff00!important;
+}
+.site-color-red {
+    color: #e72139;
+}
+.site-color-gold {
+    color: #fcc22c;
+}
+.site-color-gray {
+    color: #747a81;
+}
+
+#notifyBlock {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999999;
+}
+
+.notifyError {
+    width: 290px;
+    padding: 15px;
+    margin-top: 10px;
+    background: #e72139;
+    border-radius: 10px;
+	font-family: 'Geometria Regular';
+	font-size: 18px;
+    color: #fff;
+    opacity: 0.9;
+}

@@ -1,0 +1,303 @@
+.playerDoc-screen {
+    position: relative;
+}
+
+.playerDoc-wrapper {
+    position: relative;
+    width: 510px;
+    height: 320px;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    background: #dceaf8;
+}
+
+.playerDoc-bar-block {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    z-index: 5;
+}
+
+.playerDoc-bar-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 16px;
+    background: #75aac9;
+    border-right: 0.5px solid #00659d;
+    cursor: pointer;
+}
+
+.playerDoc-bar-button.active {
+    background: #00659d;
+}
+
+.playerDoc-bar-button:first-child {
+    border-top-left-radius: 4px;
+}
+
+.playerDoc-bar-button:last-child {
+    border-top-right-radius: 4px;
+    border-right: none;
+}
+
+.playerDoc-bar-ico {
+    pointer-events: none;
+    height: 18px;
+    width: auto;
+}
+
+.playerDoc-content {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.playerDoc-content--passport,
+.playerDoc-content--license,
+.playerDoc-content--med,
+.playerDoc-content--mil {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.playerDoc-content--passport .playerDoc-image-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 103%;
+    height: 103%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.playerDoc-image-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.playerDoc-content--passport .playerDoc-photo--passport {
+    position: absolute;
+    top: 38.5%;
+    left: 15.8%;
+    width: 17.2%;
+    height: 40.5%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    border-radius: 4px;
+    z-index: 1;
+    background: transparent;
+}
+
+.playerDoc-field {
+    position: absolute;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', 'Geometria Medium', 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a3268;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    transform: none;
+    text-align: left;
+}
+
+.playerDoc-field--id {
+    top: 83.5%;
+    left: 5.5%;
+    width: 24%;
+    font-family: 'Roboto', 'Geometria Bold', 'Arial', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #e8577a;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.playerDoc-field--name {
+    top: 30.8%;
+    left: 55%;
+    width: 40%;
+    font-size: 12.5px;
+}
+
+.playerDoc-field--surname {
+    top: 38.5%;
+    left: 61.5%;
+    width: 34%;
+    font-size: 11px;
+}
+
+.playerDoc-field--nationality {
+    top: 39.8%;
+    left: 40.5%;
+    width: 54%;
+    font-size: 11px;
+}
+
+.playerDoc-field--gender {
+    top: 49.8%;
+    left: 55%;
+    width: 40%;
+    font-size: 10.5px;
+}
+
+.playerDoc-field--birth {
+    top: 49.8%;
+    left: 69%;
+    width: 30%;
+    font-size: 10.5px;
+}
+
+.playerDoc-field--status {
+    top: 64%;
+    left: 56.5%;
+    width: 38%;
+    font-size: 10.5px;
+}
+
+.playerDoc-closeHint {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    text-align: center;
+    text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.playerDoc-license-scroll {
+    padding: 8px 10px 8px 8px;
+    margin-top: 38px;
+    margin-right: 4px;
+    height: 280px;
+}
+
+.playerDoc-content--license .playerLic-header {
+    height: 52px;
+    width: 190px;
+}
+
+.playerDoc-content--license .playerLic-image {
+    height: 28px;
+    width: 28px;
+    margin-left: 8px;
+}
+
+.playerDoc-content--license .playerLic-header-text {
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+.playerDoc-content--license .playerLic-info {
+    margin-left: 42px;
+    font-size: 11px;
+}
+
+.playerDoc-content--license .playerLic-block {
+    margin-top: 10px;
+}
+
+.playerDoc-field--med-name { top: 52%; left: 10%; width: 40%; font-size: 10px; transform: none; }
+.playerDoc-field--med-date { top: 52%; left: 42%; width: 20%; font-size: 10px; transform: none; }
+.playerDoc-field--med-info { top: 68%; left: 10%; width: 55%; font-size: 9px; white-space: normal; transform: none; }
+.playerDoc-field--med-medic { top: 82%; left: 6%; width: 30%; font-size: 9px; transform: none; }
+.playerDoc-field--mil-name { top: 38%; left: 12%; width: 45%; font-size: 10px; transform: none; }
+.playerDoc-field--mil-date { top: 52%; left: 12%; width: 25%; font-size: 10px; transform: none; }
+.playerDoc-field--mil-issuer { top: 66%; left: 12%; width: 50%; font-size: 9px; white-space: normal; transform: none; }
+.playerDoc-field--mil-type { top: 80%; left: 12%; width: 45%; font-size: 9px; transform: none; }
+
+.playerLic-block {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.playerLic-block:nth-child(1),
+.playerLic-block:nth-child(2) {
+    margin-top: 0;
+}
+
+.playerLic-block:nth-child(even) {
+    margin-left: auto;
+}
+
+.playerLic-header {
+    height: 75px;
+    width: 270px;
+    display: flex;
+    align-items: center;
+    background: url('package://interface/lifehud/Documents/UI/Doc/playerLic-lic-bg.png') no-repeat;
+    background-size: contain;
+    background-position-y: center;
+}
+
+.playerLic-image {
+    margin-left: 13px;
+    height: 40px;
+    width: 40px;
+}
+
+.playerLic-header-text {
+    margin-left: 10px;
+    font-family: 'Geometria Regular';
+    font-size: 16px;
+    color: #fcc22c;
+}
+
+.playerLic-info {
+    margin-top: -10px;
+    margin-left: 60px;
+    font-family: 'Geometria Medium';
+    font-size: 16px;
+    color: #000;
+}
+
+#playerDocumentMenu .yk-text.w-5 {
+    cursor: pointer;
+}
+
+#playerDocumentMenu {
+    pointer-events: auto;
+}
+
+#embeddedMenus #playerDocumentMenu {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#embeddedMenus.menu-documents #playerDocumentMenu {
+    display: block;
+}
+
+#embeddedMenus.menu-documents #playerDocumentMenu .content-block.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}

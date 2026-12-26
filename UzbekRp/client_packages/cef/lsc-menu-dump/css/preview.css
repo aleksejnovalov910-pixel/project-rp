@@ -1,0 +1,67 @@
+html.browser-preview body {
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(30, 45, 70, 0.35) 0%, transparent 60%),
+        #0f1419;
+    padding-top: 42px;
+    box-sizing: border-box;
+}
+
+#lsc-preview-bar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100000;
+    height: 42px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 10px;
+    background: rgba(8, 14, 28, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: Montserrat, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #c8d4f0;
+}
+
+html.browser-preview #lsc-preview-bar {
+    display: flex;
+}
+
+#lsc-preview-bar .lsc-preview-title {
+    font-weight: 600;
+    color: #ffb800;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+#lsc-preview-bar label {
+    color: #758cc8;
+    white-space: nowrap;
+}
+
+#lsc-preview-bar select,
+#lsc-preview-bar button {
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: #eef2ff;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+#lsc-preview-bar button:hover,
+#lsc-preview-bar select:hover {
+    border-color: rgba(255, 184, 0, 0.45);
+}
+
+html.browser-preview #shop_lsCustom {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 42px);
+}

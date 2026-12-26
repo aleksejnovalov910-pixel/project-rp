@@ -1,0 +1,40 @@
+body.lifehud-phone-legacy-active #newphone {
+    position: fixed !important;
+    right: 22px !important;
+    top: auto !important;
+    bottom: 22px !important;
+    left: auto !important;
+    width: calc(58vh * 390 / 844) !important;
+    max-width: none !important;
+    height: 58vh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    z-index: 231 !important;
+    pointer-events: auto !important;
+}
+
+body.lifehud-phone-legacy-active #newphone .newphone__image {
+    background-image: none !important;
+    width: 390px !important;
+    height: 844px !important;
+    padding: 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    transform: scale(calc(58vh / 844)) !important;
+    transform-origin: bottom right !important;
+    border-radius: 55px !important;
+    box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 6px #d8dade,
+        0 20px 50px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.lifehud-phone-legacy-active #newphone .newphone__background {
+    border-radius: 44px !important;
+}
+
+body.lifehud-phone-legacy-active #newphone.notif {
+    pointer-events: none !important;
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Диалог склада фракции — дамп UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pedTalkStyles.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background: #0d1117;
+        }
+
+        #dialog.faction-weapon-set .dialog-buttons-wrap .pedMenu-ansButton {
+            flex: 1 0 calc(33.333% - 10px);
+            max-width: calc(33.333% - 10px);
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div id="dialog" class="faction-weapon-set">
+        <div class="dialog-bg"></div>
+
+        <div id="pedMenu-block">
+            <div id="npcName" class="yk-text w-5 s-20 pedMenu-text-shadow" style="color: #7892B9; text-shadow: 0px 0px 16px rgba(0, 0, 0, 0.78);"></div>
+            <div id="npcText" class="yk-text s-25 mt-5" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);"></div>
+
+            <div id="pedMenu-scrol" class="yk-scroll">
+                <div id="buttonsWrap" class="dialog-buttons-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var activeIndex = -1;
+            var buttonsWrap = document.getElementById('buttonsWrap');
+            var npcNameEl = document.getElementById('npcName');
+            var npcTextEl = document.getElementById('npcText');
+
+            function formatSetLabel(set) {
+                var name = (set && set.name ? String(set.name) : 'Набор').trim();
+                var timeout = Number(set && set.timeout);
+                if (!isNaN(timeout) && timeout > 0)
+                    return name + ' | ' + timeout + ' min';
+                return name;
+            }
+
+            function normalizeSetEntry(set) {
+                return {
+                    name: set.Name || set.name || 'Набор',
+                    timeout: set.Timeout != null ? set.Timeout : set.timeout,
+                    rank: set.Rank != null ? set.Rank : set.rank,
+                    items: set.Items || set.items || []
+                };
+            }
+
+            function isSetAvailable(set, playerRank) {
+                if (!set.items || !set.items.length)
+                    return false;
+                return Number(set.rank) <= playerRank;
+            }
+
+            function normalizeSets(payload) {
+                if (!payload) return [];
+
+                var playerRank = Number(params.get('rank') || 999);
+                if (isNaN(playerRank)) playerRank = 999;
+
+                if (Array.isArray(payload.sets))
+                    return payload.sets
+                        .map(normalizeSetEntry)
+                        .filter(function (set) { return isSetAvailable(set, playerRank); });
+
+                var fractionId = params.get('fraction') || '6';
+                var fractionConfig = payload[fractionId] ? payload[fractionId] : null;
+
+                if (!fractionConfig) {
+                    var firstKey = Object.keys(payload)[0];
+                    fractionConfig = firstKey ? payload[firstKey] : null;
+                }
+
+                if (!fractionConfig || !Array.isArray(fractionConfig.Sets))
+                    return [];
+
+                if (fractionConfig.Enabled === false)
+                    return [];
+
+                return fractionConfig.Sets
+                    .map(normalizeSetEntry)
+                    .filter(function (set) { return isSetAvailable(set, playerRank); });
+            }
+
+            function sendAnswer(index) {
+                if (typeof window.__pedTalkSelectAnswer === 'function') {
+                    window.__pedTalkSelectAnswer(index);
+                    return;
+                }
+                if (typeof mp !== 'undefined' && mp && typeof mp.trigger === 'function') {
+                    mp.trigger('client.pedTalk.selectAnswer', index);
+                    return;
+                }
+                console.log('Выбран ответ:', index);
+            }
+
+            function closeDialog() {
+                if (typeof window.__pedTalkClose === 'function') {
+                    window.__pedTalkClose();
+                    return;
+                }
+                if (typeof mp !== 'undefined' && mp && typeof mp.trigger === 'function') {
+                    mp.trigger('client.pedTalk.close');
+                    return;
+                }
+                console.log('Закрыть диалог');
+            }
+
+            function renderDialog(payload) {
+                var sets = normalizeSets(payload);
+                var npcName = params.get('npc')
+                    || (payload && (payload.npcName || payload.name))
+                    || 'Стэнли';
+                var text = (payload && payload.text) || 'Да?';
+                if (payload && payload.text && payload.text[0] && payload.text[0].text)
+                    text = payload.text[0].text;
+
+                npcNameEl.textContent = npcName + ':';
+                npcTextEl.textContent = text;
+                buttonsWrap.innerHTML = '';
+
+                sets.forEach(function (set, index) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'pedMenu-ansButton';
+                    btn.dataset.index = String(index);
+
+                    var span = document.createElement('span');
+                    span.className = 'yk-text w-4 s-20 pe-none';
+                    span.style.color = '#C9D8FF';
+                    span.textContent = formatSetLabel(set);
+                    btn.appendChild(span);
+
+                    btn.addEventListener('mouseenter', function () {
+                        var all = buttonsWrap.querySelectorAll('.pedMenu-ansButton');
+                        if (activeIndex >= 0 && all[activeIndex])
+                            all[activeIndex].classList.remove('active');
+                        activeIndex = index;
+                        btn.classList.add('active');
+                    });
+
+                    btn.addEventListener('click', function () {
+                        sendAnswer(index);
+                    });
+
+                    buttonsWrap.appendChild(btn);
+                });
+
+                var leaveBtn = document.createElement('button');
+                leaveBtn.type = 'button';
+                leaveBtn.className = 'pedMenu-ansButton';
+                leaveBtn.dataset.index = String(sets.length);
+
+                var leaveSpan = document.createElement('span');
+                leaveSpan.className = 'yk-text w-4 s-20 pe-none';
+                leaveSpan.style.color = '#C9D8FF';
+                leaveSpan.textContent = '[ Уйти ]';
+                leaveBtn.appendChild(leaveSpan);
+
+                leaveBtn.addEventListener('mouseenter', function () {
+                    var all = buttonsWrap.querySelectorAll('.pedMenu-ansButton');
+                    if (activeIndex >= 0 && all[activeIndex])
+                        all[activeIndex].classList.remove('active');
+                    activeIndex = sets.length;
+                    leaveBtn.classList.add('active');
+                });
+
+                leaveBtn.addEventListener('click', function () {
+                    sendAnswer(sets.length);
+                });
+
+                buttonsWrap.appendChild(leaveBtn);
+            }
+
+            window.__govardRenderDialog = renderDialog;
+
+            function loadSets() {
+                if (window.__GOVARD_TALK_DATA__) {
+                    renderDialog(window.__GOVARD_TALK_DATA__);
+                    return;
+                }
+
+                var sources = [
+                    '../../../dotnet/runtime/settings/faction_weapon_sets.json',
+                    'faction_weapon_sets.mock.json'
+                ];
+
+                function tryNext(index) {
+                    if (index >= sources.length) {
+                        renderDialog({
+                            npcName: params.get('npc') || 'Стэнли',
+                            text: 'Да?',
+                            sets: []
+                        });
+                        return;
+                    }
+
+                    fetch(sources[index])
+                        .then(function (response) {
+                            if (!response.ok) throw new Error('HTTP ' + response.status);
+                            return response.json();
+                        })
+                        .then(renderDialog)
+                        .catch(function () {
+                            tryNext(index + 1);
+                        });
+                }
+
+                tryNext(0);
+            }
+
+            document.addEventListener('keyup', function (event) {
+                var buttons = buttonsWrap.querySelectorAll('.pedMenu-ansButton');
+                if (!buttons.length) return;
+
+                if (event.keyCode === 27) {
+                    closeDialog();
+                    return;
+                }
+
+                if (event.keyCode === 37) {
+                    activeIndex = activeIndex <= 0 ? buttons.length - 1 : activeIndex - 1;
+                    buttons.forEach(function (btn, idx) {
+                        btn.classList.toggle('active', idx === activeIndex);
+                    });
+                }
+
+                if (event.keyCode === 39) {
+                    activeIndex = activeIndex >= buttons.length - 1 ? 0 : activeIndex + 1;
+                    buttons.forEach(function (btn, idx) {
+                        btn.classList.toggle('active', idx === activeIndex);
+                    });
+                }
+
+                if (event.keyCode === 13 && activeIndex >= 0) {
+                    sendAnswer(activeIndex);
+                }
+            });
+
+            loadSets();
+        })();
+    </script>
+</body>
+</html>

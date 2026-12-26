@@ -1,0 +1,164 @@
+<div id="business">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+        <linearGradient id="ykTabGradActive" gradientTransform="rotate(90)">
+            <stop offset="0%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#FA5C01"/>
+        </linearGradient>
+        <linearGradient id="bizMenu_ico_gradient" x1="21" y1="0" x2="21" y2="42" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFB800"/>
+            <stop offset="1" stop-color="#FF5C00"/>
+        </linearGradient>
+    </defs>
+</svg>
+    <template>
+    <div v-if="loaded" class="content-block center">
+
+        <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 600px;">
+            <div class="yk-tab-block-h">
+                <button @click="tab = 0" class="yk-tab-button" :class="{'active': tab === 0}">
+                    <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.3832 0 0 5.38327 0 12.0001C0 18.6169 5.3832 24 12 24C18.6168 24 24 18.6169 24 12.0001C24 5.38327 18.6168 0 12 0ZM12 21.8182C6.58618 21.8182 2.18182 17.4138 2.18182 12.0001C2.18182 6.58633 6.58618 2.18182 12 2.18182C17.4138 2.18182 21.8182 6.58633 21.8182 12.0001C21.8182 17.4138 17.4137 21.8182 12 21.8182ZM11.9999 5.09092C11.198 5.09092 10.5456 5.74372 10.5456 6.54612C10.5456 7.3478 11.198 8.00002 11.9999 8.00002C12.8018 8.00002 13.4541 7.3478 13.4541 6.54612C13.4541 5.74372 12.8018 5.09092 11.9999 5.09092ZM10.9091 11.2727C10.9091 10.6702 11.3975 10.1818 12 10.1818C12.6024 10.1818 13.0909 10.6702 13.0909 11.2727V17.8182C13.0909 18.4206 12.6024 18.9091 12 18.9091C11.3975 18.9091 10.9091 18.4206 10.9091 17.8182V11.2727Z"/>
+                    </svg>
+                    <span class="yk-tab-button-text">ИНФОРМАЦИЯ</span>
+                </button>
+                <button @click="tab = 1" class="yk-tab-button" :class="{'active': tab === 1}">
+                    <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M23.2969 22.5938H20.2271V10.2773L22.5442 7.95169V8.72967C22.5442 9.11798 22.859 9.4328 23.2473 9.4328C23.6356 9.4328 23.9505 9.11798 23.9505 8.72967V6.24839C23.9505 5.86008 23.6356 5.54527 23.2473 5.54527H20.7752C20.3869 5.54527 20.0721 5.86008 20.0721 6.24839C20.0721 6.6367 20.3869 6.95152 20.7752 6.95152H21.5557L15.5692 12.96L12.2201 11.1484C11.9461 11.0002 11.6073 11.0499 11.3874 11.2706L3.92231 18.7632H1.40625V0.703125C1.40625 0.314812 1.09144 0 0.703125 0C0.314812 0 0 0.314812 0 0.703125V23.2969C0 23.6852 0.314812 24 0.703125 24H23.2969C23.6852 24 24 23.6852 24 23.2969C24 22.9086 23.6852 22.5938 23.2969 22.5938ZM18.8208 22.5938H16.3997V14.1188L18.8208 11.6888V22.5938ZM4.91742 19.7568L7.33856 17.3267V22.5938H4.91742V19.7568ZM8.74486 15.9153L11.166 13.4852V22.5938H8.74486V15.9153ZM12.5723 12.9377L14.9934 14.2474V22.5938H12.5723V12.9377ZM1.40625 20.1694H3.51117V22.5938H1.40625V20.1694Z"/>
+                    </svg>
+                    <span class="yk-tab-button-text">СТАТИСТИКА</span>
+                </button>
+                <button @click="tab = 2" class="yk-tab-button" :class="{'active': tab === 2}">
+                    <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11 2H13C14.5977 2 15.9037 3.24892 15.9949 4.82373L16 5V6H19C20.6569 6 22 7.34315 22 9V19C22 20.6569 20.6569 22 19 22H5C3.34315 22 2 20.6569 2 19V9C2 7.34315 3.34315 6 5 6H8V5C8 3.40232 9.24892 2.09634 10.8237 2.00509L11 2H13H11ZM20 16H4V19C4 19.5523 4.44772 20 5 20H19C19.5523 20 20 19.5523 20 19V16ZM19 8H5C4.44772 8 4 8.44772 4 9V14H20V9C20 8.44772 19.5523 8 19 8ZM13 4H11C10.4872 4 10.0645 4.38604 10.0067 4.88338L10 5V6H14V5C14 4.48716 13.614 4.06449 13.1166 4.00673L13 4Z"/>
+                    </svg>
+                    <span class="yk-tab-button-text">УПРАВЛЕНИЕ</span>
+                </button>
+                <svg @click="currentMenu.close()" class="ml-auto" style="cursor:pointer;flex-shrink:0" width="14" height="14" viewBox="0 0 14 14">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                </svg>
+            </div>
+        </div>
+
+        <div v-if="tab === 0" class="yk-block w-100 mt-20" style="height: 330px;">
+            <div class="yk-content d-flex column center" style="padding: 30px 30px 60px 30px;">
+                <div class="d-flex center-align">
+                    <svg width="42" height="42" viewBox="0 0 42 42">
+                        <path d="M40.7695 39.5391H35.3974V17.9854L39.4524 13.9155V15.2769C39.4524 15.9565 40.0033 16.5074 40.6828 16.5074C41.3624 16.5074 41.9133 15.9565 41.9133 15.2769V10.9347C41.9133 10.2551 41.3624 9.70422 40.6828 9.70422H36.3566C35.677 9.70422 35.1261 10.2551 35.1261 10.9347C35.1261 11.6142 35.677 12.1652 36.3566 12.1652H37.7224L27.246 22.6801L21.3851 19.5097C20.9057 19.2504 20.3128 19.3374 19.928 19.7235L6.86405 32.8356H2.46094V1.23047C2.46094 0.550922 1.91002 0 1.23047 0C0.550922 0 0 0.550922 0 1.23047V40.7695C0 41.4491 0.550922 42 1.23047 42H40.7695C41.4491 42 42 41.4491 42 40.7695C42 40.09 41.4491 39.5391 40.7695 39.5391ZM32.9364 39.5391H28.6995V24.708L32.9364 20.4553V39.5391ZM8.60549 34.5744L12.8425 30.3217V39.5391H8.60549V34.5744ZM15.3035 27.8517L19.5405 23.5991V39.5391H15.3035V27.8517ZM22.0014 22.641L26.2384 24.933V39.5391H22.0014V22.641ZM2.46094 35.2965H6.14455V39.5391H2.46094V35.2965Z" fill="url(#bizMenu_ico_gradient)"/>
+                    </svg>
+                    <div class="yk-text w-6 s-24 ml-10">{{ data.name }}</div>
+                </div>
+                <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                    <div style="color: #6B7CA4">Тип</div>
+                    <div class="ml-auto">{{ data.type }}</div>
+                </div>
+                <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                    <div style="color: #6B7CA4">Аренда</div>
+                    <div class="ml-auto">{{ data.rentPrice }}$</div>
+                </div>
+                <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                    <div style="color: #6B7CA4">Налог</div>
+                    <div class="ml-auto">{{ data.tax }}%</div>
+                </div>
+                <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                    <div style="color: #6B7CA4">Касса</div>
+                    <div class="ml-auto">{{ data.cash }}$</div>
+                </div>
+                <div class="d-flex mt-10 w-100 yk-text w-5 s-18" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                    <div style="color: #6B7CA4">Стоимость</div>
+                    <div class="ml-auto">{{ data.price }}$</div>
+                </div>
+            </div>
+            <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); text-align: center;">
+                <button @click="sellBiz()" class="yk-btn s-15 purple" style="width: 170px;">Продать</button>
+                <button @click="moneyModal = 1" class="yk-btn s-15 green" style="width: 170px;">Снять деньги</button>
+                <button @click="moneyModal = 2" class="yk-btn s-15 red" style="width: 170px;">Пополнить</button>
+            </div>
+        </div>
+
+        <div v-if="moneyModal === 1" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10;">
+            <div class="yk-block">
+                <div class="yk-content" style="padding: 30px;">
+                    <div class="yk-text w-6 s-18 text-center">Сколько денег взять из кассы?</div>
+                    <div class="yk-input-block mt-15" style="width: 250px;">
+                        <input v-model.number="form.withdrawMoneySum" class="yk-input" placeholder="Количество">
+                    </div>
+                    <div class="yk-buttons text-center mt-20">
+                        <button v-on:click="withdrawMoney(form.withdrawMoneySum)" class="yk-btn s-15 red">Забрать</button>
+                        <button v-on:click="moneyModal = 0" class="yk-btn s-15">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div v-if="moneyModal === 2" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10;">
+            <div class="yk-block">
+                <div class="yk-content" style="padding: 30px;">
+                    <div class="yk-text w-6 s-18 text-center">Сколько вы хотите добавить в кассу?</div>
+                    <div class="yk-input-block mt-15" style="width: 250px;">
+                        <input v-model.number="form.payMoneySum" class="yk-input" placeholder="Количество">
+                    </div>
+                    <div class="yk-buttons text-center mt-20">
+                        <button v-on:click="payMoney(form.payMoneySum)" class="yk-btn s-15 green">Положить</button>
+                        <button v-on:click="moneyModal = 0" class="yk-btn s-15">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-show="tab === 1" class="yk-block w-100 mt-20" style="height: 330px;">
+            <div class="yk-content d-flex column center">
+                <canvas id="businessStatChart" height="310" width="580"></canvas>
+            </div>
+        </div>
+
+        <div v-if="tab === 2" class="yk-block w-100 mt-20" style="height: 330px;">
+            <div class="yk-content d-flex" style="padding: 10px;">
+                <div class="d-flex column" style="width: 180px;">
+                    <div class="d-flex column center" style="background: #273142; border-radius: 6px; padding: 10px 15px;">
+                        <div class="yk-text w-5 s-15">Наценка <span style="color: #FFB800;">{{ data.settings ? data.settings.addProductPrice : 0 }}%</span></div>
+                        <div class="yk-input-block mt-10" style="width: 130px;">
+                            <input v-model.number="form.addProductPrice" class="yk-input" placeholder="Новая наценка">
+                        </div>
+                        <button v-on:click="setProductPrice(form.addProductPrice)" class="yk-btn s-15 orange mt-10 w-100">Сохранить</button>
+                    </div>
+                    <div class="d-flex column center mt-10" style="background: #273142; border-radius: 6px; padding: 10px 15px;">
+                        <div class="yk-text w-5 s-15">Инкассация</div>
+                        <div class="yk-text w-5 s-11 text-center mt-10" style="color: #96A4BA;">Деньги из кассы будут доставляться в банк.</div>
+                        <div class="yk-text w-5 s-12 mt-10">Комиссия <span style="color: #FFB800;">{{ data.settings ? data.settings.collectionPerPrice : 0 }}%</span></div>
+                        <div class="mt-20" v-if="!data.settings || !data.settings.collectionNeedStatus">
+                            <button v-on:click="toggleCollectionNeedStatus(true)" class="yk-btn s-15 green">Включить</button>
+                        </div>
+                        <div class="mt-20" v-else>
+                            <button v-on:click="toggleCollectionNeedStatus(false)" class="yk-btn s-15 red">Выключить</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 ml-10">
+                    <div style="background: #273142; border-radius: 6px; padding: 10px 15px;" v-if="data.settings">
+                        <div class="yk-text w-5 s-15">Товары</div>
+                        <div class="d-flex mt-10 w-100 yk-text w-5 s-12" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                            <div style="color: #6B7CA4">{{ data.settings.productInfo }}</div>
+                            <div class="ml-auto">{{ data.settings.productCount }} / {{ data.settings.maxProductCount }}</div>
+                        </div>
+                        <div class="d-flex mt-10 w-100 yk-text w-5 s-12" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                            <div style="color: #6B7CA4">Цена за единицу</div>
+                            <div class="ml-auto">{{ data.settings.productPrice }} $</div>
+                        </div>
+                        <div class="d-flex mt-10 w-100 yk-text w-5 s-12" style="padding-bottom: 3px; border-bottom: 1px solid #2A374A;">
+                            <div style="color: #6B7CA4">Цена за доставку</div>
+                            <div class="ml-auto">{{ data.settings.productOrderPrice }} $ ({{ data.settings.productMaxOrderCount }})</div>
+                        </div>
+                        <div class="mt-15" v-if="!data.settings.productNeedStatus">
+                            <button v-on:click="toggleProductNeedStatus(true)" class="yk-btn s-15 p-10-15 green w-100">Подать заявку на доставку товаров</button>
+                        </div>
+                        <div class="mt-15" v-else>
+                            <button v-on:click="toggleProductNeedStatus(false)" class="yk-btn s-15 p-10-15 red w-100">Отменить заявку на доставку товаров</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </template>
+</div>

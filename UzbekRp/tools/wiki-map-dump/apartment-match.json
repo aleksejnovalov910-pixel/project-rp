@@ -1,0 +1,555 @@
+{
+  "updates": [
+    {
+      "id": 1,
+      "oldName": "Eclipse Towers",
+      "newName": "Eclipse Towers",
+      "template": 0,
+      "pos": {
+        "x": -776.96,
+        "y": 319.65,
+        "z": 84.66
+      },
+      "wikiId": 0
+    },
+    {
+      "id": 2,
+      "oldName": "3 Alta Street",
+      "newName": "0601 Alta Street",
+      "template": 1,
+      "pos": {
+        "x": 124.11,
+        "y": 64.7,
+        "z": 78.74
+      },
+      "wikiId": 34
+    },
+    {
+      "id": 3,
+      "oldName": "Del Perro Heights",
+      "newName": "Del Perro Heights",
+      "template": 0,
+      "pos": {
+        "x": -1447.66,
+        "y": -537.47,
+        "z": 33.74
+      },
+      "wikiId": 1
+    },
+    {
+      "id": 4,
+      "oldName": "Weazel Plaza",
+      "newName": "Weazel Plaza",
+      "template": 1,
+      "pos": {
+        "x": -914.46,
+        "y": -455.27,
+        "z": 38.6
+      },
+      "wikiId": 22
+    },
+    {
+      "id": 5,
+      "oldName": "4 Integrity Way",
+      "newName": "Integrity APTS",
+      "template": 0,
+      "pos": {
+        "x": 268.13,
+        "y": -640.16,
+        "z": 41.02
+      },
+      "wikiId": 23
+    },
+    {
+      "id": 6,
+      "oldName": "Richards Majestic",
+      "newName": "Richards Majestic",
+      "template": 1,
+      "pos": {
+        "x": -932.83,
+        "y": -383.66,
+        "z": 37.96
+      },
+      "wikiId": null
+    },
+    {
+      "id": 7,
+      "oldName": "Tinsel Towers",
+      "newName": "Tinsel Towers",
+      "template": 0,
+      "pos": {
+        "x": -597.19,
+        "y": 37.77,
+        "z": 42.61
+      },
+      "wikiId": 3
+    },
+    {
+      "id": 8,
+      "oldName": "4401 Procopio Dr",
+      "newName": "4401 Procopio Dr",
+      "template": 4,
+      "pos": {
+        "x": -302.68,
+        "y": 6327.53,
+        "z": 31.89
+      },
+      "wikiId": null
+    },
+    {
+      "id": 9,
+      "oldName": "4584 Procopio Dr",
+      "newName": "4584 Procopio Dr",
+      "template": 4,
+      "pos": {
+        "x": -104.98,
+        "y": 6529.16,
+        "z": 29.17
+      },
+      "wikiId": null
+    },
+    {
+      "id": 10,
+      "oldName": "4 Hangman Ave",
+      "newName": "4 Hangman Ave",
+      "template": 2,
+      "pos": {
+        "x": -1405.41,
+        "y": 526.86,
+        "z": 122.84
+      },
+      "wikiId": null
+    },
+    {
+      "id": 11,
+      "oldName": "504 South Mo Milton Dr",
+      "newName": "Spanish Avenue APTS",
+      "template": 2,
+      "pos": {
+        "x": -598.82,
+        "y": 147.7,
+        "z": 60.67
+      },
+      "wikiId": 27
+    },
+    {
+      "id": 12,
+      "oldName": "The Royale",
+      "newName": "The Royale APTS",
+      "template": 2,
+      "pos": {
+        "x": -197.76,
+        "y": 86.13,
+        "z": 68.76
+      },
+      "wikiId": 31
+    },
+    {
+      "id": 13,
+      "oldName": "184 Milton Rd",
+      "newName": "Milton Road APTS",
+      "template": 2,
+      "pos": {
+        "x": -507.17,
+        "y": 100.67,
+        "z": 62.8
+      },
+      "wikiId": 28
+    },
+    {
+      "id": 14,
+      "oldName": "604 Las Lagunas Blvd",
+      "newName": "0604 Laguna Place",
+      "template": 2,
+      "pos": {
+        "x": 14.71,
+        "y": 84.53,
+        "z": 73.66
+      },
+      "wikiId": 30
+    },
+    {
+      "id": 15,
+      "oldName": "605 Spanish Ave",
+      "newName": "0605 Laguna Place",
+      "template": 2,
+      "pos": {
+        "x": 3.51,
+        "y": 36.82,
+        "z": 70.53
+      },
+      "wikiId": 29
+    },
+    {
+      "id": 16,
+      "oldName": "1162 Power St",
+      "newName": "1162 Power St",
+      "template": 2,
+      "pos": {
+        "x": 284.6,
+        "y": -160.22,
+        "z": 63.62
+      },
+      "wikiId": null
+    },
+    {
+      "id": 17,
+      "oldName": "Dream Tower",
+      "newName": "Dream Tower",
+      "template": 0,
+      "pos": {
+        "x": -763.48,
+        "y": -753.79,
+        "z": 26.87
+      },
+      "wikiId": 9
+    },
+    {
+      "id": 18,
+      "oldName": "325 South Rockford Dr",
+      "newName": "Seoul Towers",
+      "template": 2,
+      "pos": {
+        "x": -831.38,
+        "y": -862.44,
+        "z": 19.69
+      },
+      "wikiId": 10
+    },
+    {
+      "id": 19,
+      "oldName": "115 Bay City Ave",
+      "newName": "115 Bay City Ave",
+      "template": 2,
+      "pos": {
+        "x": -970.46,
+        "y": -1431.55,
+        "z": 6.68
+      },
+      "wikiId": null
+    },
+    {
+      "id": 20,
+      "oldName": "12 Sustancia Rd",
+      "newName": "12 Sustancia Rd",
+      "template": 4,
+      "pos": {
+        "x": 1336.9,
+        "y": -1578.74,
+        "z": 53.44
+      },
+      "wikiId": null
+    },
+    {
+      "id": 21,
+      "oldName": "232 Paleto Blvd",
+      "newName": "232 Paleto Blvd",
+      "template": 3,
+      "pos": {
+        "x": -14.89,
+        "y": 6557.82,
+        "z": 32.25
+      },
+      "wikiId": null
+    },
+    {
+      "id": 22,
+      "oldName": "1893 Grapeseed Ave",
+      "newName": "1893 Grapeseed Ave",
+      "template": 3,
+      "pos": {
+        "x": 1663.03,
+        "y": 4776.3,
+        "z": 41.01
+      },
+      "wikiId": null
+    },
+    {
+      "id": 23,
+      "oldName": "140 Zancudo Ave",
+      "newName": "140 Zancudo Ave",
+      "template": 3,
+      "pos": {
+        "x": 1898.91,
+        "y": 3781.82,
+        "z": 31.88
+      },
+      "wikiId": null
+    },
+    {
+      "id": 24,
+      "oldName": "2143 Las Lagunas Blvd",
+      "newName": "2143 Las Lagunas Blvd",
+      "template": 3,
+      "pos": {
+        "x": -41.65,
+        "y": -58.44,
+        "z": 62.51
+      },
+      "wikiId": null
+    },
+    {
+      "id": 25,
+      "oldName": "1561 San Vitas St",
+      "newName": "1564 San Vitus",
+      "template": 3,
+      "pos": {
+        "x": -201.23,
+        "y": 186.22,
+        "z": 79.32
+      },
+      "wikiId": 33
+    },
+    {
+      "id": 26,
+      "oldName": "2057 Vespucci Blvd",
+      "newName": "2057 Vespucci Blvd",
+      "template": 3,
+      "pos": {
+        "x": -662.43,
+        "y": -853.61,
+        "z": 23.46
+      },
+      "wikiId": null
+    },
+    {
+      "id": 27,
+      "oldName": "112 South Rockford Dr",
+      "newName": "112 South Rockford Dr",
+      "template": 3,
+      "pos": {
+        "x": -813.14,
+        "y": -981.02,
+        "z": 13.15
+      },
+      "wikiId": null
+    },
+    {
+      "id": 28,
+      "oldName": "69 Cougar Ave",
+      "newName": "69 Cougar Ave",
+      "template": 3,
+      "pos": {
+        "x": -1533.92,
+        "y": -326.44,
+        "z": 46.91
+      },
+      "wikiId": null
+    },
+    {
+      "id": 29,
+      "oldName": "1237 Prosperity St",
+      "newName": "1237 Prosperity St",
+      "template": 3,
+      "pos": {
+        "x": -1562.95,
+        "y": -406.28,
+        "z": 41.39
+      },
+      "wikiId": null
+    },
+    {
+      "id": 30,
+      "oldName": "1115 Blvd Del Perro",
+      "newName": "1115 Blvd Del Perro",
+      "template": 3,
+      "pos": {
+        "x": -1606.78,
+        "y": -431.85,
+        "z": 39.44
+      },
+      "wikiId": null
+    }
+  ],
+  "extras": [
+    {
+      "id": 2,
+      "name": "Elgin House",
+      "position": {
+        "x": -70.71,
+        "y": 141.81,
+        "z": 80.86
+      }
+    },
+    {
+      "id": 7,
+      "name": "Vespucci APTS",
+      "position": {
+        "x": -1154.36,
+        "y": -1391.03,
+        "z": 4.11
+      }
+    },
+    {
+      "id": 5,
+      "name": "Elgin House 2",
+      "position": {
+        "x": -1288.26,
+        "y": -430.46,
+        "z": 34.15
+      }
+    },
+    {
+      "id": 14,
+      "name": "South Seas 1",
+      "position": {
+        "x": -154.72,
+        "y": 6433,
+        "z": 30.92
+      }
+    },
+    {
+      "id": 21,
+      "name": "Crastenburg West APTS",
+      "position": {
+        "x": -674.64,
+        "y": -1117.97,
+        "z": 10.99
+      }
+    },
+    {
+      "id": 25,
+      "name": "Wiwang APTS",
+      "position": {
+        "x": -827.35,
+        "y": -696.99,
+        "z": 27.06
+      }
+    },
+    {
+      "id": 6,
+      "name": "Lady Raes APTS",
+      "position": {
+        "x": 773.75,
+        "y": -150.06,
+        "z": 74.62
+      }
+    },
+    {
+      "id": 26,
+      "name": "Eclipse Medical Tower",
+      "position": {
+        "x": -676.86,
+        "y": 313.06,
+        "z": 82.08
+      }
+    },
+    {
+      "id": 18,
+      "name": "Trident APTS 2",
+      "position": {
+        "x": -817.42,
+        "y": -621.93,
+        "z": 28.22
+      }
+    },
+    {
+      "id": 15,
+      "name": "South Seas 2",
+      "position": {
+        "x": -149.8,
+        "y": 6429.51,
+        "z": 30.92
+      }
+    },
+    {
+      "id": 13,
+      "name": "La Puerta APTS",
+      "position": {
+        "x": -1066.03,
+        "y": -1545.69,
+        "z": 3.9
+      }
+    },
+    {
+      "id": 20,
+      "name": "Crastenburg East APTS",
+      "position": {
+        "x": -667.97,
+        "y": -1104.86,
+        "z": 13.63
+      }
+    },
+    {
+      "id": 17,
+      "name": "Trident APTS 1",
+      "position": {
+        "x": -849.31,
+        "y": -589.59,
+        "z": 28.22
+      }
+    },
+    {
+      "id": 8,
+      "name": "Hedera",
+      "position": {
+        "x": -1356.67,
+        "y": -791.23,
+        "z": 19.24
+      }
+    },
+    {
+      "id": 16,
+      "name": "South Seas 3",
+      "position": {
+        "x": -157.06,
+        "y": 6409.2,
+        "z": 30.92
+      }
+    },
+    {
+      "id": 12,
+      "name": "La Puerta Yellow APTS",
+      "position": {
+        "x": -1002.02,
+        "y": -1218.47,
+        "z": 4.75
+      }
+    },
+    {
+      "id": 4,
+      "name": "Galileo House",
+      "position": {
+        "x": 390.09,
+        "y": -75.63,
+        "z": 67.18
+      }
+    },
+    {
+      "id": 32,
+      "name": "1563 San Vitus",
+      "position": {
+        "x": -194.3,
+        "y": 141.59,
+        "z": 69.32
+      }
+    },
+    {
+      "id": 19,
+      "name": "Trident APTS 3",
+      "position": {
+        "x": -773.43,
+        "y": -633.64,
+        "z": 28.82
+      }
+    },
+    {
+      "id": 24,
+      "name": "Celltowa",
+      "position": {
+        "x": -1038.95,
+        "y": -756.49,
+        "z": 18.84
+      }
+    },
+    {
+      "id": 11,
+      "name": "La Puerta Pink APTS",
+      "position": {
+        "x": -1035.58,
+        "y": -1227.93,
+        "z": 5.35
+      }
+    }
+  ]
+}

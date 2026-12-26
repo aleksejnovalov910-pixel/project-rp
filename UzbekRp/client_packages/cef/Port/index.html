@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <title>Port || by @nightabc</title>
+</head>
+<body>
+<div id="app" v-cloak v-if="opened">
+    <div class="port_bigblock" :style="{ width: widthBigBlock + 'vh' }">
+        <div class="port_bigblock_line"></div>
+    </div>
+    <div class="port_smalblock" :style="{ left: smallBlockPosition + 'vh' }"><span>{{ keys[key].name }}</span></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
+<script src="./assets/js/index.js"></script>
+</body>
+</html>

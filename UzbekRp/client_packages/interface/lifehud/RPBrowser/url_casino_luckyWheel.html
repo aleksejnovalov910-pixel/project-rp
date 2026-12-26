@@ -1,0 +1,194 @@
+<html>
+<head>
+    <script src="./UI/script.js"></script>
+    <meta charset="utf-8" />
+    <style>html, body { margin: 0; min-height: 100%; }</style>
+</head>
+
+<body>
+
+<style>
+
+        body {
+            background: url(SiteImages/casino-wheel-bg.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        #luckyWheel {
+            position: relative;
+            height: 400px;
+            border-radius: 50%;
+            box-shadow: 0px 0px 250px -25px #00F0FF;
+        }
+        #luckyWheelStar {
+            height: 50px;
+            left: calc(50% - 25px);
+        }
+
+        @media (min-height: 897px) {
+            #luckyWheel {
+                height: 500px;
+            }
+            #luckyWheelStar {
+                height: 100px;
+                left: calc(50% - 50px);
+            }
+        }
+        @media (min-height: 1077px) {
+            #luckyWheel {
+                height: 600px;
+                box-shadow: 0px 0px 250px -75px #00F0FF;
+            }
+            #luckyWheelStar {
+                height: 150px;
+                left: calc(50% - 75px);
+            }
+        }
+        @media (min-height: 1437px) {
+            #luckyWheel {
+                height: 750px;
+                box-shadow: 0px 0px 250px -75px #00F0FF;
+            }
+            #luckyWheelStar {
+                height: 150px;
+                left: calc(50% - 75px);
+            }
+        }
+
+        .casino-spin-button {
+            height: 93px;
+            width: 367px;
+            border: none;
+            border-radius: 10px 100px;
+            font-size: 24px;
+            box-shadow: none;
+        }
+        .casino-spin-button.block {
+            background: rgba(0, 163, 255, 0.32);
+        }
+        .casino-spin-button.orange {
+            background: linear-gradient(90.14deg, #FFE600 0.1%, #EA7000 98.92%);
+            box-shadow: 0px 4px 28px rgba(0, 240, 255, 0.42);
+        }
+        .casino-spin-button.blue {
+            background: linear-gradient(90.14deg, #00F0FF 0.1%, #0066FF 98.92%);
+            box-shadow: 0px 4px 28px rgba(0, 240, 255, 0.42);
+        }
+
+    </style>
+
+    <div id="vueApp">
+    <template v-if="load">
+
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                  
+            <div style="position: relative;" class="text-center">              
+                <img id="luckyWheel" src="SiteImages/casino-wheel.png">
+                <img id="luckyWheelStar" style="position: absolute; top: 50%; transform: translateY(-50%);" src="SiteImages/casino-wheel-star.png">    
+            </div>
+
+            <svg style="position: absolute; top: -55px; left: 50%; transform: translateX(-50%);" width="60" height="60" viewBox="0 0 97 105">
+                <g filter="url(#filter0_d)">
+                <path d="M43.7687 81.3898L17.4614 18.5446C16.3582 15.909 18.294 13 21.1512 13H75.0186C77.9047 13 79.8409 15.9633 78.6818 18.6065L51.1217 81.4517C49.7093 84.6725 45.1267 84.634 43.7687 81.3898Z" fill="white"/>
+                </g>
+                <defs>
+                <filter id="filter0_d" x="0.147003" y="0" width="95.876" height="104.845" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+                <feOffset dy="4"/>
+                <feGaussianBlur stdDeviation="8.5"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.63 0"/>
+                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+                </filter>
+                </defs>
+            </svg>
+
+            <div class="menu-text s-20 text-center mt-20" style="text-shadow: 0px 0px 5px #000;">{{ infoText }}</div>
+            <div v-if="infoText != ''" class="menu-text s-20 text-center mt-5" style="text-shadow: 0px 0px 5px #000;">{{ needTake ? 'Приз отправлен в F10 - Подарки' : 'Приз зачислен вам на счёт' }}</div>
+
+            <div class="d-flex center-align text-center mt-20">
+                <div>
+                    <div class="yk-text s-21" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); text-align: left;">Бесплатное колесо</div>
+                    <button 
+                        @click="taskSpin(0)"
+                        class="menu-btn casino-spin-button mt-5" 
+                        :class="{'orange': !spin && 0 >= spinTime, 'block': spin || spinTime > 0}" 
+                        :style="{'font-size': !spin && spinTime > 0 ? '48px' : '24px'}">
+                        {{ spin ? 'Приходите завтра' : (spinTime > 0 ? formatTime(spinTime) : 'КРУТИТЬ КОЛЕСО') }}
+                    </button>
+                </div>
+                <div class="ml-20">
+                    <div class="yk-text s-21" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); text-align: left;">Для VIP игроков</div>
+                    <button
+                        @click="taskSpin(1)"
+                        class="menu-btn casino-spin-button mt-5" 
+                        :class="{'blue': !spinVip && 0 >= spinTimeVip, 'block': spinVip || spinTimeVip > 0}" 
+                        :style="{'font-size': !spinVip && spinTimeVip > 0 ? '48px' : '24px'}">
+                        {{ spinVip ? 'Приходите завтра' : (spinTimeVip > 0 ? formatTime(spinTimeVip) : 'КРУТИТЬ VIP КОЛЕСО') }}
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="position: absolute; top: 50%; right: 10%; transform: translateY(-50%); background: rgba(0, 163, 255, 0.13); backdrop-filter: blur(83px); padding: 25px 30px;">
+            <div style="max-width: 290px;" class="menu-text s-20">Колесо удачи можно крутить раз в 4 часа.</div>
+            <div style="max-width: 290px;" class="menu-text s-20 mt-10">При наличии VIP можно прокрутить второе колесо раз в 6 часов.</div>
+        </div>
+
+    </template>
+    </div>
+
+    <script>const vueApp=new Vue({el:"#vueApp",data:{load:!1,spin:!1,spinTime:0,spinVip:!1,spinTimeVip:0,infoText:"",needTake:!1,block:!1},methods:{async taskSpin(a){if(!0!=this.block&&!(0===a&&(this.spin||0<this.spinTime))&&!(1===a&&(this.spinVip||0<this.spinTimeVip))){this.block=!0,this.infoText="",this.needTake=!1,0===a&&(this.spin=!0),1===a&&(this.spinVip=!0);try{const b=await mainBrowser.getAsync("server_casino_site_spin",a);rotateWheel(b[0],()=>{this.block=!1,this.infoText=b[1],this.needTake=b[2]})}catch(a){this.block=!1,notifyError(a)}}},formatTime(a){if(0>=a)return"";let b=Math.floor(a/60).toString(),c=(a-60*b).toString();return 1>=b.length&&(b="0"+b),1>=c.length&&(c="0"+c),`${b}:${c}`}}}),rotateWheel=(a,b)=>{const c=document.getElementById("luckyWheel");if(!c)return b&&b();if(window.__luckyWheelTimer)clearInterval(window.__luckyWheelTimer);const d=Math.max(0,Math.min(19,Math.floor(Number(a)||0))),e=-(1440+18*d),f=8e3,g=Date.now();let h=!1;const i=a=>{c.style.transition="none",c.style.transform="translateZ(0) rotate("+a.toFixed(2)+"deg)"},j=()=>{h||(h=!0,window.__luckyWheelTimer&&(clearInterval(window.__luckyWheelTimer),window.__luckyWheelTimer=null),i(e),b&&b())};c.style.willChange="transform",i(0),c.offsetWidth;const k=new Audio("https://files.gta5rp.com/sound/casino_luckywheel.mp3");k.volume=.5,k.play().catch(()=>{});window.__luckyWheelTimer=setInterval(()=>{const a=Math.min(1,(Date.now()-g)/f),d=a<.5?8*a*a*a*a:1-8*Math.pow(1-a,4);i(e*d),a>=1&&j()},16),setTimeout(j,f+400)};(async()=>{try{const a=await mainBrowser.getAsync("server_casino_site_get");vueApp.spin=a[0],vueApp.spinTime=a[1],vueApp.spinVip=a[2],vueApp.spinTimeVip=a[3],setInterval(()=>{vueApp.spinTime--,vueApp.spinTimeVip--},60000),vueApp.load=!0}catch(a){notifyError(a)}})();</script>
+    
+    <script src="./browser-page.js"></script>
+    <script>
+        // Плавное колесо: 4 оборота за 8 секунд с разгоном и торможением (easeInOutQuart).
+        // Раньше было 20 оборотов за 18 секунд с easeOutQuint — резкий старт на максимальной
+        // скорости и слишком долгое вращение. Финальный угол тот же (-18 * сектор),
+        // поэтому сектор под стрелкой не меняется.
+        let luckyWheelTimer = null;
+        rotateWheel = (value, done) => {
+            const wheel = document.getElementById("luckyWheel");
+            if (!wheel) return done && done();
+
+            if (luckyWheelTimer) clearInterval(luckyWheelTimer);
+            const sector = Math.max(0, Math.min(19, Math.floor(Number(value) || 0)));
+            const targetDeg = -(1440 + 18 * sector);
+            const started = Date.now();
+            const duration = 8000;
+            let finished = false;
+            const easeInOutQuart = (t) => t < 0.5
+                ? 8 * t * t * t * t
+                : 1 - 8 * Math.pow(1 - t, 4);
+            const paint = (deg) => { wheel.style.transform = "translateZ(0) rotate(" + deg + "deg)"; };
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                if (luckyWheelTimer) clearInterval(luckyWheelTimer);
+                luckyWheelTimer = null;
+                paint(targetDeg);
+                if (done) done();
+            };
+
+            wheel.style.transition = "none";
+            wheel.style.willChange = "transform";
+            paint(0);
+            void wheel.offsetWidth;
+
+            const sound = new Audio("https://files.gta5rp.com/sound/casino_luckywheel.mp3");
+            sound.volume = 0.5;
+            sound.play().catch(() => {});
+
+            luckyWheelTimer = setInterval(() => {
+                const t = Math.min(1, (Date.now() - started) / duration);
+                paint(targetDeg * easeInOutQuart(t));
+                if (t >= 1) finish();
+            }, 16);
+            setTimeout(finish, duration + 400);
+        };
+    </script>
+</body>
+</html>

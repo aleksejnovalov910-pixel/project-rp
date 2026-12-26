@@ -1,0 +1,25 @@
+#businessWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+}
+
+#businessWrapper.business-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+#businessWrapper #business {
+    pointer-events: auto;
+}
+
+/* content-block center — same as Menu/UI/style.css pattern */
+#businessWrapper .content-block.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

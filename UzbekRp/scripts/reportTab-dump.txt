@@ -1,0 +1,41 @@
+const reportTab=Vue.component("reportTab",{template:`
+        <div class="d-flex column flex-1">
+            <div style="position: absolute; right: 10px;">
+                <button @click="updateAsync()" class="c-button">Обновить</button>
+            </div>
+            <div v-if="openReport == -1" class="d-flex column wrap" style="height: 345px; overflow-x: auto;">
+                <button class="c-button mt-5 mr-5" style="width: 200px;"
+                    v-for="r in reportList" 
+                    @click="selectReport(r.id)" :class="{'menu-color-red': !r.hasAns}">
+                        Репорт #{{ r.number }}
+                        <span v-if="r.media" class="menu-color-green">( МЕДИА )</span>
+                        <span v-if="r.leader" class="menu-color-gold">( ЛИДЕР )</span>
+                    </button>
+            </div>
+            <div v-if="openReport != -1" class="d-flex column">
+                <div class="d-flex">
+                    <div ref="chat" style="width: 650px; height: 290px; overflow-x: auto;">
+                        <div v-for="d in reportData.list" class="mt-5" style="width: 600px;">{{ d.name }} : {{ d.text }}</div>
+                    </div>
+                    <div class="d-flex column ml-10">
+                        <button class="c-button mt-5" @click="reToPlayer(openReport)">RE</button>
+                        <button class="c-button mt-5" @click="teleportTo(openReport)">GOTO</button>
+                        <button class="c-button mt-5" @click="teleportToUp(openReport)">GOTOUP</button>
+                        <button class="c-button mt-5" @click="gethereTo(openReport)">GETHERE</button>
+                        <button class="c-button mt-5" @click="dimension(openReport)">DIMENSION_SYNC</button>
+                        <button class="c-button mt-5" @click="showPlayerHistory(reportData.cId)">HISTORY</button>
+                        <button class="c-button mt-5" @click="setGPSToPlayer(openReport, 0)">GPS MY</button>
+                        <button class="c-button mt-5" @click="setGPSToPlayer(openReport, 1)">GPS POINT</button>
+                    </div>
+                </div>
+                <div class="d-flex center-align mt-10">
+                    <div class="c-input-block" style="width: 300px;">
+                        <input v-model="messageForm" @keyup.enter="sendMessage(messageForm)" class="c-input" placeholder="Сообщение">
+                    </div>
+                    <div @click="openPlayerTab(openReport)" class="ml-10">Репорт #{{ reportData.number }} | ID Игрока: {{ openReport }} <span v-if="reportData.media" class="menu-color-green">( МЕДИА )</span> <span v-if="reportData.leader" class="menu-color-gold">( ЛИДЕР )</span></div>
+                    <button class="c-button ml-10" @click="openReport = -1; updateAsync();">Закрыть</button>
+                    <button class="c-button ml-10" @click="deleteReport(openReport);">Удалить репорт</button>
+                </div>
+            </div>
+        </div>
+    `,data:()=>({reportList:[],reportData:[],openReport:-1,messageForm:""}),methods:{async updateAsync(){try{this.reportList=(await serverAPI.getAsync("server_reportSystem_getReportList")).map(e=>({number:e[0],id:e[1],hasAns:e[2],media:e[3],leader:e[4]}))}catch(e){adminConsole.notifyError(e)}},async sendMessage(e){try{await serverAPI.getAsync("server_reportSystem_sendMessageToReport",{id:this.openReport,message:e}),this.messageForm=""}catch(e){adminConsole.notifyError(e)}},async selectReport(e){try{const t=await serverAPI.getAsync("server_reportSystem_getReportData",e);this.reportData={number:t[0],id:e,cId:t[1],hasAns:!!t[2],media:!!t[3],leader:!!t[4],list:t[5].map(e=>({name:e[0],text:e[1]}))},this.openReport=e,this.$nextTick(()=>{this.$refs.chat.scrollTop=this.$refs.chat.scrollHeight})}catch(e){adminConsole.notifyError(e),this.openReport=-1}},async reToPlayer(e){await rpc.callServer("server_adminConsole_command",["re",[e]])},async teleportTo(e){await rpc.callServer("server_adminConsole_command",["goto",[e]])},async teleportToUp(e){await rpc.callServer("server_adminConsole_command",["gotoup",[e]])},async gethereTo(e){await rpc.callServer("server_adminConsole_command",["gethere",[e]])},async dimension(e){await rpc.callServer("server_adminConsole_command",["dimension_sync",[e]])},async showPlayerHistory(e){await rpc.callServer("server_adminConsole_command",["history",[e]])},async setGPSToPlayer(e,t){const n=0===t?await serverAPI.callApiAsync("player.getPosition"):await serverAPI.callApiAsync("player.getWaypointPosition");return n?void(await rpc.callServer("server_adminConsole_command",["set_gps",[e,n.x,n.y,n.z]]),adminConsole.notifyText(0===t?"\u0418\u0433\u0440\u043E\u043A\u0443 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u043E \u0432\u0430\u0448\u0430 \u0442\u0435\u043A\u0443\u0449\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044F":"\u0418\u0433\u0440\u043E\u043A\u0443 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0430 \u043F\u043E\u0437\u0438\u0446\u0438\u044F \u043C\u0435\u0442\u043A\u0438 \u0441 \u0432\u0430\u0448\u0435\u0439 \u043A\u0430\u0440\u0442\u044B")):adminConsole.notifyError("\u0422\u043E\u0447\u043A\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430")},async openPlayerTab(e){adminConsole.openTab({template:playerTab},e)},async deleteReport(e){try{await serverAPI.getAsync("server_reportSystem_deleteReport",e),this.openReport=-1,this.updateAsync()}catch(e){adminConsole.notifyError(e)}},async onOpen(){-1==this.openReport?await this.updateAsync():await this.selectReport(this.openReport)}}});function console_reportNewMessage(e,t,n){if(adminConsole.isOpen()&&adminConsole.isCurrentTab(reportTab)){const r=adminConsole.getCurrentTab();r.openReport==e&&r.reportData.list.push({name:unescape(t),text:unescape(n)})}}var LOGS_UPDATE=!1,LOGS=[],KILL_LOGS_UPDATE=!1,KILL_LOGS=[];

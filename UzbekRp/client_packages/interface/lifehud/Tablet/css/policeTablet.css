@@ -1,0 +1,18 @@
+.factionPoliceDispatcher-list-item {
+    display: flex;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.factionPoliceDispatcher.menu-input-block {
+    background: #fff;
+    border: none;
+    border-radius: 7.5px;
+    padding: 5px;
+}
+
+.factionPoliceDispatcher-textBtn {
+    text-decoration: underline;
+    cursor: pointer;
+}
+

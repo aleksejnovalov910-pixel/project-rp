@@ -1,0 +1,37 @@
+<div id="taxiListMenu">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+                <div class="yk-tab-block-h">
+                    <button class="yk-tab-button active">
+                        <svg class="yk-tab-button-ico" width="21" height="21" viewBox="0 0 21 21">
+                            <path d="M16.5979 13.0087C16.168 12.5611 15.6495 12.3218 15.0999 12.3218C14.5547 12.3218 14.0317 12.5567 13.5841 13.0043L12.1835 14.4005C12.0682 14.3384 11.953 14.2808 11.8422 14.2232C11.6826 14.1434 11.532 14.068 11.4034 13.9883C10.0915 13.155 8.89923 12.0691 7.75572 10.6641C7.2017 9.96383 6.82939 9.37435 6.55903 8.776C6.92247 8.44359 7.25932 8.09788 7.5873 7.76546C7.7114 7.64136 7.8355 7.51283 7.9596 7.38872C8.89036 6.45796 8.89036 5.25241 7.9596 4.32165L6.74961 3.11166C6.61222 2.97426 6.47038 2.83243 6.33742 2.6906C6.07149 2.4158 5.79226 2.13214 5.50417 1.86621C5.07424 1.44072 4.56011 1.21468 4.01938 1.21468C3.47865 1.21468 2.95566 1.44072 2.51244 1.86621C2.508 1.87064 2.508 1.87064 2.50357 1.87508L0.996625 3.39532C0.429305 3.96264 0.105754 4.65406 0.0348394 5.45629C-0.0715333 6.75049 0.309635 7.95605 0.60216 8.74498C1.32018 10.6818 2.39277 12.4769 3.99279 14.4005C5.93409 16.7185 8.26986 18.549 10.938 19.8388C11.9574 20.3219 13.3181 20.8936 14.8384 20.9911C14.9314 20.9956 15.029 21 15.1176 21C16.1414 21 17.0013 20.6321 17.675 19.9008C17.6794 19.8919 17.6883 19.8875 17.6927 19.8786C17.9232 19.5994 18.1891 19.3468 18.4683 19.0764C18.6589 18.8947 18.8539 18.7041 19.0445 18.5047C19.4833 18.0482 19.7138 17.5163 19.7138 16.9711C19.7138 16.4215 19.4789 15.8941 19.0312 15.4509L16.5979 13.0087Z"/>
+                        </svg>
+                        <span class="yk-tab-button-text">СПИСОК ВЫЗОВОВ</span>
+                    </button>
+                    <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="yk-block d-flex mt-20" style="height: 450px;">
+                <div class="yk-content d-flex column flex-1" style="padding: 10px;">
+                    <div class="yk-scroll flex-1 mt-10" style="flex-shrink: 0;">
+                        <div class="yk-table-header">
+                            <div style="width: 50%;">Улица</div>
+                            <div style="width: 30%; text-align: center;">Расстояние</div>
+                        </div>
+                        <div class="yk-table-row mt-5" v-for="l in list" :key="l.id" style="position: relative;">
+                            <div class="d-flex center-align flex-1" style="flex-shrink: 0;">
+                                <div style="width: 50%;">{{ l.street }}</div>
+                                <div style="width: 30%; text-align: center;">{{ l.dist }} м</div>
+                            </div>
+                            <div v-if="l.free && l.id != my" style="position: absolute; right: 0px; top: 0px; height: 100%; margin: 0px; width: 100px;" @click="check(l, l.id)" class="yk-table-column-btn">Принять</div>
+                            <div v-if="!l.free && l.id == my" style="position: absolute; right: 0px; top: 0px; height: 100%; margin: 0px; width: 100px;" @click="cancel(l, l.id)" class="yk-table-column-btn">Отмена</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

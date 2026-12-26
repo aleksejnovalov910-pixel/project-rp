@@ -1,0 +1,137 @@
+#lifehud-player-dialog-block {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2147483647;
+    pointer-events: auto;
+}
+
+#lifehud-player-dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 30px 30px 50px 30px;
+    text-align: center;
+}
+
+#lifehud-player-dialog-header {
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    color: #6779A5;
+    text-transform: uppercase;
+}
+
+#lifehud-player-dialog-content-area {
+    flex: 1;
+    min-width: 350px;
+    max-width: 700px;
+    max-height: 500px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin-top: 10px;
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 22px;
+    color: #fff;
+}
+
+#lifehud-player-dialog-buttons-area {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    min-width: 100%;
+    text-align: center;
+}
+
+#dialog-list-box {
+    text-align: center;
+}
+
+.dialog-list-item {
+    margin-top: 10px;
+    padding: 15px;
+    background: linear-gradient(270deg, #374976 0%, #556D91 100%);
+    border-radius: 4px;
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: 0px 1px 2px rgba(0, 103, 47, 0.46);
+    cursor: pointer;
+}
+
+.dialog-list-item:first-child {
+    margin-top: 0px;
+}
+
+.dialog-list-item:hover {
+    box-shadow: 4px 1px 31px #1C3356;
+}
+
+#lifehud-player-dialog-content.buttons-vertical-mode {
+    padding: 15px 30px;
+}
+
+#lifehud-player-dialog-buttons-area.buttons-vertical-mode {
+    position: static !important;
+    transform: none !important;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+#lifehud-player-dialog-content.dialog-content-left {
+    text-align: left;
+}
+
+#lifehud-player-dialog-content-area.width-large {
+    max-width: 900px;
+}
+
+.dialog-btn.list-mt-10 {
+    margin-top: 10px;
+}
+
+.dialog-btn.list-ml-10 {
+    margin-left: 10px;
+}
+
+#lifehud-player-dialog-content-area .vsp-label,
+#lifehud-player-dialog-content-area .vbp-label {
+    color: #6779A5;
+    font-weight: 600;
+}
+
+#lifehud-player-dialog-content-area .vsp-val,
+#lifehud-player-dialog-content-area .vbp-val {
+    color: #fff;
+    font-weight: 500;
+}
+
+#lifehud-player-dialog-content-area .vsp-warn {
+    color: #e72139;
+    margin-top: 12px;
+    line-height: 22px;
+    font-weight: 500;
+    text-align: center;
+}
+
+#lifehud-player-dialog-content-area .vbp-price-line {
+    margin-top: 14px;
+}

@@ -1,0 +1,1 @@
+Built-in ImageGen precise-object-edit: erase 24 app icons/labels, 4 dock icons, time, battery and page dots; seamlessly restore original wallpaper; preserve frame, camera island, dock, screenshot proportions. Clean PNG is in assets/clean.png; original screenshot in assets/reference.png is the unchanged sprite source.

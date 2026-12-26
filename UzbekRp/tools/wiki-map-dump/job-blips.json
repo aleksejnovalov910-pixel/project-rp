@@ -1,0 +1,250 @@
+{
+  "taxi_park": [
+    {
+      "id": "taxi_park_1",
+      "x": 906.71,
+      "y": -170.76,
+      "blipId": 93,
+      "name": "Таксопарк",
+      "color": "#ffff00"
+    },
+    {
+      "id": "taxi_park_2",
+      "x": -1524.98,
+      "y": -402.39,
+      "blipId": 93,
+      "name": "Таксопарк",
+      "color": "#ffff00"
+    },
+    {
+      "id": "taxi_park_3",
+      "x": 1944.62,
+      "y": 3764.16,
+      "blipId": 93,
+      "name": "Таксопарк",
+      "color": "#ffff00"
+    }
+  ],
+  "farm": [
+    {
+      "id": "farm_1",
+      "x": 2318.04,
+      "y": 4893.5,
+      "blipId": 30,
+      "name": "Ферма",
+      "color": "#009d5e"
+    }
+  ],
+  "mine": [
+    {
+      "id": "mine_1",
+      "x": 2947.16,
+      "y": 2746.02,
+      "blipId": 266,
+      "name": "Шахта",
+      "color": null
+    }
+  ],
+  "port": [
+    {
+      "id": "port_1",
+      "x": -458.29,
+      "y": -2750.87,
+      "blipId": 147,
+      "name": "Порт",
+      "color": null
+    }
+  ],
+  "construction": [
+    {
+      "id": "construction_1",
+      "x": -142.58,
+      "y": -368.52,
+      "blipId": 291,
+      "name": "Стройка",
+      "color": null
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "mechanics_1",
+      "x": -822.63,
+      "y": -756.98,
+      "blipId": 28,
+      "name": "Механики",
+      "color": "#0461c0"
+    },
+    {
+      "id": "mechanics_2",
+      "x": -17.51,
+      "y": 6454.27,
+      "blipId": 28,
+      "name": "Механики",
+      "color": "#0461c0"
+    }
+  ],
+  "casino": [
+    {
+      "id": "casino_1",
+      "x": 950,
+      "y": 30,
+      "blipId": 408,
+      "name": "Казино",
+      "color": "#1379f4"
+    }
+  ],
+  "driving_school": [
+    {
+      "id": "driving_school_1",
+      "x": 232.85,
+      "y": 373.09,
+      "blipId": 275,
+      "name": "Автошкола",
+      "color": "#a2f6ff"
+    }
+  ],
+  "arena": [
+    {
+      "id": "arena_maze_bank",
+      "x": -260,
+      "y": -2022,
+      "blipId": 371,
+      "name": "Maze Bank Arena",
+      "color": "#c10504"
+    }
+  ],
+  "metro_station": [
+    {
+      "id": "metro_station_1",
+      "x": -1041.27,
+      "y": -2743.46,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_2",
+      "x": -948.68,
+      "y": -2338.35,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_3",
+      "x": -542.51,
+      "y": -1286.69,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_4",
+      "x": 274.48,
+      "y": -1204.17,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_5",
+      "x": -245.45,
+      "y": -334.91,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_6",
+      "x": -801.11,
+      "y": -100.13,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_7",
+      "x": -1369.46,
+      "y": -527.74,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_8",
+      "x": -490.11,
+      "y": -697.93,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_9",
+      "x": -212.87,
+      "y": -1031.53,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    },
+    {
+      "id": "metro_station_10",
+      "x": 113.55,
+      "y": -1724.26,
+      "blipId": 210,
+      "name": "Станция метро",
+      "color": null
+    }
+  ],
+  "bus_station": [
+    {
+      "id": "bus_station_1",
+      "x": -804.73,
+      "y": -2393.81,
+      "blipId": 257,
+      "name": "Автобусная станция",
+      "color": "#05a162"
+    },
+    {
+      "id": "bus_station_2",
+      "x": -2136.58,
+      "y": -396.94,
+      "blipId": 257,
+      "name": "Автобусная станция",
+      "color": "#05a162"
+    }
+  ],
+  "fire_station": [
+    {
+      "id": "fire_station_1",
+      "x": 195.99,
+      "y": -1652.77,
+      "blipId": 257,
+      "name": "Пожарная часть",
+      "color": "#ff2727"
+    },
+    {
+      "id": "fire_station_2",
+      "x": 1194.04,
+      "y": -1480.86,
+      "blipId": 257,
+      "name": "Пожарная часть",
+      "color": "#ff2727"
+    },
+    {
+      "id": "fire_station_3",
+      "x": 1691.56,
+      "y": 3585.87,
+      "blipId": 257,
+      "name": "Пожарная часть",
+      "color": "#ff2727"
+    },
+    {
+      "id": "fire_station_4",
+      "x": -370.06,
+      "y": 6108.05,
+      "blipId": 257,
+      "name": "Пожарная часть",
+      "color": "#ff2727"
+    }
+  ]
+}

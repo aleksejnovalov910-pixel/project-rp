@@ -1,0 +1,16 @@
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const ems = fs.readFileSync(path.join(root, "dotnet/resources/NeptuneEvo/Fractions/Ems.cs"), "utf8");
+const sel = fs.readFileSync(path.join(root, "dotnet/resources/NeptuneEvo/Core/Selecting.cs"), "utf8");
+const client = fs.readFileSync(path.join(root, "src_client/player/render.js"), "utf8");
+assert.ok(ems.includes("EmsMedkitReviveGlobalCdSec = 60"), "1 min global CD");
+assert.ok(ems.includes("EmsMedkitReviveSameTargetCdMin = 8"), "8 min same-target CD");
+assert.ok(ems.includes("за реанимацию"), "cash notify");
+assert.ok(ems.includes("Wallet.Change(player, EMSRevivePaydayReward)"), "instant +1500");
+assert.ok(ems.includes("CanMedkitRevive"), "CD gate");
+assert.ok(sel.includes("CanMedkitRevive(player, target"), "Selecting checks CD before kit");
+assert.ok(sel.includes("applyMedkitCd: itemId == ItemId.HealthKit"), "CD only for HealthKit");
+assert.ok(client.includes("fractionId) === 8") && client.includes("InDeath") && client.includes("'heal'"), "G short-circuit EMS");
+console.log("OK ems medkit revive G + CD + cash");

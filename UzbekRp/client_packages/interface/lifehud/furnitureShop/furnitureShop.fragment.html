@@ -1,0 +1,181 @@
+<style>
+    .furnituteShop-wrapper {
+        position: relative;
+        margin-bottom: 10px;
+    }
+
+    .furnituteShop-item {
+        position: relative;
+        height: 142px;
+        width: 142px;
+        background: #202431;
+        border: 3px solid transparent;
+        border-radius: 5px;
+    }
+    .furnituteShop-item.selected {
+        border: 3px solid #fff;
+    }
+    .furnituteShop-item-image {
+        position: absolute;
+        height: 140px;
+        width: 140px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        pointer-events: none;
+    }
+    .furnituteShop-item-image-bg {
+        width: 100%;
+        height: 100%;
+    }
+    .furnituteShop-item-name {
+        text-align: center;
+        margin-top: 10px;
+        width: 130px;
+        font-size: 12px;
+        pointer-events: none;
+        z-index: 2;
+    }
+    .furnituteShop-item-price {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        padding: 5px 20px;
+        background: linear-gradient(90deg, #ffb200, #ff7500);
+        border-radius: 5px;
+        pointer-events: none;
+        z-index: 3;
+    }
+
+    .furnituteShop-buyBlock {
+        position: absolute;
+        bottom: -39px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+    }
+    .furnituteShop-buyBtn {
+        height: 30px;
+        width: 154px;
+        padding: 0px 10px;
+        padding-top: 10px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    .furnituteShop-buyBtn.left {
+        text-align: left;
+        background: linear-gradient(90deg, #294481, #232734);
+        border-bottom-left-radius: 15px;
+    }
+    .furnituteShop-buyBtn.left:hover {
+        background: linear-gradient(90deg, #00ff24, #072255);
+    }
+    .furnituteShop-buyBtn.right {
+        text-align: right;
+        background: linear-gradient(270deg, #294481, #232734);
+        border-bottom-right-radius: 15px;
+    }
+    .furnituteShop-buyBtn.right:hover {
+        background: linear-gradient(270deg, #00ff24, #072255);
+    }
+
+    .furnituteShop-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        height: 44px;
+        width: 44px;
+        left: 50%;
+        bottom: -5px;
+        transform: translateX(-50%);
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: #161b22;
+        pointer-events: none;
+    }
+
+    .furnitureShop-estate-type {
+        color: #fff;
+        fill: #fff;
+        cursor: pointer;
+    }
+    .furnitureShop-estate-type:hover {
+        color: #666F9C;
+        fill: #666F9C;
+    }
+</style>
+<div id="furniture_shop">
+    <template>
+        <div v-if="loaded">
+            <div v-if="estateType === -1" class="content-block center">
+                <div class="d-flex column center" style="background: #262539; border-radius: 24px; height: 580px; width: 800px;">
+                    <div class="yk-text w-5 s-30">Выбираете мебель для</div>
+                    <div class="d-flex" style="margin-top: 85px;">
+                        <div @click.capture="estateType = 0" class="d-flex column center furnitureShop-estate-type">
+                            <svg class="pe-none" width="167" height="140" viewBox="0 0 167 140" style="fill: inherit;">
+                                <path d="M83.2693 36.0979L25.9872 80.175V139.228H72.0153V95.9519H96.4675V139.228H140.552V80.175L83.2693 36.0979Z"/>
+                                <path d="M142.951 45.912V15.7187H118.827V27.3536L83.2693 0L0 64.0578L11.4947 78.9995L83.2693 23.7708L155.044 78.9998L166.539 64.0582L142.951 45.912Z"/>
+                            </svg>
+                            <div class="yk-text w-6 s-30 mt-20 pe-none" style="color: inherit;">Дома</div>
+                        </div>
+                        <div @click.capture="estateType = 1" class="d-flex column center furnitureShop-estate-type" style="margin-left: 100px;">
+                            <svg class="pe-none" width="165" height="140" viewBox="0 0 165 140" style="fill: inherit;">
+                                <path d="M165 34.8395V25.2064H120.99V129.564H111.322V13.4946L82.5 0L53.6778 13.4943V129.564H44.0099V25.2064H0V34.8395H4.35059V129.564H0V140H165V129.564H160.649V34.8395H165ZM28.8428 118.326H19.1748V108.693H28.8428V118.326ZM28.8428 97.4541H19.1748V87.8211H28.8428V97.4541ZM28.8428 76.5826H19.1748V66.9495H28.8428V76.5826ZM28.8428 55.711H19.1748V46.078H28.8428V55.711ZM67.1924 25.2064H76.8604V34.8395H67.1924V25.2064ZM67.1924 46.078H76.8604V55.711H67.1924V46.078ZM67.1924 66.9495H76.8604V76.5826H67.1924V66.9495ZM67.1924 87.8211H76.8604V97.4541H67.1924V87.8211ZM97.8076 129.564H88.1396V118.326H76.8604V129.564H67.1924V108.693H97.8076V129.564ZM97.8076 97.4541H88.1396V87.8211H97.8076V97.4541ZM97.8076 76.5826H88.1396V66.9495H97.8076V76.5826ZM97.8076 55.711H88.1396V46.078H97.8076V55.711ZM97.8076 34.8395H88.1396V25.2064H97.8076V34.8395ZM145.825 118.326H136.157V108.693H145.825V118.326ZM145.825 97.4541H136.157V87.8211H145.825V97.4541ZM145.825 76.5826H136.157V66.9495H145.825V76.5826ZM145.825 55.711H136.157V46.078H145.825V55.711Z"/>
+                            </svg>
+                            <div class="yk-text w-6 s-30 mt-20 pe-none" style="color: inherit;">Квартиры</div>
+                        </div>
+                        <div @click.capture="estateType = 2" class="d-flex column center furnitureShop-estate-type" style="margin-left: 100px;">
+                            <svg class="pe-none" width="188" height="188" viewBox="0 0 188 188" style="fill: inherit;">
+                                <path d="M155.97 176.984V64.0595H131.182V89.6007H106.394V64.0595H99.5078V25.7957H127.782V0H99.5078H94H88.4922V64.0595H81.606V89.6007H56.8179V64.0595H32.0298V176.984H0V188H188V176.984H155.97ZM119.153 176.984H108.137V155.357C108.137 147.562 101.795 141.22 94 141.22C86.2046 141.22 79.8629 147.562 79.8629 155.357V176.984H68.8473V155.357C68.8473 141.488 80.1306 130.204 94 130.204C107.869 130.204 119.153 141.488 119.153 155.357V176.984Z"/>
+                            </svg>
+                            <div class="yk-text w-6 s-30 mt-20 pe-none" style="color: inherit;">Особняк</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-else class="content-block center">
+                <div style="height: 580px; width: 800px; background: #171b23; position: relative; border-radius: 10px; padding: 10px; box-shadow: 0px 0px 20px 1px #000;">
+                    <div class="menu-scroll hidden" style="height: 580px; display: flex; flex-wrap: wrap; justify-content: space-around;">
+                        <div v-for="(i, index) in list" :key="(i.hashName || i.name) + '-' + index" class="furnituteShop-wrapper" @click.capture="selectedItem = index">
+                            <div class="furnituteShop-item pe-none" :class="{'selected': selectedItem === index}">
+                                <div class="furnituteShop-item-image">
+                                    <div class="furnituteShop-item-image-bg" :style="itemImageStyle(i.hashName)"></div>
+                                    <img :src="imageUrl(i.hashName)" alt="" style="width:0;height:0;opacity:0;position:absolute;" @error="onItemImageError($event, i.hashName)">
+                                </div>
+                                <div class="menu-text f-b furnituteShop-item-price">{{ i.price }}$</div>
+                            </div>
+                            <div class="menu-text furnituteShop-item-name pe-none">{{ i.name }}</div>
+                        </div>
+                    </div>
+                    <div v-if="selectedItem != -1" class="furnituteShop-buyBlock">
+                        <div @click="buy(0)" class="menu-text furnituteShop-buyBtn left">Наличные <i class="fas fa-wallet ml-5" style="font-size: 13px;"></i></div>
+                        <div @click="buy(1)" class="menu-text furnituteShop-buyBtn right">Картой <i class="fas fa-credit-card ml-5" style="font-size: 13px;"></i></div>
+                        <div class="menu-text f-b s-24 furnituteShop-image">$</div>
+                    </div>
+                    <div @click="currentMenu.close()" class="d-flex center" style="
+                        position: absolute;
+                        top: 20px;
+                        right: -24px;
+                        height: 32px;
+                        width: 24px;
+                        background: linear-gradient(70deg, #ff2424, #ff0060);
+                        border-top-right-radius: 10px;
+                        border-bottom-right-radius: 10px;
+                        cursor: pointer;">
+                        <svg style="height: 10px;" x="0px" y="0px" viewBox="0 0 492 492">
+                            <path style="fill: #9e0e18" d="M300.188,246L484.14,62.04c5.06-5.064,7.852-11.82,7.86-19.024c0-7.208-2.792-13.972-7.86-19.028L468.02,7.872
+                            c-5.068-5.076-11.824-7.856-19.036-7.856c-7.2,0-13.956,2.78-19.024,7.856L246.008,191.82L62.048,7.872
+                            c-5.06-5.076-11.82-7.856-19.028-7.856c-7.2,0-13.96,2.78-19.02,7.856L7.872,23.988c-10.496,10.496-10.496,27.568,0,38.052
+                            L191.828,246L7.872,429.952c-5.064,5.072-7.852,11.828-7.852,19.032c0,7.204,2.788,13.96,7.852,19.028l16.124,16.116
+                            c5.06,5.072,11.824,7.856,19.02,7.856c7.208,0,13.968-2.784,19.028-7.856l183.96-183.952l183.952,183.952
+                            c5.068,5.072,11.824,7.856,19.024,7.856h0.008c7.204,0,13.96-2.784,19.028-7.856l16.12-16.116
+                            c5.06-5.064,7.852-11.824,7.852-19.028c0-7.204-2.792-13.96-7.852-19.028L300.188,246z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

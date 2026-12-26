@@ -1,0 +1,98 @@
+/* Left: 4×5 = 20. Right: 3×2 = 6. Dump slot size 86px. */
+#playerTradeWrapper .playerInventory-items-container {
+    display: grid !important;
+    grid-template-columns: repeat(4, 86px);
+    grid-auto-rows: 86px;
+    gap: 4px;
+    box-sizing: border-box;
+    width: 356px !important; /* 4*86 + 3*4 */
+    max-width: 356px !important;
+}
+
+#playerTradeWrapper .player-trade-offer-panel .playerInventory-items-container {
+    grid-template-columns: repeat(3, 86px) !important;
+    width: 266px !important; /* 3*86 + 2*4 */
+    max-width: 266px !important;
+}
+
+#playerTradeWrapper .playerInventory-item-container {
+    position: relative;
+    display: flex !important;
+    height: 86px !important;
+    width: 86px !important;
+    min-height: 86px !important;
+    min-width: 86px !important;
+    max-width: 86px !important;
+    margin: 0 !important;
+    padding: 4px;
+    background: linear-gradient(360deg, rgba(36, 48, 65, 0.84) 0%, rgba(31, 45, 66, 0.84) 186%);
+    border: 1px solid #495269;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    flex: none !important;
+}
+
+#playerTradeWrapper .playerInventory-item-container.weapon {
+    width: 176px !important;
+    min-width: 176px !important;
+    max-width: 176px !important;
+    grid-column: span 2;
+}
+
+#playerTradeWrapper .playerInventory-item-data-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 45px;
+    max-width: 65px;
+}
+
+#playerTradeWrapper .playerInventory-item-data-image.weapon {
+    max-height: 50px;
+    max-width: 130px;
+}
+
+#playerTradeWrapper .playerInventory-item-data-image-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(360deg, rgba(15, 31, 53, 0.74) 0%, rgba(15, 31, 53, 0.74) 18.41%, rgba(22, 33, 50, 0) 73.62%);
+}
+
+#playerTradeWrapper .playerInventory-item-data-text {
+    display: block;
+}
+
+#playerTradeWrapper .playerInventory-item-container.is-dragging .playerInventory-item-data-image {
+    visibility: hidden;
+}
+
+#playerTradeWrapper .playerInventory-drag-ghost-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    max-width: 65px;
+    max-height: 45px;
+    z-index: 999999;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+#playerTradeWrapper .playerInventory-trade-scroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+#playerTradeWrapper .playerInventory-trade-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 1px;
+}
+
+#playerTradeWrapper .playerInventory-trade-scroll::-webkit-scrollbar-thumb {
+    background: #37425F;
+    border-radius: 1px;
+}

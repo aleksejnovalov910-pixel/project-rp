@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GMenu onAction self-check</title>
+</head>
+<body>
+<h3>GMenu onAction self-check</h3>
+<pre id="result">running...</pre>
+<script src="js/gMenuConfig.js"></script>
+<script>
+(function () {
+  var out = document.getElementById("result");
+  function fail(msg) { out.textContent = "FAIL: " + msg; throw new Error(msg); }
+
+  if (!window.GMenuConfig || typeof window.GMenuConfig.onAction !== "function")
+    fail("GMenuConfig.onAction missing");
+
+  // Mock RAGE MP CEF bridge: capture mp.trigger calls.
+  var calls = [];
+  window.mp = { trigger: function () { calls.push(Array.prototype.slice.call(arguments)); } };
+  window.GMenuContext = { type: "player", targetRemoteId: 7, targetType: "player" };
+
+  // Case 1: payload is a full ctx object -> used directly.
+  calls.length = 0;
+  window.GMenuConfig.onAction("server_tradeSystem_sendRequest", { type: "player", targetRemoteId: 7 });
+  if (calls.length !== 1) fail("expected 1 mp.trigger call, got " + calls.length);
+  if (calls[0][0] !== "client.lifehud.gmenu.action") fail("wrong event: " + calls[0][0]);
+  if (calls[0][1] !== "server_tradeSystem_sendRequest") fail("wrong actionId: " + calls[0][1]);
+  var parsed = JSON.parse(calls[0][2]);
+  if (parsed.targetRemoteId !== 7) fail("ctx not passed: " + calls[0][2]);
+
+  // Case 2: no payload -> falls back to window.GMenuContext.
+  calls.length = 0;
+  window.GMenuConfig.onAction("pSelected");
+  if (calls.length !== 1) fail("fallback ctx: expected 1 call, got " + calls.length);
+  parsed = JSON.parse(calls[0][2]);
+  if (parsed.targetRemoteId !== 7) fail("fallback ctx wrong: " + calls[0][2]);
+
+  out.textContent = "PASS: default onAction fires mp.trigger('client.lifehud.gmenu.action', actionId, ctx) for both payload and fallback-ctx paths.";
+})();
+</script>
+</body>
+</html>

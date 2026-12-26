@@ -1,0 +1,15 @@
+const assert = require("assert");
+const fs = require("fs");
+const root = "C:/Users/Admin/Desktop/Life5RP-repo";
+const bus = fs.readFileSync(root + "/dotnet/resources/NeptuneEvo/Jobs/Bus.cs", "utf8");
+const mech = fs.readFileSync(root + "/dotnet/resources/NeptuneEvo/Jobs/AutoMechanic.cs", "utf8");
+const dialog = fs.readFileSync(root + "/dotnet/resources/NeptuneEvo/Core/PlayerDialogRepository.cs", "utf8");
+const rent = fs.readFileSync(root + "/dotnet/resources/NeptuneEvo/Core/Rentcar.cs", "utf8");
+const cfg = fs.readFileSync(root + "/dotnet/resources/NeptuneEvo/Fractions/Configs.cs", "utf8");
+assert(bus.includes('Mode = "busShift"'), "busShift mode");
+assert(mech.includes('Mode = "mechanicShift"'), "mechanicShift mode");
+assert(dialog.includes('"busShift"') && dialog.includes('"mechanicShift"'), "dialog router");
+assert(rent.includes("Jobs.Bus.OpenShiftDialog") && rent.includes("Jobs.AutoMechanic.OpenShiftDialog"), "rent routes");
+assert(!cfg.includes("fractionId != (int)Models.Fractions.LSNEWS"), "WN marker no longer skipped");
+assert(fs.existsSync(root + "/DB/migrations/2026-07-22_shop_enterpoints_ROLLBACK.sql"), "rollback sql");
+console.log("ok");

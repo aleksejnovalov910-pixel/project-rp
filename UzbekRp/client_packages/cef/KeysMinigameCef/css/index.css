@@ -1,0 +1,117 @@
+body {
+    overflow: hidden;
+    user-select: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gilroy-bold', sans-serif;
+    color: white;
+}
+
+[v-cloak] {
+    display: none;
+}
+
+.container {
+    position: absolute;
+    left: 50%;
+    bottom: 4vh;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Основная зона мини-игры */
+.game_area {
+    position: relative;
+
+    width: 24vh;
+    height: 24vh;
+
+    margin-bottom: 1.5vh;
+
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.18);
+}
+
+/* Зелёный круг */
+.green_circle {
+    position: absolute;
+    left: 50%;
+
+    width: 8vh;
+    height: 8vh;
+
+    transform: translate(-50%, -50%);
+
+    border: 0.9vh solid rgba(0, 255, 90, 0.9);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 1.2vh rgba(0, 255, 90, 0.85),
+        inset 0 0 1vh rgba(0, 255, 90, 0.45);
+}
+
+/* Белый падающий круг */
+.white_circle {
+    position: absolute;
+    left: 50%;
+
+    width: 17vh;
+    height: 17vh;
+
+    transform: translate(-50%, -50%);
+
+    border: 0.45vh solid rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0.8vh rgba(255, 255, 255, 0.7),
+        inset 0 0 0.5vh rgba(255, 255, 255, 0.35);
+}
+
+/* Нижний блок подсказки */
+.container_hint {
+    display: flex;
+    align-items: center;
+
+    padding: 1vh 1.4vh;
+
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 0.8vh;
+}
+
+/* Кнопка SPACE */
+.container_key {
+    min-width: 7vh;
+    height: 4vh;
+
+    padding: 0 1vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(0deg, rgba(0, 0, 0, .35), transparent);
+    background-color: rgb(196, 186, 92);
+
+    border-radius: 0.6vh;
+
+    font-size: 1.4vh;
+    color: white;
+}
+
+/* Текст справа */
+.container_text {
+    margin-left: 1vh;
+
+    font-size: 1.35vh;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}

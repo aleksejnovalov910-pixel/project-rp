@@ -1,0 +1,563 @@
+#lifehudCoreHost {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Keep the host invisible until Vue paints once — otherwise the raw template flashes. */
+body.lifehud-native-hud-active #lifehudCoreHost.lifehud-painted,
+body.lifehud-visible #lifehudCoreHost.lifehud-painted {
+    opacity: 1;
+    visibility: visible;
+}
+
+#lifehudCoreHost #hudElement.lifehud-native-hud-root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#lifehudCoreHost #hudElement #confirmMenuBlockWrapper,
+#lifehudCoreHost #hudElement #chat,
+#lifehudCoreHost #hudElement #hudRightColumn,
+#lifehudCoreHost #hudElement #bottomInfoPanel,
+#lifehudCoreHost #hudElement #minimapInfoPanel,
+#lifehudCoreHost #hudElement #playerIcoStatusPanel,
+#lifehudCoreHost #hudElement #infoPanelBlock,
+#lifehudCoreHost #hudElement #infoPanelTop,
+#lifehudCoreHost #hudElement #playerTargetMenuBlock,
+#lifehudCoreHost #hudElement #listMenuBlock,
+#lifehudCoreHost #hudElement #vehicleSpeedBlock,
+#lifehudCoreHost #hudElement #hudProgressBlock,
+#lifehudCoreHost #hudElement #serverOnlineInfo {
+    pointer-events: auto;
+}
+
+#embeddedMenus .yk-checksq,
+#embeddedMenus #faction .yk-checksq,
+#embeddedMenus.menu-faction .yk-checksq {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#lifehudCoreHost #hudElement #notifyHelpBlock,
+#notifyHelpBlock {
+    display: none;
+    z-index: 2147483000;
+    pointer-events: none;
+}
+
+#lifehudCoreHost #hudElement #notifyHelpBlock:not(.notify-help-visible),
+#notifyHelpBlock:not(.notify-help-visible) {
+    display: none !important;
+}
+
+#lifehudCoreHost #hudElement #notifyHelpBlock.notify-help-visible,
+#notifyHelpBlock.notify-help-visible {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 16% !important;
+    transform: translateX(-50%) !important;
+}
+
+#lifehudHudChrome #mMenuBlock.lifehud-mmenu {
+    position: fixed;
+    z-index: 250;
+    pointer-events: auto;
+}
+
+body.lifehud-mmenu-open #lifehudHudChrome {
+    z-index: 2147483645 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.lifehud-mmenu-open #lifehudHudChrome #mMenuBlock.lifehud-mmenu,
+body.lifehud-mmenu-open #lifehudHudChrome .lifehud-mmenu {
+    z-index: 2147483646 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.lifehud-mmenu-open.lifehud-logo-only #lifehudHudChrome,
+body.lifehud-mmenu-open.lifehud-legacy-redage-open #lifehudHudChrome {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+body.lifehud-mmenu-open #viewcontainer,
+body.lifehud-mmenu-open #popuscontainer {
+    pointer-events: none !important;
+}
+
+#lifehudCoreHost #chat.lifehud-native-chat {
+    position: fixed;
+    z-index: 20;
+    pointer-events: auto;
+    opacity: 1 !important;
+    display: block !important;
+    margin: 15px 0 0 15px;
+    line-height: var(--ui-chat-messages-line-height, 24px);
+    font-weight: 700;
+    width: 50%;
+}
+
+#hudevo.lifehud-legacy-shell .hudevo__killlist {
+    display: none !important;
+}
+
+#lifehudCoreHost #killLogBlock {
+    pointer-events: none;
+}
+
+#lifehudCoreHost #hudElement #lifehudZoneStack #playerIcoStatusPanel {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    right: auto !important;
+    width: 100%;
+}
+
+#lifehudCoreHost #hudElement #minimapInfoPanel {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+#lifehudCoreHost .hudevo__placetime {
+    position: fixed;
+    left: 0.6%;
+    bottom: 1.5%;
+}
+
+#hudevo.lifehud-legacy-shell .hudevo__placetime {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+#lifehudCoreHost .hudevo__placetime {
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: none;
+    z-index: 12;
+}
+
+#lifehudCoreHost #bottomInfoPanel {
+    position: fixed;
+    left: calc(19% + 8px);
+    bottom: 2.2%;
+    z-index: 13;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    pointer-events: none;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#lifehudCoreHost .lifehud-zone-bottom-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+#lifehudCoreHost #hudElement #playerIcoStatusPanel {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: 100%;
+    height: auto !important;
+    margin-bottom: 8px;
+    transform: translateY(-2px);
+}
+
+#lifehudCoreHost #bottomInfoPanel .yk-text {
+    font-size: 14px;
+    color: #fff;
+    text-transform: none;
+}
+
+#lifehudCoreHost #bottomInfoPanel .yk-text.w-4 { font-weight: 400; }
+#lifehudCoreHost #bottomInfoPanel .yk-text.w-5 { font-weight: 500; }
+#lifehudCoreHost #bottomInfoPanel .yk-text.w-6 { font-weight: 600; }
+#lifehudCoreHost #bottomInfoPanel .yk-text.s-14 { font-size: 14px; }
+#lifehudCoreHost #bottomInfoPanel .yk-text.s-18 { font-size: 18px; }
+
+#lifehudCoreHost #playerCurrentZonePanel {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: rgba(7, 16, 48, 0.5);
+    border-radius: 9px;
+    width: fit-content;
+    min-width: 0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+#lifehudCoreHost #playerCurrentZonePanel .lifehud-zone-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+}
+
+#lifehudCoreHost #playerCurrentZonePanel .lifehud-zone-area,
+#lifehudCoreHost #playerCurrentZonePanel .lifehud-zone-street {
+    font-family: Montserrat, sans-serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    line-height: 1.2;
+    display: block;
+}
+
+#lifehudCoreHost #playerCurrentZonePanel .lifehud-zone-area {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#lifehudCoreHost #playerCurrentZonePanel .lifehud-zone-street {
+    color: #ffffff;
+    font-weight: 400;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+#lifehudCoreHost #bottomInfoPanel .lifehud-ammo-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(7, 16, 48, 0.5);
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+#lifehudCoreHost #bottomInfoPanel .lifehud-ammo-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: block;
+}
+
+#lifehudCoreHost #bottomInfoPanel .lifehud-ammo-value {
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+}
+
+#lifehudCoreHost .lifehud-zone-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#lifehudCoreHost .lifehud-zone-shield {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+#lifehudCoreHost #hudElement #infoPanelBlock {
+    position: absolute !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    z-index: 12;
+    pointer-events: none;
+}
+
+#lifehudCoreHost #vehicleSpeedBlock {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-native-hud-active.lifehud-visible #hudevo.lifehud-legacy-shell .hudevo__speedometr,
+body.lifehud-native-hud-active.lifehud-visible #hudevo.lifehud-legacy-shell #infoPanelBlock {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Legacy Svelte HUD is never shown — LifeHud replaces it entirely */
+#hudevo.lifehud-legacy-shell {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-native-hud-active.lifehud-visible #hudevo.lifehud-legacy-shell .hudevo__map {
+    visibility: hidden !important;
+}
+
+.lifehud-legacy-chat-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-native-hud-active #hudevo.lifehud-legacy-shell .lifehud-legacy-chat-hidden,
+body.lifehud-native-hud-active .lifehud-legacy-chat-hidden {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-native-hud-active:not(.lifehud-legacy-redage-open) #hudevo:not(.lifehud-legacy-shell) {
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* RedAge CEF-меню — скрываем LifeHud, кроме чата и G-меню */
+body.lifehud-legacy-redage-open:not(.lifehud-gmenu-open):not(.lifehud-chat-open) #lifehudCoreHost,
+body.lifehud-legacy-redage-open:not(.lifehud-gmenu-open):not(.lifehud-chat-open) #lifehudHudChrome {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* G open — HUD stays; wheel host stays clickable */
+body.lifehud-gmenu-open #lifehudCoreHost,
+body.lifehud-gmenu-open #lifehudHudChrome,
+body.lifehud-chat-open #lifehudCoreHost,
+body.lifehud-chat-open #lifehudHudChrome {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.lifehud-legacy-redage-open #lifehudGMenuHost,
+body.lifehud-legacy-redage-open #lifehudGMenuHost.lifehud-gmenu-active,
+body.lifehud-gmenu-open #lifehudGMenuHost {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.lifehud-legacy-redage-open #lifehudCoreHost *,
+body.lifehud-legacy-redage-open #lifehudHudChrome * {
+    pointer-events: none !important;
+}
+
+body.lifehud-legacy-redage-open #lifehudMenusHost {
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-logo-only #lifehudHudChrome,
+body.lifehud-logo-only #hudevo.lifehud-legacy-shell {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Телефон Smartphone2 — iframe поверх HUD в основном CEF */
+#lifehudSmartphone2Host {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+}
+
+#lifehudSmartphone2Host iframe {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent !important;
+    pointer-events: none;
+}
+
+body.lifehud-smartphone-overlay-open #lifehudSmartphone2Host iframe {
+    pointer-events: auto;
+}
+
+/* Телефон в правом нижнем углу — скрываем только перекрываемые элементы HUD */
+body.lifehud-smartphone-overlay-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.lifehud-smartphone-overlay-open #lifehudCoreHost #hudElement #vehicleSpeedBlock {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-logo-only #lifehudCoreHost #hudElement #bonus-block,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #infoPanelTop,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #captureTimerBlock,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #infoPanelBlock,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #vehicleSpeedBlock,
+body.lifehud-logo-only #lifehudCoreHost #hudElement #chat {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-logo-only #lifehudCoreHost #hudElement #hudRightColumn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+body.lifehud-logo-only #lifehudCoreHost #hudElement #logoBlock {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    text-align: right !important;
+}
+
+body.lifehud-logo-only #lifehudCoreHost #hudElement #logoBlock #captureTimerBlock {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+body.lifehud-legacy-redage-open #lifehudMenusHost #shop247Wrapper,
+body.lifehud-legacy-redage-open #lifehudMenusHost #embeddedMenus {
+    display: none !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+body.lifehud-embedded-menu-front #lifehudMenusHost {
+    z-index: 999998 !important;
+    pointer-events: auto !important;
+}
+
+body.lifehud-embedded-menu-front #viewcontainer,
+body.lifehud-embedded-menu-front #popuscontainer {
+    pointer-events: none !important;
+}
+
+body.lifehud-embedded-menu-front #taxiEndWorkWrapper,
+body.lifehud-embedded-menu-front #taxiListMenuWrapper,
+body.lifehud-embedded-menu-front #taxiAcceptMenuWrapper,
+body.lifehud-embedded-menu-front #mazeBankArenaWrapper,
+body.lifehud-embedded-menu-front #factionMafiaWarWrapper,
+body.lifehud-embedded-menu-front #bizInfoWrapper,
+body.lifehud-embedded-menu-front #apartmentsDoorMenuWrapper,
+body.lifehud-embedded-menu-front #apartmentsHouseMenuWrapper,
+body.lifehud-embedded-menu-front #apartmentsMenuWrapper,
+body.lifehud-embedded-menu-front #apartmentsElevatorWrapper,
+body.lifehud-embedded-menu-front #furnitureShopWrapper {
+    z-index: 999999 !important;
+    pointer-events: auto !important;
+}
+
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #hudRightColumn,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #infoPanelTop,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.faction-mafia-war-open #lifehudCoreHost #hudElement #vehicleSpeedBlock {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.barbershop-open #lifehudCoreHost #hudElement #hudRightColumn,
+body.barbershop-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.barbershop-open #lifehudCoreHost #hudElement #infoPanelTop,
+body.barbershop-open #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.barbershop-open #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.barbershop-open #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.barbershop-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.barbershop-open #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.barbershop-open #lifehudCoreHost #hudElement #vehicleSpeedBlock,
+body.barbershop-open #lifehudCoreHost #hudElement #chat,
+body.barbershop-open #lifehudCoreHost #hudElement #bonus-block,
+body.barbershop-open #lifehudCoreHost #hudElement #logoBlock,
+body.barbershop-open #lifehudCoreHost #hudElement .help-panel,
+body.bank-open #lifehudCoreHost #hudElement #hudRightColumn,
+body.bank-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.bank-open #lifehudCoreHost #hudElement #infoPanelTop,
+body.bank-open #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.bank-open #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.bank-open #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.bank-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.bank-open #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.bank-open #lifehudCoreHost #hudElement #vehicleSpeedBlock,
+body.bank-open #lifehudCoreHost #hudElement #chat,
+body.bank-open #lifehudCoreHost #hudElement #bonus-block,
+body.bank-open #lifehudCoreHost #hudElement #logoBlock,
+body.bank-open #lifehudCoreHost #hudElement .help-panel,
+body.shop-clothes-open #lifehudCoreHost #hudElement #hudRightColumn,
+body.shop-clothes-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.shop-clothes-open #lifehudCoreHost #hudElement #infoPanelTop,
+body.shop-clothes-open #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.shop-clothes-open #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.shop-clothes-open #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.shop-clothes-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.shop-clothes-open #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.shop-clothes-open #lifehudCoreHost #hudElement #vehicleSpeedBlock,
+body.shop-clothes-open #lifehudCoreHost #hudElement #chat,
+body.shop-clothes-open #lifehudCoreHost #hudElement #bonus-block,
+body.shop-clothes-open #lifehudCoreHost #hudElement #logoBlock,
+body.shop-clothes-open #lifehudCoreHost #hudElement .help-panel,
+body.shop-tatto-open #lifehudCoreHost #hudElement #hudRightColumn,
+body.shop-tatto-open #lifehudCoreHost #hudElement #infoPanelBlock,
+body.shop-tatto-open #lifehudCoreHost #hudElement #infoPanelTop,
+body.shop-tatto-open #lifehudCoreHost #hudElement #minimapInfoPanel,
+body.shop-tatto-open #lifehudCoreHost #hudElement #bottomInfoPanel,
+body.shop-tatto-open #lifehudCoreHost #hudElement #playerIcoStatusPanel,
+body.shop-tatto-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.shop-tatto-open #lifehudCoreHost #hudElement #serverOnlineInfo,
+body.shop-tatto-open #lifehudCoreHost #hudElement #vehicleSpeedBlock,
+body.shop-tatto-open #lifehudCoreHost #hudElement #chat,
+body.shop-tatto-open #lifehudCoreHost #hudElement #bonus-block,
+body.shop-tatto-open #lifehudCoreHost #hudElement #logoBlock,
+body.shop-tatto-open #lifehudCoreHost #hudElement .help-panel,
+body.shop-247-open #lifehudCoreHost #hudElement #notifyHelpBlock,
+body.shop-weapon-open #lifehudCoreHost #hudElement #notifyHelpBlock {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.lifehud-list-menu-open #listMenuWrapper {
+    z-index: 999999 !important;
+    pointer-events: auto !important;
+}
+
+body.lifehud-list-menu-open #viewcontainer,
+body.lifehud-list-menu-open #popuscontainer {
+    pointer-events: none !important;
+}
+
+body.lifehud-atm-open #lifehudAtmHost,
+body.atm-open #lifehudAtmHost {
+    z-index: 2147483639 !important;
+    pointer-events: auto !important;
+}

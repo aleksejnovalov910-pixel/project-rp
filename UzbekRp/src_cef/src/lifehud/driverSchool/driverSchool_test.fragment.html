@@ -1,0 +1,32 @@
+<div id="driverSchool_test">
+    <template v-if="loaded">
+        <div class="content-block center">
+            <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+                <div class="yk-tab-block-h">
+                    <button class="yk-tab-button active">АВТОШКОЛА | ТЕСТ</button>
+                    <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14" style="cursor:pointer;">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="yk-block yk-content mt-20" style="padding: 30px 30px; position: relative;">
+                <div class="yk-scroll" style="height: 500px; width: 735px;">
+                    <div v-for="(d, index) in data" class="list-mt-10" :key="index">
+                        <div class="yk-text w-6 s-16" style="color: #7A92B6;">{{ d[0] }}</div>
+                        <div class="mt-10">
+                            <div v-for="b in d[1]" class="list-mt-5" :key="b">
+                                <div class="yk-checkbox-block">
+                                    <input class="yk-checkbox" type="checkbox" @click="selectAns(index, b)" :checked="ans[index] == b">
+                                    <span @click="selectAns(index, b);" class="yk-checkbox-text">{{ b }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%);">
+                    <button class="yk-btn" @click="endTest()" :class="{'orange': allAnsGet, 'red': !allAnsGet}">Завершить тест</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

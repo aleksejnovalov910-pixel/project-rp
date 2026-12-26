@@ -1,0 +1,41 @@
+#shell{
+  box-shadow:inset 0 0 0 2px #2b2b2e,0 18px 40px #0008;
+  background-color:#111214;
+}
+#island{box-shadow:0 0 0 1px #000}
+.sprite{
+  background-image:none!important;
+  background-size:42px 42px!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  overflow:hidden;
+}
+[data-app="news"] .sprite{background-image:url('assets/icons/app_news_ico.svg')!important}
+[data-app="sim"] .sprite{background-image:url('assets/icons/app_mysim_ico.svg')!important}
+[data-app="government_news"] .sprite{background-image:url('assets/icons/government_news.svg')!important}
+[data-app="bank"] .sprite{background-image:url('assets/icons/app_bank_ico.svg')!important}
+[data-app="gps"] .sprite{background-image:url('assets/icons/app_gps_ico.svg')!important}
+[data-app="vehicles"] .sprite{background-image:url('assets/icons/app_car_ico.svg')!important}
+[data-app="radio"] .sprite{background-image:url('assets/icons/radio.svg')!important}
+[data-app="arena"] .sprite{background-image:url('assets/icons/arena.svg')!important}
+[data-app="brawl"] .sprite{background-image:url('assets/icons/brawl.svg')!important}
+[data-app="calculator"] .sprite{background-image:url('assets/icons/calculator.svg')!important}
+[data-app="5vito"] .sprite{background-image:url('assets/icons/5vito.svg')!important}
+[data-app="5vito"].darkvito .sprite{background-image:url('assets/icons/darkvito.svg')!important}
+[data-app="cyberlizard"] .sprite{background-image:url('assets/icons/cyberlizard.svg')!important}
+[data-app="lottery"] .sprite{background-image:url('assets/icons/lottery.svg')!important}
+[data-app="settings"] .sprite{background-image:url('assets/icons/settings.svg')!important}
+[data-app="contracts"] .sprite{background-image:url('assets/icons/contracts.svg')!important}
+[data-app="compass"] .sprite{background-image:url('assets/icons/compass.svg')!important}
+[data-app="snake"] .sprite{background-image:url('assets/icons/snake.svg')!important}
+[data-app="casino"] .sprite{background-image:url('assets/icons/casino.svg')!important}
+[data-app="calls"] .sprite{background-image:url('assets/icons/calls.svg')!important}
+[data-app="messages"] .sprite{background-image:url('assets/icons/messages.svg')!important}
+[data-app="camera"] .sprite{background-image:url('assets/icons/app_camera_ico.svg')!important}
+[data-app="browser"] .sprite{background-image:url('assets/icons/browser.svg')!important}
+#screen.wall-1{background-image:none!important;background:linear-gradient(#171725,#090910)!important}
+#screen.wall-2{background-image:none!important;background:linear-gradient(#f2a4df,#391144)!important}
+#screen.wall-3{background-image:none!important;background:linear-gradient(#153382,#91d4f0)!important}
+.side-button{cursor:pointer;z-index:5}
+.side-button.muted{background:#3ddc84}
+.camera-controls{display:none!important}

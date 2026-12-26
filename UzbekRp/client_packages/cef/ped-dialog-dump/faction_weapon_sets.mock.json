@@ -1,0 +1,60 @@
+{
+  "6": {
+    "Enabled": true,
+    "Sets": [
+      {
+        "Name": "Броня",
+        "Rank": 1,
+        "Timeout": 15,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Броня",
+        "Rank": 1,
+        "Timeout": 15,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Броня",
+        "Rank": 1,
+        "Timeout": 15,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Carbine Rifle",
+        "Rank": 1,
+        "Timeout": 15,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Патроны 7.62",
+        "Rank": 1,
+        "Timeout": 15,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Тазер",
+        "Rank": 1,
+        "Timeout": 60,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      },
+      {
+        "Name": "Аптечка",
+        "Rank": 1,
+        "Timeout": 60,
+        "Items": [{ "Hash": 1, "ItemId": 1, "Enable": true, "Ammo": 0 }]
+      }
+    ]
+  },
+  "7": {
+    "Enabled": true,
+    "Sets": [
+      {
+        "Name": "Крутой пацан",
+        "Rank": 1,
+        "Timeout": 10,
+        "Items": [{ "Hash": -2084633992, "ItemId": 127, "Enable": true, "Ammo": 0 }]
+      }
+    ]
+  }
+}

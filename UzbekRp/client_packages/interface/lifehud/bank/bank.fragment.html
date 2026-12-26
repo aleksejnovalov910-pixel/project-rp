@@ -1,0 +1,36 @@
+<div id="bank">
+    <template>
+    <div v-if="loaded">
+
+        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(0deg, rgba(13, 24, 52, 0.79) 0%, rgba(13, 24, 52, 0.58) 43.75%, rgba(8, 17, 35, 0) 100%);"></div>
+
+        <div id="pedMenu-block">
+            <div class="yk-text w-5 s-20 pedMenu-text-shadow" style="color: #7892B9; text-shadow: 0px 0px 16px rgba(0, 0, 0, 0.78);">{{ talkData.name }}:</div>
+            <div class="yk-text s-25 mt-5" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);">{{ talkData.text[currentTextIndex].text }}</div>
+            <div id="pedMenu-scrol" class="yk-scroll" style="max-height: 225px; margin-top: 20px;">
+                <div v-show="talkStatus === 2" style="display: flex; flex-wrap: wrap;">
+                    <div v-for="(a, index) in talkData.answers" v-on:click="sendAnswer(index)" class="pedMenu-ansButton">
+                        <span class="yk-text w-4 s-20 pe-none" style="color: #C9D8FF;">{{ a.text }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="openModal" style="position: absolute; bottom: 300px; left: 50%; transform: translate(-50%, -50%); width: 480px;">
+            <div class="yk-block yk-content" style="padding: 50px 0px 100px 0px; position: relative;">
+                <div v-for="p in modalParams" class="d-flex column center list-mt-10">
+                    <div class="yk-text s-18">{{ p.name }}:</div>
+                    <div class="yk-input-block mt-10" style="width: 280px;">
+                        <input v-model="p.value" class="yk-input">
+                    </div>
+                </div>
+                <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 480px; text-align: center;">
+                    <button @click="resolveModal" class="yk-btn green s-18" style="width: 180px;">Подтвердить</button>
+                    <button @click="rejectModal" class="yk-btn purple s-18 ml-10" style="width: 180px;">Отменить</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </template>
+</div>

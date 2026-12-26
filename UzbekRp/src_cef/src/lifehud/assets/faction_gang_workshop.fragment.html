@@ -1,0 +1,109 @@
+﻿<div id="faction_gang_workshop">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+                <div class="yk-tab-block-h">
+                    <button class="yk-tab-button active">
+                        <svg class="yk-tab-button-ico" width="24" height="20" viewBox="0 0 24 20">
+                            <path d="M23.2969 1.5625H22.5938V0.859375C22.5938 0.471062 22.2789 0.15625 21.8906 0.15625C21.5023 0.15625 21.1875 0.471062 21.1875 0.859375V1.5625H7.73438H4.92188H2.10938C1.72106 1.5625 1.40625 1.87731 1.40625 2.26562C1.40625 2.65333 1.09083 2.96875 0.703125 2.96875C0.314812 2.96875 0 3.28356 0 3.67188V6.48438V7.89062C0 8.27894 0.314812 8.59375 0.703125 8.59375C1.07691 8.59375 1.38352 8.88691 1.40508 9.25539L0.236344 17.4361C0.0548437 18.7068 1.04217 19.8438 2.32453 19.8438H5.09067C6.14883 19.8438 7.04836 19.0523 7.18294 18.0026L7.66805 14.2188H10.5435C10.5444 14.2188 10.5454 14.2189 10.5463 14.2189C10.5517 14.2189 10.5571 14.2185 10.5625 14.2183C11.7184 14.2099 12.6562 13.2672 12.6562 12.1094V10H20.4844C20.7507 10 20.9942 9.84953 21.1132 9.61131L22.3252 7.1875H23.2969C23.6852 7.1875 24 6.87269 24 6.48438V2.26562C24 1.87731 23.6852 1.5625 23.2969 1.5625ZM5.42869 2.96875H6.75881L5.82131 5.78125H4.49119L5.42869 2.96875ZM1.40625 4.25453C2.00475 4.04233 2.47983 3.56725 2.69203 2.96875H3.94636L3.00886 5.78125H1.40625V4.25453ZM8.4375 12.8125C7.66209 12.8125 7.03125 12.1817 7.03125 11.4062C7.03125 10.6308 7.66209 10 8.4375 10H8.46745C8.17833 10.9302 8.28548 11.9488 8.80003 12.8125H8.4375ZM11.25 12.1094C11.25 12.4448 11.0137 12.7257 10.6989 12.7955C9.74705 12.2071 9.43369 10.9709 9.99178 10H11.25V12.1094ZM20.0498 8.59375C19.2899 8.59375 8.9227 8.59375 8.4375 8.59375C6.88669 8.59375 5.625 9.85544 5.625 11.4062C5.625 12.1387 5.90672 12.8065 6.36713 13.3075L5.78808 17.8238C5.74322 18.1737 5.44336 18.4375 5.09062 18.4375H2.32453C1.896 18.4375 1.56778 18.0597 1.62848 17.635C2.88736 8.82297 2.8125 9.37136 2.8125 9.29688C2.8125 8.38019 2.22473 7.59817 1.40625 7.30797V7.1875C2.04909 7.1875 20.3506 7.1875 20.7529 7.1875L20.0498 8.59375ZM22.5938 5.78125C22.1063 5.78125 8.48531 5.78125 7.30369 5.78125L8.24119 2.96875H22.5938V5.78125Z"/>
+                        </svg>                                                                       
+                        <span class="yk-tab-button-text">СКЛАД ОРУЖИЯ</span>
+                    </button>
+                    <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                    </svg>                        
+                </div>
+            </div>
+    
+            <div class="yk-block yk-content mt-20" style="width: 780px;">
+                <div class="yk-scroll" style="height: 484px;">
+                    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 10px; padding-right: 8px;">
+                    <div style="width: 100%; height: 140px; background: linear-gradient(360deg, rgba(47, 62, 85, 0.49) 0%, #1F2D42 186%, #1F2D42 186%); border: 1px solid #333D57; border-radius: 5px; margin: 0 0 50px 0; position: relative;">
+                        <div class="d-flex center-align" style="position: absolute; top: 5px; left: 5px;">
+                            <svg width="24" height="25" viewBox="0 0 24 25">
+                                <path d="M7.28013 4.6875L10.1249 7.65078V4.6875H7.28013Z" fill="#637999"/>
+                                <path d="M4.5 20.3125H7.125V10.0496L4.5 7.31444V20.3125Z" fill="#637999"/>
+                                <path d="M10.875 4.6875V8.43203L13.125 10.7758V4.6875H10.875Z" fill="#637999"/>
+                                <path d="M13.875 4.6875V11.557L16.125 13.9008V4.6875H13.875Z" fill="#637999"/>
+                                <path d="M13.125 20.3125V16.3012L10.875 13.9566V20.3125H13.125Z" fill="#637999"/>
+                                <path d="M16.9748 20.3125L13.875 17.0828V20.3125H16.9748Z" fill="#637999"/>
+                                <path d="M19.5 20.3125V18.5211L6.21975 4.6875H4.5V6.20937L18.0353 20.3125H19.5Z" fill="#637999"/>
+                                <path d="M10.125 20.3125V13.1754L7.875 10.8309V20.3125H10.125Z" fill="#637999"/>
+                                <path d="M19.5 4.6875H16.875V14.682L19.5 17.4164V4.6875Z" fill="#637999"/>
+                                <path d="M1.5 22.8851L3.75 20.5414V4.45859L1.5 2.11484V22.8851ZM2.25 4.29687H3V5.07812H2.25V4.29687ZM2.25 19.9219H3V20.7031H2.25V19.9219Z" fill="#637999"/>
+                                <path d="M21.9696 1.5625H2.03013L4.28013 3.90625H19.7196L21.9696 1.5625ZM4.87488 3.125H4.12488V2.34375H4.87488V3.125ZM19.4999 3.125H18.7499V2.34375H19.4999V3.125Z" fill="#637999"/>
+                                <path d="M19.7196 21.0938H4.28013L2.03013 23.4375H21.9696L19.7196 21.0938ZM4.87488 22.6562H4.12488V21.875H4.87488V22.6562ZM19.1249 22.6562V21.875H19.8749V22.6562H19.1249Z" fill="#637999"/>
+                                <path d="M22.5 2.11484L20.25 4.45859V20.5414L22.5 22.8851V2.11484ZM21.75 20.7031H21V19.9219H21.75V20.7031ZM21.75 5.07812H21V4.29687H21.75V5.07812Z" fill="#637999"/>
+                            </svg>        
+                            <div class="yk-text w-5 s-14 ml-5">{{ armorCost }} шт.</div>                        
+                        </div>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <img src="package://interface/lifehud/Inventory/UI/Items/clothes-armor.png" style="max-height: 80px; max-width: 100px;">
+                        </div>
+                        <div style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 100%;">
+                            <div class="yk-text w-5 s-14 text-center">Броня</div>
+                        </div>
+                        <div style="position: absolute; bottom: -5px; left: 50%; transform: translate(-50%, 100%); width: 100%; display: flex;">
+                            <button @click="selectArmor(0)" class="yk-btn s-15 p-5-15 flex-1" style="text-shadow: 0px 1px 2px #4B3FCF;">СКЛАД</button>
+                            <button @click="selectArmor(1)" class="yk-btn s-15 p-5-15 flex-1 ml-5" style="text-shadow: 0px 1px 2px #4B3FCF;">СВОИ</button>
+                        </div>
+                    </div>
+                    <div v-for="(item, index) in data" style="width: 100%; height: 140px; background: linear-gradient(360deg, rgba(47, 62, 85, 0.49) 0%, #1F2D42 186%, #1F2D42 186%); border: 1px solid #333D57; border-radius: 5px; margin: 0 0 50px 0; position: relative;">
+                        <div class="d-flex center-align" style="position: absolute; top: 5px; left: 5px;">
+                            <svg width="24" height="25" viewBox="0 0 24 25">
+                                <path d="M7.28013 4.6875L10.1249 7.65078V4.6875H7.28013Z" fill="#637999"/>
+                                <path d="M4.5 20.3125H7.125V10.0496L4.5 7.31444V20.3125Z" fill="#637999"/>
+                                <path d="M10.875 4.6875V8.43203L13.125 10.7758V4.6875H10.875Z" fill="#637999"/>
+                                <path d="M13.875 4.6875V11.557L16.125 13.9008V4.6875H13.875Z" fill="#637999"/>
+                                <path d="M13.125 20.3125V16.3012L10.875 13.9566V20.3125H13.125Z" fill="#637999"/>
+                                <path d="M16.9748 20.3125L13.875 17.0828V20.3125H16.9748Z" fill="#637999"/>
+                                <path d="M19.5 20.3125V18.5211L6.21975 4.6875H4.5V6.20937L18.0353 20.3125H19.5Z" fill="#637999"/>
+                                <path d="M10.125 20.3125V13.1754L7.875 10.8309V20.3125H10.125Z" fill="#637999"/>
+                                <path d="M19.5 4.6875H16.875V14.682L19.5 17.4164V4.6875Z" fill="#637999"/>
+                                <path d="M1.5 22.8851L3.75 20.5414V4.45859L1.5 2.11484V22.8851ZM2.25 4.29687H3V5.07812H2.25V4.29687ZM2.25 19.9219H3V20.7031H2.25V19.9219Z" fill="#637999"/>
+                                <path d="M21.9696 1.5625H2.03013L4.28013 3.90625H19.7196L21.9696 1.5625ZM4.87488 3.125H4.12488V2.34375H4.87488V3.125ZM19.4999 3.125H18.7499V2.34375H19.4999V3.125Z" fill="#637999"/>
+                                <path d="M19.7196 21.0938H4.28013L2.03013 23.4375H21.9696L19.7196 21.0938ZM4.87488 22.6562H4.12488V21.875H4.87488V22.6562ZM19.1249 22.6562V21.875H19.8749V22.6562H19.1249Z" fill="#637999"/>
+                                <path d="M22.5 2.11484L20.25 4.45859V20.5414L22.5 22.8851V2.11484ZM21.75 20.7031H21V19.9219H21.75V20.7031ZM21.75 5.07812H21V4.29687H21.75V5.07812Z" fill="#637999"/>
+                            </svg>        
+                            <div class="yk-text w-5 s-14 ml-5">{{ item.cost }} шт.</div>                        
+                        </div>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <span v-if="item.icon" :class="item.icon" style="display: block; min-width: 100px; text-align: center; color: #E8EEF8; font-size: 72px; line-height: 80px;"></span>
+                            <img v-else :src="weaponIcon(item.hash)" onerror="this.onerror=null;this.src='package://interface/lifehud/Inventory/UI/Items/ammo.png'" style="max-height: 80px; max-width: 100px;">
+                        </div>
+                        <div style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 100%;">
+                            <div class="yk-text w-5 s-14 text-center">{{ item.name }}</div>
+                        </div>
+                        <div v-if="item.ammo.count <= 0" style="position: absolute; bottom: -5px; left: 50%; transform: translate(-50%, 100%); width: 100%; text-align: center;">
+                            <button  @click="select(item, index, 0)" class="yk-btn s-15 p-5-15 w-100" style="text-shadow: 0px 1px 2px #4B3FCF;">ОРУЖИЕ</button>
+                        </div>
+                        <div v-else style="position: absolute; bottom: -5px; left: 50%; transform: translate(-50%, 100%); width: 100%; display: flex;">
+                            <button @click="select(item, index, 0)" class="yk-btn s-15 p-5-15 flex-1" style="text-shadow: 0px 1px 2px #4B3FCF;">ОРУЖИЕ</button>
+                            <button @click="select(item, index, 1)" class="yk-btn s-15 p-5-15 flex-1 ml-5" style="text-shadow: 0px 1px 2px #4B3FCF;">ПАТРОНЫ</button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="loaded && selectedElement" class="content-block center yk-block">
+                <div class="yk-content" style="padding: 30px 80px 50px 80px">
+                    <div class="yk-text w-5 s-18 text-center" style="color: #6B7CA4;">Создание {{ type == 1 ? 'патрон': 'оружия'}}</div>
+                    <div v-if="type == 0">
+                        <div class="yk-text text-center mt-10">Вы хотите сделать <span class="yk-text w-5">{{ selectedElement.name }}</span>.</div>
+                        <div class="yk-text text-center mt-20">Откуда брать материалы?</div>
+                    </div>
+                    <div v-if="type == 1">
+                        <div class="yk-text text-center mt-10">Вы хотите сделать <span class="yk-text w-5">{{ selectedElement.ammo.count }}</span> шт. патрон.</div>
+                        <div class="yk-text text-center mt-20">Откуда брать материалы? ( {{ selectedElement.ammo.cost }} шт. )</div>
+                    </div>
+                    <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); text-align: center;">
+                        <button @click="create(selectedIndex, type, 0)" class="yk-btn s-15 p-10-15 orange" style="width: 100px;">Склад</button>
+                        <button @click="create(selectedIndex, type, 1)" class="yk-btn s-15 p-10-15 orange" style="width: 100px;">Свои</button>
+                        <button @click="selectedElement = null" class="yk-btn s-15 p-10-15 purple" style="width: 100px;">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    </div>

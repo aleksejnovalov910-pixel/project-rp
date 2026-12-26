@@ -1,0 +1,27 @@
+﻿[
+  {
+    "Price": 15000,
+    "GiveRb": 150,
+    "GiveMoney": 20000
+  },
+  {
+    "Price": 1500,
+    "GiveRb": 0,
+    "GiveMoney": 50
+  },
+  {
+    "Price": 3500,
+    "GiveRb": 0,
+    "GiveMoney": 70
+  },
+  {
+    "Price": 5000,
+    "GiveRb": 0,
+    "GiveMoney": 110
+  },
+  {
+    "Price": 10000,
+    "GiveRb": 0,
+    "GiveMoney": 200
+  }
+]

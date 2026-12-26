@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оплата аренды</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar" class="hidden"></div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="pay-mode buttons-vertical-mode">
+                <div id="dialog-header"></div>
+                <div id="dialog-content-area">
+                    <div id="pay-text"></div>
+                    <div class="yk-input-block">
+                        <input id="pay-amount" class="yk-input" type="number" min="1" step="1" inputmode="numeric">
+                    </div>
+                    <div class="pay-hint">Оплата производится только наличными.</div>
+                    <div class="pay-limit" id="pay-limit"></div>
+                </div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn green" id="btn-confirm">Подтвердить</button>
+                    <button type="button" class="yk-btn purple list-mt-10" id="btn-back">Отменить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var state = RoomRent.getRoomState();
+            var maxAmount = RoomRent.getMaxPayAmount(state);
+            var input = document.getElementById('pay-amount');
+
+            document.getElementById('dialog-header').textContent = RoomRent.LOCATION_TITLE;
+            document.getElementById('pay-text').textContent =
+                'Укажите сумму, которую хотите положить на счёт помещения «' + state.room.typeLabel + '».';
+            document.getElementById('pay-limit').textContent =
+                'Максимум: ' + RoomRent.formatMoney(maxAmount) + '$ (на ' + RoomRent.MAX_PAY_DAYS + ' дней).';
+
+            input.max = String(maxAmount);
+            input.value = String(state.room.rent);
+
+            function goBack() {
+                window.location.href = RoomRent.buildManageUrl(state);
+            }
+
+            document.getElementById('btn-confirm').addEventListener('click', function () {
+                var amount = parseInt(input.value, 10) || 0;
+                if (amount <= 0) {
+                    alert('Укажите сумму больше 0.');
+                    return;
+                }
+                if (amount > maxAmount) {
+                    alert('Можно оплатить максимум на ' + RoomRent.MAX_PAY_DAYS + ' дней.');
+                    return;
+                }
+                RoomRent.submitPay(state, amount);
+            });
+
+            document.getElementById('btn-back').addEventListener('click', goBack);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    goBack();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

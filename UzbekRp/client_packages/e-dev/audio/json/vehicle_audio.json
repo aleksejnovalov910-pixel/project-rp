@@ -1,0 +1,56 @@
+{
+  "blocked_vehicle_classes": [
+    8,
+    13,
+    14,
+    15,
+    16,
+    21
+  ],
+  "cooldown": 5,
+  "tracks": [
+	  { "id": 1, "name": "Phonk Universo", "description": "lrokz, greyrock, tewiq", "url": "./assets/sounds/Irokz_-_FUNK_UNIVERSO_78454254.mp3", "duration": "02:07" },
+    { "id": 2, "name": "Always Want Me", "description": "UzbekRP", "url": "./assets/sounds/Always_Want_Me.mp3", "duration": "02:10" },
+    { "id": 3, "name": "Аризоны Бошки", "description": "UzbekRP", "url": "./assets/sounds/Arizona_Boshki.mp3", "duration": "02:40" },
+    { "id": 4, "name": "Балалайка", "description": "UzbekRP", "url": "./assets/sounds/balalayka.mp3", "duration": "02:58" },
+    { "id": 5, "name": "Бигуди ( remix )", "description": "UzbekRP", "url": "./assets/sounds/bigudi_joe.mp3", "duration": "04:55" },
+    { "id": 6, "name": "Шоколадка", "description": "UzbekRP", "url": "./assets/sounds/chokoladka_2024.mp3", "duration": "02:48" },
+    { "id": 7, "name": "Чужая Невеста", "description": "UzbekRP", "url": "./assets/sounds/chujaya_nevseta.mp3", "duration": "02:09" },
+    { "id": 8, "name": "Смарагдове Небо", "description": "UzbekRP", "url": "./assets/sounds/drevo_smargdove_nebo.mp3", "duration": "03:06" },
+    { "id": 9, "name": "Emty", "description": "UzbekRP", "url": "./assets/sounds/Empty_music.mp3", "duration": "03:27" },
+    { "id": 10, "name": "Горим Ясно", "description": "UzbekRP", "url": "./assets/sounds/gorim_yasno.mp3", "duration": "02:00" },
+    { "id": 11, "name": "Калым", "description": "UzbekRP", "url": "./assets/sounds/Kalim_Tema.mp3", "duration": "03:29" },
+    { "id": 12, "name": "Эйя", "description": "UzbekRP", "url": "./assets/sounds/knigi_eya.mp3", "duration": "02:51" },
+    { "id": 13, "name": "Когда мы были на войне", "description": "UzbekRP", "url": "./assets/sounds/kogda_mi_bili_na_voyne.mp3", "duration": "2:48" },
+    { "id": 14, "name": "Красива", "description": "UzbekRP", "url": "./assets/sounds/krasiva.mp3", "duration": "01:42" },
+    { "id": 15, "name": "Красной помадой", "description": "UzbekRP", "url": "./assets/sounds/krasnoy_pomadoy.mp3", "duration": "02:42" },
+    { "id": 16, "name": "Summertime Sadness", "description": "UzbekRP", "url": "./assets/sounds/Lana Del Rey_-_Summertime Sadness.mp3", "duration": "04:25" },
+    { "id": 17, "name": "МузыкаДляДуши", "description": "UzbekRP", "url": "./assets/sounds/music_dusha.mp3", "duration": "02:10" },
+    { "id": 18, "name": "На дискотеку", "description": "UzbekRP", "url": "./assets/sounds/Na_discoteku_music.mp3", "duration": "04:47" },
+    { "id": 19, "name": "Тримай", "description": "UzbekRP", "url": "./assets/sounds/nejno_trimay.mp3", "duration": "03:03" },
+    { "id": 20, "name": "Непохоже", "description": "UzbekRP", "url": "./assets/sounds/nepochoje.mp3", "duration": "03:01" },
+    { "id": 21, "name": "November", "description": "UzbekRP", "url": "./assets/sounds/November.mp3", "duration": "02:49" },
+    { "id": 22, "name": "PIXT", "description": "UzbekRP", "url": "./assets/sounds/PIXY_-_LEGACY.mp3", "duration": "02:14" },
+    { "id": 23, "name": "POWER", "description": "UzbekRP", "url": "./assets/sounds/power_spotify.mp3", "duration": "04:52" },
+    { "id": 24, "name": "Пучком", "description": "UzbekRP", "url": "./assets/sounds/puchkom_o.mp3", "duration": "03:21" },
+    { "id": 25, "name": "Черный Русский", "description": "UzbekRP", "url": "./assets/sounds/russia_morgen.mp3", "duration": "02:20" },
+    { "id": 26, "name": "С добром", "description": "UzbekRP", "url": "./assets/sounds/s_dobrom.mp3", "duration": "02:45" },
+    { "id": 27, "name": "Само собой", "description": "UzbekRP", "url": "./assets/sounds/samo_saboy.mp3", "duration": "02:37" },
+    { "id": 28, "name": "Shotgun", "description": "UzbekRP", "url": "./assets/sounds/Shotgun.mp3", "duration": "02:06" },
+    { "id": 29, "name": "Тёмные ночи", "description": "UzbekRP", "url": "./assets/sounds/temnie_nochi.mp3", "duration": "02:44" },
+    { "id": 30, "name": "Ты и сигареты", "description": "UzbekRP", "url": "./assets/sounds/ti_i_sigareti.mp3", "duration": "03:25" },
+    { "id": 31, "name": "Top Dawg", "description": "UzbekRP", "url": "./assets/sounds/Top_Dawg.mp3", "duration": "02:27" },
+    { "id": 32, "name": "Dante", "description": "UzbekRP", "url": "./assets/sounds/Toxi_-_DANTE.mp3", "duration": "01:58" },
+    { "id": 33, "name": "Vandal", "description": "UzbekRP", "url": "./assets/sounds/Toxi_-_VANDAL.mp3", "duration": "01:54" },
+    { "id": 34, "name": "Трахаца", "description": "UzbekRP", "url": "./assets/sounds/trahacha.mp3", "duration": "02:28" },
+    { "id": 35, "name": "У меня внутри", "description": "UzbekRP", "url": "./assets/sounds/u_menya_vnutri.mp3", "duration": "02:36" },
+    { "id": 36, "name": "Водила", "description": "UzbekRP", "url": "./assets/sounds/vodila_szo.mp3", "duration": "01:50" },
+    { "id": 36, "name": "Заново завоевать", "description": "UzbekRP", "url": "./assets/sounds/zanovo_zavaevat.mp3", "duration": "01:27" },
+    { "id": 37, "name": "SST", "description": "UzbekRP", "url": "./assets/sounds/OG_Buda_-_SST_81222911.mp3", "duration": "02:07" },
+    { "id": 38, "name": "NaNaNa", "description": "UzbekRP", "url": "./assets/sounds/Aarne_Toxi_OG_Buda_-_NaNaNa_80172737.mp3", "duration": "02:56" }
+  ]
+}
+
+
+
+

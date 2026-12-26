@@ -1,0 +1,10 @@
+﻿const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const src = fs.readFileSync(path.join(root, "src_client/player/weapon.js"), "utf8");
+assert.ok(!src.includes("hardReequipWeapon"), "reload must not remove/give weapon");
+assert.ok(src.includes("applyWeaponClip"), "reload applies clip via natives only");
+assert.ok(/invoke\(getNative\([\"']TASK_RELOAD_WEAPON/.test(src), "reload plays TASK_RELOAD_WEAPON anim");
+assert.ok(src.includes("scheduleWeaponReloadFinish"), "reload finishes on timer after anim");
+console.log("OK weapon reload apply");

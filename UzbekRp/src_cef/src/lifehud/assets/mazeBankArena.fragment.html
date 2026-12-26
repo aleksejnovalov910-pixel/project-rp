@@ -1,0 +1,196 @@
+<div id="mazeBankArena">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+                <defs>
+                    <linearGradient id="ykTabGradActive" gradientTransform="rotate(90)">
+                        <stop offset="0%" stop-color="#FFB800"/>
+                        <stop offset="100%" stop-color="#FA5C01"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <div v-if="tab == 0" style="position: relative; height: 600px; width: 800px; background: #071524; border: 1px solid #162346; border-radius: 10px; padding: 20px;">
+
+                <div class="menu-scroll mba-scroll" style="height: 600px;">
+                    <div class="menu-text f-m s-25 menu-color-light-purple upper text-center">Список игр</div>
+                    <div class="mt-10">
+                        <div v-for="l in gameList" class="mba-gameList-item list-mt-10">
+                            <div class="mba-gameList-item-name menu-text s-18">{{ l.name }}</div>
+                            <div class="mba-gameList-item-type menu-text s-16 menu-color-light-purple">{{ l.type ? l.type.name : '' }}</div>
+                            <div class="mba-gameList-item-owner menu-text s-16 menu-color-light-purple">{{ l.ownerName }}</div>
+                            <div class="mba-gameList-item-players menu-text s-16">{{ l.membersCount }} / {{ l.type ? l.type.membersMax : '?' }}</div>
+                            <button @click="l.hasPassword ? (startJoinToGame = l.id, startJoinToGamePass = '') : (startJoinToGamePass = '', joinGame(l.id))" class="menu-btn mba-gameList-item-btn-join" :disabled="!l.type || l.membersCount >= l.type.membersMax || blockRequest">
+                                <svg v-if="l.hasPassword" width="19" height="19" viewBox="0 0 19 19" class="mr-5">
+                                    <path d="M3.84341 5.70699V7.69085H3.71141C2.8806 7.69085 2.20508 8.36637 2.20508 9.19718V17.4937C2.20508 18.3245 2.8806 19 3.71141 19H15.2885C16.1193 19 16.7948 18.3245 16.7948 17.4937V9.1933C16.7948 8.36248 16.1193 7.68696 15.2885 7.68696H15.2496V5.70311C15.2496 2.55844 12.6912 0 9.54652 0C6.40185 0.00388231 3.84341 2.56232 3.84341 5.70699ZM10.3929 13.7123C10.2764 13.7977 10.2453 13.8792 10.2453 14.0151C10.2492 14.6246 10.2492 15.2303 10.2492 15.8398C10.2609 16.0922 10.1328 16.3406 9.90758 16.4532C9.3757 16.725 8.84383 16.3445 8.84383 15.8398V15.8359C8.84383 15.2264 8.84383 14.6169 8.84771 14.0074C8.84771 13.8831 8.82053 13.8016 8.71183 13.7201C8.16054 13.3124 7.97807 12.6175 8.25372 12.008C8.5216 11.414 9.17771 11.0646 9.79499 11.1888C10.4822 11.3286 10.9597 11.8799 10.9674 12.567C10.9674 13.0445 10.7772 13.4328 10.3929 13.7123ZM6.33974 5.70699C6.33974 3.93666 7.78007 2.5002 9.54652 2.5002C11.3169 2.5002 12.7533 3.94054 12.7533 5.70699V7.69085H6.33974V5.70699Z" fill="white"/>
+                                </svg>                                
+                                {{ l.paySum > 0 ? 'Войти (' + l.paySum + '$)' : 'Участвовать' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <button @click="startNewGame" class="menu-btn mba-btn-create">Создать игру</button>
+
+                <div @click="currentMenu.close()" class="d-flex center" style="
+                    position: absolute; 
+                    top: 20px; 
+                    right: -25px; 
+                    height: 32px;
+                    width: 24px;
+                    background: linear-gradient(70deg, #ff2424, #ff0060);
+                    border-top-right-radius: 10px; 
+                    border-bottom-right-radius: 10px;">
+                    <svg @click="currentMenu.close()" style="height: 10px;" x="0px" y="0px" viewBox="0 0 492 492">
+                        <path style="fill: #9e0e18" d="M300.188,246L484.14,62.04c5.06-5.064,7.852-11.82,7.86-19.024c0-7.208-2.792-13.972-7.86-19.028L468.02,7.872
+                        c-5.068-5.076-11.824-7.856-19.036-7.856c-7.2,0-13.956,2.78-19.024,7.856L246.008,191.82L62.048,7.872
+                        c-5.06-5.076-11.82-7.856-19.028-7.856c-7.2,0-13.96,2.78-19.02,7.856L7.872,23.988c-10.496,10.496-10.496,27.568,0,38.052
+                        L191.828,246L7.872,429.952c-5.064,5.072-7.852,11.828-7.852,19.032c0,7.204,2.788,13.96,7.852,19.028l16.124,16.116
+                        c5.06,5.072,11.824,7.856,19.02,7.856c7.208,0,13.968-2.784,19.028-7.856l183.96-183.952l183.952,183.952
+                        c5.068,5.072,11.824,7.856,19.024,7.856h0.008c7.204,0,13.96-2.784,19.028-7.856l16.12-16.116
+                        c5.06-5.064,7.852-11.824,7.852-19.028c0-7.204-2.792-13.96-7.852-19.028L300.188,246z"/>
+                    </svg>
+                </div>
+
+                <div v-if="startJoinToGame !== -1" class="d-flex column center text-center" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #152641; border-radius: 10px; padding: 25px; z-index: 999;">
+                    <div class="menu-text s-16">Введите пароль от комнаты</div>
+                    <div class="menu-input-block mt-5" style="width: 150px; background: #1B3051; border-radius: 50px; border: none;">
+                        <input class="menu-input" v-model="startJoinToGamePass" type="password" style="text-align: center;">
+                    </div>
+                    <button @click="joinGame(startJoinToGame); startJoinToGame = -1;" class="menu-btn mt-5" style="background: linear-gradient(270deg, #00E3AD 0%, #376FFF 100%); border-radius: 77px; box-shadow: none;" :disabled="blockRequest">Войти</button>
+                    <svg @click="startJoinToGame = -1; startJoinToGamePass = '';" style="position: absolute; top: 5px; right: 5px;" width="16" height="16" viewBox="0 0 16 16" fill="#283954">
+                        <path d="M8 16C3.58875 16 0 12.4113 0 8C0 3.58875 3.58875 0 8 0C12.4113 0 16 3.58875 16 8C16 12.4113 12.4113 16 8 16ZM8 1.14282C4.21899 1.14282 1.14282 4.21899 1.14282 8C1.14282 11.781 4.21899 14.8572 8 14.8572C11.781 14.8572 14.8572 11.781 14.8572 8C14.8572 4.21899 11.781 1.14282 8 1.14282Z" fill="#283954"/>
+                        <path d="M10.8573 11.4286C10.711 11.4286 10.5648 11.3728 10.4532 11.2612L4.73898 5.54692C4.51572 5.32365 4.51572 4.96208 4.73898 4.73894C4.96213 4.51579 5.32382 4.51567 5.54697 4.73894L11.2612 10.4532C11.4845 10.6764 11.4845 11.038 11.2612 11.2612C11.1496 11.3728 11.0035 11.4286 10.8573 11.4286Z" fill="#283954"/>
+                        <path d="M5.14291 11.4286C4.99667 11.4286 4.85056 11.3728 4.73898 11.2611C4.51572 11.0379 4.51572 10.6762 4.73898 10.4531L10.4532 4.73886C10.6765 4.51559 11.0381 4.51559 11.2612 4.73886C11.4843 4.96201 11.4845 5.3237 11.2612 5.54684L5.54697 11.2611C5.43539 11.3728 5.28915 11.4286 5.14291 11.4286Z" fill="#283954"/>
+                    </svg>
+                </div>
+
+            </div>
+
+            <div v-if="tab == 1" class="mba-tab-panel mba-tab-create">
+                <div class="menu-scroll mba-scroll mba-tab-create-scroll">
+                    <div class="menu-text f-m s-25 menu-color-light-purple upper text-center">Создание игрового лобби</div>
+                    <div class="d-flex mt-5">
+                        <div style="flex: 1%; padding: 5px;">
+                            <div class="menu-text s-18 menu-color-light-purple">Введите название</div>
+                            <div class="menu-input-block mba-input mt-5">
+                                <input class="menu-input" v-model="newGameName" style="color: #fff;">
+                            </div>
+                            <div class="menu-text s-18 menu-color-light-purple mt-5">Выберите режим</div>
+                            <div class="d-flex mt-5" style="padding: 0px 10;">
+                                <div class="menu-text s-13 menu-color-light-purple" style="flex: 0 0 50%;">Название</div>
+                                <div class="menu-text s-13 menu-color-light-purple text-center" style="flex: 0 0 25%;">Команды</div>
+                                <div class="menu-text s-13 menu-color-light-purple text-center" style="flex: 0 0 25%;">Игроки</div>
+                            </div>
+                            <div class="menu-scroll mba-scroll mt-5" style="height: 350px;">
+                                <div v-for="(t, tIndex) in typeList" style="padding: 10px;" @click="selectNewGameType(t, tIndex)" class="mba-memberList-item list-mt-10" :style="newGameTypeIndex === tIndex ? 'background: #213553;' : ''">
+                                    <div @click="selectNewGameType(t, tIndex)" class="menu-text s-15" style="flex: 0 0 50%;">{{ t.name }}</div>
+                                    <div @click="selectNewGameType(t, tIndex)" class="menu-text s-15 text-center" style="flex: 0 0 25%;">{{ (t.commands || []).length === 0 ? 'Нет' : t.commands.length }}</div>
+                                    <div @click="selectNewGameType(t, tIndex)" class="menu-text s-15 text-center" style="flex: 0 0 25%;">{{ t.playersInfo }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex" style="padding: 5px; flex: 0.7;">
+                            <div class="mba-gameType-block flex-1">
+                                <img class="mba-gameType-image" :src="newGameType && newGameType.ico ? ('package://interface/lifehud/mazeBankArena/assets/' + newGameType.ico) : ''" @error="($event.target.src='package://interface/lifehud/mazeBankArena/assets/bizwar.png')">
+                                <div class="mba-gameType-wrapper">
+                                    <div class="menu-text s-18">{{ newGameType ? newGameType.desc : '' }}</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-20">Длительность</div>
+                                    <div class="menu-text s-16 mt-5">{{ newGameType ? newGameType.timeInfo : '' }}</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-10">Кол-во игроков</div>
+                                    <div class="menu-text s-16 mt-5">{{ newGameType ? newGameType.playersInfo : '' }}</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-10">Взнос в призовой фонд</div>
+                                    <div class="menu-input-block mba-input mt-5" style="background: #0F1722; border-radius: 3px; width: 80px; padding: 5px 0px;">
+                                        <input class="menu-input" v-model.number="newGamePaySum" style="color: #fff; text-align: center;">
+                                    </div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-10">Пароль для входа</div>
+                                    <div class="menu-input-block mba-input mt-5" style="background: #0F1722; border-radius: 3px; width: 80px; padding: 5px 0px;">
+                                        <input class="menu-input" v-model="newGamePassword" type="password" style="color: #fff; text-align: center;">
+                                    </div>
+                                    <div v-for="s in newGameSettings" v-if="s.type === 'SELECT'" class="mt-10">
+                                        <div class="menu-text s-15 menu-color-light-purple">{{ s.name }}</div>
+                                        <div class="mba-select-block menu-text f-m s-16 mt-5" @click="s.open = !s.open">
+                                            {{ s.data[s.value] }}
+                                            <svg class="ml-auto" width="16" height="16" viewBox="0 0 16 16" :style="'transform: rotate(' + (s.open ? 180 : 0) + 'deg)'">
+                                                <path d="M8.62432 12.4447L15.7444 5.32449C15.9092 5.15981 16 4.93997 16 4.70557C16 4.47116 15.9092 4.25133 15.7444 4.08664L15.2202 3.56229C14.8786 3.22109 14.3234 3.22109 13.9823 3.56229L8.00332 9.5413L2.01768 3.55566C1.85287 3.39097 1.63316 3.30005 1.39889 3.30005C1.16435 3.30005 0.944648 3.39097 0.779706 3.55566L0.255613 4.08001C0.0908022 4.24482 6.62482e-06 4.46453 6.61457e-06 4.69893C6.60433e-06 4.93334 0.0908021 5.15317 0.255613 5.31785L7.38219 12.4447C7.54752 12.6098 7.76826 12.7004 8.00293 12.6999C8.2385 12.7004 8.45912 12.6098 8.62432 12.4447Z" fill="white"/>
+                                            </svg>
+                                            <div v-if="s.open" class="mba-select-menu">
+                                                <div v-for="(d, dIndex) in s.data" @click="s.value = dIndex" class="mba-select-menu-item menu-text s-16">{{ d }}</div>
+                                            </div>                                         
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-buttons mba-tab-buttons">
+                    <button type="button" @click.stop.prevent="tab = 0" class="menu-btn mba-btn-newGame-cancel">Отмена</button>
+                    <button type="button" @click.stop.prevent="createNewGame()" class="menu-btn mba-btn-newGame-create">Создать</button>
+                </div>
+            </div>
+
+            <div v-if="tab == 2 && currentGame && currentGame.type" class="mba-tab-panel mba-tab-lobby">
+                <div class="menu-scroll mba-scroll mba-tab-lobby-scroll">
+                    <div class="d-flex mt-5">
+                        <div style="flex: 0 0 50%; padding: 5px;">
+                            <div v-if="!currentGame.type.commands || currentGame.type.commands.length === 0" class="menu-scroll mba-scroll mt-5" style="height: 420px;">
+                                <div v-for="m in currentGame.members" class="mba-memberList-item list-mt-10">
+                                    <div class="menu-text s-18">{{ m.name }}</div>
+                                </div>
+                            </div>
+                            <div v-else class="menu-scroll mba-scroll mt-5" style="height: 420px;">
+                                <div v-for="(command, commandIndex) in commandsData">
+                                    <div class="menu-text s-18 menu-color-light-purple upper" :class="{'mt-20': commandIndex > 0}">{{ command.name }}</div>
+                                    <div v-for="m in command.members" class="mba-memberList-item list-mt-10">
+                                        <div class="menu-text s-18">{{ m.name }}</div>
+                                    </div>
+                                    <div v-if="command.hasFree" class="mba-memberList-item mt-10">
+                                        <div @click="setMyCommand(commandIndex)" class="menu-text s-18 menu-color-light-purple">Занять место</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-1" style="padding: 5px;">
+                            <div class="mba-gameType-block flex-1 mba-tab-lobby-type">
+                                <img class="mba-gameType-image" :src="currentGame && currentGame.type && currentGame.type.ico ? ('package://interface/lifehud/mazeBankArena/assets/' + currentGame.type.ico) : ''" @error="($event.target.src='package://interface/lifehud/mazeBankArena/assets/bizwar.png')">
+                                <div class="mba-gameType-wrapper">
+                                    <div class="menu-text f-b s-25 text-center">{{ currentGame.name }}</div>
+                                    <div class="menu-text s-16 text-center">{{ currentGame.type.name }}</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-20">Описание режима:</div>
+                                    <div class="menu-text s-16 mt-5">{{ currentGame.type.desc }}</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-10">Создатель лобби:</div>
+                                    <div class="menu-text s-16 mt-5">{{ currentGame.ownerName }}</div>
+                                    <div v-if="currentGame.paySum > 0" class="menu-text s-15 menu-color-light-purple mt-10">Взнос в призовой фонд ( 80% победителю ):</div>
+                                    <div v-if="currentGame.paySum > 0" class="menu-text s-16 mt-5">{{ currentGame.paySum }}$</div>
+                                    <div class="menu-text s-15 menu-color-light-purple mt-10">Кол-во игроков:</div>
+                                    <div class="menu-text s-16 mt-5">{{ currentGame.type.playersInfo }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-if="sendRequestModal" class="text-center" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #152641; border-radius: 10px; padding: 25px; z-index: 999;">
+                    <div class="menu-text s-16">Введите ID</div>
+                    <div class="menu-input-block mt-5" style="width: 150px; background: #1B3051; border-radius: 50px; border: none;">
+                        <input class="menu-input" v-model="sendRequestId" style="text-align: center;">
+                    </div>
+                    <button type="button" @click="sendRequest" class="menu-btn mt-5" style="background: linear-gradient(270deg, #00E3AD 0%, #376FFF 100%); border-radius: 77px; box-shadow: none;" :disabled="blockRequest">Пригласить</button>
+                    <svg @click="sendRequestModal = false" style="position: absolute; top: 5px; right: 5px;" width="16" height="16" viewBox="0 0 16 16" fill="#283954">
+                        <path d="M8 16C3.58875 16 0 12.4113 0 8C0 3.58875 3.58875 0 8 0C12.4113 0 16 3.58875 16 8C16 12.4113 12.4113 16 8 16ZM8 1.14282C4.21899 1.14282 1.14282 4.21899 1.14282 8C1.14282 11.781 4.21899 14.8572 8 14.8572C11.781 14.8572 14.8572 11.781 14.8572 8C14.8572 4.21899 11.781 1.14282 8 1.14282Z" fill="#283954"/>
+                        <path d="M10.8573 11.4286C10.711 11.4286 10.5648 11.3728 10.4532 11.2612L4.73898 5.54692C4.51572 5.32365 4.51572 4.96208 4.73898 4.73894C4.96213 4.51579 5.32382 4.51567 5.54697 4.73894L11.2612 10.4532C11.4845 10.6764 11.4845 11.038 11.2612 11.2612C11.1496 11.3728 11.0035 11.4286 10.8573 11.4286Z" fill="#283954"/>
+                        <path d="M5.14291 11.4286C4.99667 11.4286 4.85056 11.3728 4.73898 11.2611C4.51572 11.0379 4.51572 10.6762 4.73898 10.4531L10.4532 4.73886C10.6765 4.51559 11.0381 4.51559 11.2612 4.73886C11.4843 4.96201 11.4845 5.3237 11.2612 5.54684L5.54697 11.2611C5.43539 11.3728 5.28915 11.4286 5.14291 11.4286Z" fill="#283954"/>
+                    </svg>
+                </div>
+
+                <div class="mba-lobby-buttons">
+                    <button type="button" @click="leaveGame" class="menu-btn mba-btn-newGame-cancel" :disabled="blockRequest">{{ currentGame.isOwner ? 'Распустить' : 'Покинуть' }}</button>
+                    <button v-if="currentGame.isOwner" type="button" @click="startGame" class="menu-btn mba-btn-newGame-start" :disabled="blockRequest">Начать</button>
+                    <button type="button" @click="sendRequestModal = true" class="menu-btn mba-btn-newGame-create" :disabled="blockRequest">Пригласить</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

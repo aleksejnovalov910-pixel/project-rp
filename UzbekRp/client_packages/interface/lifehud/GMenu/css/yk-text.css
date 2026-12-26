@@ -1,0 +1,12 @@
+.yk-text {
+    font-family: Montserrat, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    text-transform: none;
+}
+
+.yk-text.w-6 { font-family: Montserrat, sans-serif; font-weight: 600; }
+.yk-text.w-7 { font-family: Montserrat, sans-serif; font-weight: 700; }
+
+.yk-text.s-20 { font-size: 20px; }
+.yk-text.s-25 { font-size: 25px; }

@@ -1,0 +1,532 @@
+﻿<html>
+<head>
+    <script src="./UI/script.js"></script>
+    <meta charset="utf-8" />
+    <style>html, body { margin: 0; min-height: 100%; }</style>
+</head>
+
+<body>
+
+<style>
+
+        body {
+            background: #fff;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1140px;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .fvito-category-button {
+            padding: 10px 25px;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            border-radius: 10px;
+            font-family: 'Geometria Regular';
+            font-weight: 500;
+            font-size: 15px;
+            text-align: center;
+            color: #000000;
+            background: none;
+            transition: .4s all;
+        }
+        .fvito-category-button.blue {
+            border: 1px solid #00A3FF;
+        }
+        .fvito-category-button.blue:hover, .fvito-category-button.blue.active {
+            background: #00A3FF;
+            color: #fff;
+        }
+        .fvito-category-button.green {
+            border: 1px solid #88E610;
+        }
+        .fvito-category-button.green:hover, .fvito-category-button.green.active {
+            background: #88E610;
+            color: #fff;
+        }
+        .fvito-category-button.purple {
+            border: 1px solid #AD45FF;
+        }
+        .fvito-category-button.purple:hover, .fvito-category-button.purple.active {
+            background: #AD45FF;
+            color: #fff;
+        }
+        .fvito-category-button.red {
+            border: 1px solid #FF5A50;
+        }
+        .fvito-category-button.red:hover, .fvito-category-button.red.active {
+            background: #FF5A50;
+            color: #fff;
+        }
+
+    </style>
+
+    <div id="vueApp">
+
+        <div style="background: #44BCFF; padding: 10px 0px;">
+            <div class="d-flex center-align main-container">
+                <div class="d-flex center-align">
+                    <div class="menu-input-block" style="box-shadow: none; background: #FFFFFF; border-radius: 49px; width: 250px; border: none; padding: 7px 15px;">
+                        <input class="menu-input" v-model="searchInput">
+                    </div>
+                    <div @click="startSearch" class="menu-text s-17 ml-10" style="background: #88E610; border-radius: 49px; padding: 5px 20px;">Найти</div>
+                </div>
+                <div class="d-flex center-align ml-auto">
+                    <div @click="openTab(2)" class="menu-text s-17">Мои объявления</div>
+                    <div @click="openTab(1)" class="menu-text s-17 ml-10" style="background: #AD45FF; border-radius: 49px; padding: 5px 20px;">Подать объявление</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-container mt-20">
+            <div class="d-flex center-align">
+                <div @click="openTab(0)">
+                    <svg width="93" height="84" viewBox="0 0 93 84">
+                        <g clip-path="url(#clip0)">
+                        <path d="M73.5451 51.0942C72.1197 58.3466 68.0061 63.027 62.6318 67.2984C56.5583 72.1332 50.0978 73.6498 50.0978 73.6498C72.9959 63.964 72.9647 47.2195 72.9647 47.2195C72.9647 47.2195 72.1171 54.748 62.3583 62.8869C51.7882 71.7029 41.8925 69.6875 41.9638 69.7113C62.5601 66.2735 67.1651 53.1128 67.0322 53.0255L58.9195 45.935L69.7711 46.7684L74.0479 36.6665L76.6447 47.2601L87.4005 48.141L78.1072 53.8346L80.6214 64.4787L72.9672 57.9512C72.9672 57.9512 74.0726 54.3825 73.8622 49.6849L73.5451 51.0942Z" fill="#FFA800"/>
+                        </g>
+                        <g clip-path="url(#clip1)">
+                        <path d="M36.7127 11.8492C40.6991 9.09113 44.7007 8.81142 49.0776 9.31719C54.0275 9.88514 57.6184 12.2031 57.6184 12.2031C42.9008 6.02472 35.1833 13.953 35.1833 13.953C35.1833 13.953 39.0387 10.7931 47.1631 11.5306C55.9631 12.3292 59.4603 17.93 59.4393 17.8853C48.6365 9.83525 40.4994 13.892 40.5185 13.9958L40.8745 21.1576L36.404 15.6664L29.826 18.4317L33.5555 12.2052L29.1497 6.73656L35.9367 8.41107L39.7265 2.19946L40.1373 8.87994C40.1373 8.87994 37.9949 10.0473 35.9201 12.3663L36.7127 11.8492Z" fill="#BB64FF"/>
+                        </g>
+                        <path d="M14.252 36.294C14.006 31.0231 16.0424 27.2996 19.0144 23.7383C22.3718 19.7081 26.556 17.9849 26.556 17.9849C12.4544 27.14 15.3058 38.9749 15.3058 38.9749C15.3058 38.9749 14.616 33.567 19.948 26.8295C25.7232 19.5316 32.8654 19.9593 32.8124 19.9496C19.2369 24.4556 18.296 34.224 18.4022 34.2723L25.1766 38.4676L17.5771 38.9719L16.3448 46.5448L12.7696 39.317L5.2279 39.7781L10.6532 34.8164L7.12613 27.5445L13.4904 31.388C13.4904 31.388 13.3337 34.0224 14.2723 37.3223L14.252 36.294Z" fill="#00A3FF"/>
+                        <g clip-path="url(#clip2)">
+                        <path d="M29.8937 66.7109C24.783 65.3323 21.692 62.179 18.9763 58.1529C15.9017 53.6026 15.2327 48.9467 15.2327 48.9467C20.696 65.6679 32.7112 66.4964 32.7112 66.4964C32.7112 66.4964 27.365 65.5132 22.1589 58.1831C16.5199 50.2437 18.6078 43.3324 18.5861 43.3818C19.7162 58.1541 28.8594 62.0865 28.9307 61.9967L34.544 56.607L33.242 64.2558L40.212 67.8002L32.4433 69.1025L31.1135 76.681L27.6316 69.8051L19.832 71.0464L25.0117 65.953C25.0117 65.953 27.5003 66.9178 30.8842 67.0072L29.8937 66.7109Z" fill="#88E610"/>
+                        </g>
+                        <g clip-path="url(#clip3)">
+                        <path d="M66.394 17.0596C70.2125 19.1999 72.0675 22.3647 73.4514 26.1579C75.0196 30.446 74.6425 34.3352 74.6425 34.3352C73.5478 19.7517 64.0979 16.6656 64.0979 16.6656C64.0979 16.6656 68.1823 18.5343 70.9111 25.493C73.8669 33.0302 70.8425 38.1833 70.8695 38.1479C72.8596 26.008 66.3154 20.9969 66.2408 21.0549L60.6941 24.2715L63.2343 18.3656L58.3526 14.1047L64.8228 14.6179L67.3715 8.77424L68.8099 15.0197L75.2929 15.5884L70.1511 18.6533C70.1511 18.6533 68.3492 17.3745 65.6596 16.6213L66.394 17.0596Z" fill="#FF5A50"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0">
+                        <rect width="50.0121" height="27.1494" fill="white" transform="translate(92.8281 57.0002) rotate(148.506)"/>
+                        </clipPath>
+                        <clipPath id="clip1">
+                        <rect width="32.0784" height="18.1312" fill="white" transform="translate(30.8118) rotate(13.8593)"/>
+                        </clipPath>
+                        <clipPath id="clip2">
+                        <rect width="35.367" height="19.6483" fill="white" transform="translate(24.4053 80.0779) rotate(-116.857)"/>
+                        </clipPath>
+                        <clipPath id="clip3">
+                        <rect width="29.4094" height="16.1751" fill="white" transform="translate(73.4036 7.38501) rotate(77.0306)"/>
+                        </clipPath>
+                        </defs>
+                    </svg>                        
+                </div>
+                <div @click="openTab(0)">
+                    <svg width="121" height="39" viewBox="0 0 121 39">
+                        <path d="M1.63887 23.095V2.59497H23.1389V8.84497H8.13887V16.145C9.7722 14.945 11.6389 14.345 13.7389 14.345C17.0389 14.345 19.7222 15.4283 21.7889 17.595C23.8555 19.7616 24.8889 22.4283 24.8889 25.595C24.8889 29.2283 23.6722 32.2283 21.2389 34.595C18.8389 36.9283 15.7389 38.095 11.9389 38.095C10.4055 38.095 8.95554 37.8783 7.58887 37.445C6.2222 37.0116 5.10554 36.4783 4.23887 35.845C3.40554 35.2116 2.65554 34.5783 1.98887 33.945C1.35554 33.3116 0.905535 32.7783 0.638869 32.345L0.238869 31.695L5.63887 27.845C5.70554 27.945 5.78887 28.0783 5.88887 28.245C5.98887 28.4116 6.2222 28.695 6.58887 29.095C6.95554 29.495 7.35554 29.8616 7.78887 30.195C8.25554 30.495 8.83887 30.7783 9.53887 31.045C10.2722 31.3116 11.0389 31.445 11.8389 31.445C13.6055 31.445 15.0055 30.9283 16.0389 29.895C17.1055 28.8283 17.6389 27.4616 17.6389 25.795C17.6389 24.3616 17.1389 23.145 16.1389 22.145C15.1722 21.145 13.9055 20.645 12.3389 20.645C11.3722 20.645 10.5055 20.8616 9.73887 21.295C9.00554 21.695 8.50554 22.095 8.23887 22.495L7.83887 23.095H1.63887ZM37.4275 37.595L27.1275 11.795H35.1775L41.1275 28.145L47.0775 11.795H54.7275L44.4775 37.595H37.4275ZM57.7272 37.595V11.795H65.0772V37.595H57.7272ZM58.0772 1.49497C58.9438 0.628302 60.0438 0.194969 61.3772 0.194969C62.7105 0.194969 63.8105 0.628302 64.6772 1.49497C65.5438 2.3283 65.9772 3.3783 65.9772 4.64497C65.9772 5.94497 65.5438 7.0283 64.6772 7.89497C63.8105 8.7283 62.7105 9.14497 61.3772 9.14497C60.0438 9.14497 58.9438 8.7283 58.0772 7.89497C57.2438 7.0283 56.8272 5.94497 56.8272 4.64497C56.8272 3.3783 57.2438 2.3283 58.0772 1.49497ZM81.3443 5.59497V11.795H89.3443V17.595H81.3443V28.045C81.3443 30.3116 82.361 31.445 84.3943 31.445C84.9943 31.445 85.6277 31.4116 86.2943 31.345C86.9943 31.245 87.5443 31.145 87.9443 31.045L88.4943 30.895L89.3443 36.895C87.511 37.695 85.2443 38.095 82.5443 38.095C79.911 38.095 77.8443 37.395 76.3443 35.995C74.8443 34.5616 74.0943 32.5283 74.0943 29.895V17.595H69.3443V11.795H74.0943V5.59497H81.3443ZM106.066 31.445C107.999 31.445 109.599 30.795 110.866 29.495C112.166 28.195 112.816 26.595 112.816 24.695C112.816 22.795 112.166 21.195 110.866 19.895C109.599 18.595 107.999 17.945 106.066 17.945C104.166 17.945 102.566 18.595 101.266 19.895C99.9992 21.195 99.3658 22.795 99.3658 24.695C99.3658 26.595 99.9992 28.195 101.266 29.495C102.566 30.795 104.166 31.445 106.066 31.445ZM96.1658 15.195C98.8658 12.595 102.216 11.295 106.216 11.295C110.216 11.295 113.516 12.5616 116.116 15.095C118.749 17.595 120.066 20.745 120.066 24.545C120.066 28.345 118.716 31.5616 116.016 34.195C113.316 36.795 109.966 38.095 105.966 38.095C101.966 38.095 98.6492 36.8283 96.0158 34.295C93.4158 31.7616 92.1158 28.595 92.1158 24.795C92.1158 20.995 93.4658 17.795 96.1658 15.195Z" fill="black"/>
+                    </svg>                        
+                </div>
+                <div class="ml-20">
+                    <div class="menu-buttons">
+                        <button v-for="c in categoryList" @click="openCategory(c, [])" :class="'fvito-category-button ' + c.color + (currentCategory === c ? ' active' : '')">{{ c.name }}</button>
+                    </div>
+                    <div v-if="tab === 0 && currentCategory">
+                        <div v-for="(sort, sortIndex) in currentCategory.sortParam" class="mt-5">
+                            <div v-if="sort.type === 'select'" class="d-flex">
+                                <div v-for="(l, lIndex) in sort.list" @click="openCategory(currentCategory, [ [ sortIndex, lIndex ] ]);" class="menu-text s-15 list-ml-10" :class="{'f-b': sort.value === lIndex}" style="color: #0090E1;">{{ l }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="tab === 0" class="main-container mt-20">
+            <div v-if="currentItem === null">
+                <div v-if="currentCategory !== null">
+                    <div v-for="ad in itemList">
+                        <div class="mt-20">
+                            <fiveVito-item :data="ad" @open="currentItem = ad"></fiveVito-item>
+                        </div>
+                    </div>
+                    <div v-if="!searchMod" class="d-flex center mt-20">
+                        <div v-if="startFrom > 0" @click="getItemList(prevStartFrom)" class="d-flex center-align menu-text f-m s-18" style="color: #00A3FF;">
+                            <svg width="11" height="17" viewBox="0 0 11 17" class="mr-10 pe-none">
+                                <path d="M0.777486 7.83666L8.3427 0.271583C8.51768 0.0964708 8.75125 0 9.00031 0C9.24936 0 9.48294 0.0964708 9.65791 0.271583L10.215 0.82857C10.5776 1.19151 10.5776 1.78139 10.215 2.14378L3.86234 8.49648L10.2221 14.8562C10.3971 15.0313 10.4937 15.2648 10.4937 15.5137C10.4937 15.7629 10.3971 15.9963 10.2221 16.1716L9.66496 16.7284C9.48985 16.9035 9.25641 17 9.00735 17C8.7583 17 8.52472 16.9035 8.34975 16.7284L0.777486 9.15643C0.602097 8.98076 0.505764 8.74622 0.506317 8.49689C0.505764 8.24659 0.602097 8.01219 0.777486 7.83666Z" fill="#00A3FF"/>
+                            </svg>                        
+                            Предыдущая
+                        </div>
+                        <div v-if="hasNext" @click="getItemList(itemList[itemList.length - 1].id)" class="d-flex center-align menu-text f-m s-18" :class="{'ml-10': startFrom > 0}" style="color: #00A3FF;">
+                            Следующая
+                            <svg width="11" height="17" viewBox="0 0 11 17" class="ml-10 pe-none">
+                                <path d="M10.2225 7.83666L2.65728 0.271583C2.48231 0.0964708 2.24873 0 1.99968 0C1.75062 0 1.51705 0.0964708 1.34207 0.271583L0.784949 0.82857C0.422424 1.19151 0.422424 1.78139 0.784949 2.14378L7.13765 8.49648L0.7779 14.8562C0.602926 15.0313 0.506317 15.2648 0.506317 15.5137C0.506317 15.7629 0.602926 15.9963 0.7779 16.1716L1.33503 16.7284C1.51014 16.9035 1.74358 17 1.99263 17C2.24169 17 2.47526 16.9035 2.65023 16.7284L10.2225 9.15643C10.3979 8.98076 10.4942 8.74622 10.4937 8.49689C10.4942 8.24659 10.3979 8.01219 10.2225 7.83666Z" fill="#00A3FF"/>
+                            </svg>                        
+                        </div>
+                    </div>
+                </div>
+                <div v-else>
+                    <div v-for="ad in favoriteItemList">
+                        <div class="mt-20">
+                            <fiveVito-item :data="ad" @open="currentItem = ad"></fiveVito-item>
+                        </div>
+                    </div>
+                    <div v-for="ad in lastItemList">
+                        <div class="mt-20">
+                            <fiveVito-item :data="ad" @open="currentItem = ad"></fiveVito-item>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-else class="d-flex">
+                <div>
+                    <div @click="currentItem = null" class="d-flex center-align menu-text s-20 mb-10" style="color: #00A3FF;">
+                        <svg width="8" height="13" viewBox="0 0 8 13" class="pe-none mr-5">
+                            <path fill="#00A3FF" d="M6.29286 12.7279L0.293232 7.1566C-0.0977439 6.79354 -0.0977439 6.20669 0.293232 5.84363L6.29286 0.272299C6.68383 -0.0907662 7.31579 -0.0907662 7.70677 0.272299C8.09774 0.635364 8.09774 1.22221 7.70677 1.58528L2.4141 6.50012L7.70677 11.415C8.09774 11.778 8.09774 12.3649 7.70677 12.7279C7.51178 12.909 7.2558 13 6.99981 13C6.74383 13 6.48784 12.909 6.29286 12.7279Z" fill="#00A3FF"/>
+                        </svg>                            
+                        Вернуться к списку
+                    </div>
+                    <div v-if="currentItem.type === 'VEHICLE'" class="d-flex center" style="background: #00A3FF; width: 450px; height: 450px; position: relative;">
+                        <svg width="300" height="160" viewBox="0 0 185 83">
+                            <path d="M178.148 32.3434C174.752 31.1957 151.13 25.9775 151.13 25.9775C151.13 25.9775 107.341 0.807373 102.085 0.807373C96.8301 0.807373 60.7812 0.823566 60.7812 0.823566C51.9734 0.823566 44.6127 7.6078 36.0904 15.4624C32.0739 19.1633 27.6405 23.2363 22.7504 26.8593L4.53793 29.3071C1.90622 30.1553 0 32.6444 0 35.5854V56.6778C0 60.3179 2.91888 63.2689 6.52033 63.2689H19.0353C19.9443 73.8564 28.7548 82.1926 39.4609 82.1926C50.1664 82.1926 58.9774 73.8561 59.8864 63.2692H119.645C120.554 73.8567 129.364 82.1926 140.07 82.1926C150.776 82.1926 159.587 73.8561 160.496 63.2692H170.777C178.924 63.2692 182.905 59.7126 183.905 56.3741C186.432 47.9258 184.614 34.5287 178.148 32.3434ZM39.4609 72.2022C33.6025 72.2022 28.8361 67.3848 28.8361 61.4631C28.8361 55.5415 33.6019 50.7235 39.4609 50.7235C45.3192 50.7235 50.085 55.5409 50.085 61.4631C50.0853 67.3848 45.3192 72.2022 39.4609 72.2022ZM78.8994 25.9781H43.2676C45.8449 23.9199 48.2278 21.7351 50.423 19.7127C56.1924 14.3954 61.1754 9.80292 67.1377 9.80292C67.1377 9.80292 72.5335 9.80047 78.8997 9.79772V25.9781H78.8994ZM87.5759 9.79436C91.9857 9.79283 95.9166 9.79161 97.8887 9.79161C102.799 9.79161 122.717 21.4834 130.192 25.9784H87.5759V9.79436ZM140.07 72.2022C134.212 72.2022 129.446 67.3848 129.446 61.4631C129.446 55.5415 134.212 50.7235 140.07 50.7235C145.928 50.7235 150.695 55.5409 150.695 61.4631C150.695 67.3848 145.928 72.2022 140.07 72.2022Z" fill="white"/>
+                        </svg>                           
+                    </div>
+                    <div v-if="currentItem.type === 'HOUSE'" class="d-flex center" style="background: #88E610; width: 450px; height: 450px; position: relative;">
+                        <svg width="340" height="272" viewBox="0 0 170 136">
+                            <path d="M85 27.666L24.3703 77.6488C24.3703 77.7194 24.3526 77.8232 24.3172 77.9646C24.2824 78.105 24.264 78.2069 24.264 78.2793V128.892C24.264 130.72 24.9321 132.303 26.2679 133.637C27.6034 134.971 29.1849 135.643 31.0127 135.643H71.5019V95.1512H98.4985V135.644H138.987C140.815 135.644 142.398 134.974 143.732 133.637C145.068 132.305 145.738 130.72 145.738 128.892V78.2793C145.738 77.9986 145.7 77.7866 145.632 77.6488L85 27.666Z" fill="white"/>
+                            <path d="M168.827 66.2603L145.736 47.0693V4.04756C145.736 3.06404 145.42 2.25522 144.785 1.62219C144.156 0.989906 143.347 0.673761 142.361 0.673761H122.117C121.132 0.673761 120.323 0.989906 119.69 1.62219C119.058 2.25522 118.742 3.06441 118.742 4.04756V24.6091L93.0144 3.09765C90.7674 1.26986 88.0957 0.35614 85.0022 0.35614C81.9091 0.35614 79.2378 1.26986 76.9886 3.09765L1.17149 66.2603C0.468667 66.8217 0.0834599 67.5773 0.0118107 68.5265C-0.0594692 69.4749 0.186133 70.3033 0.749355 71.0058L7.28679 78.8089C7.85001 79.4412 8.58719 79.8279 9.50127 79.9694C10.3452 80.0403 11.1891 79.7935 12.033 79.2314L85 18.3878L157.968 79.2311C158.531 79.7215 159.268 79.9664 160.182 79.9664H160.499C161.412 79.8275 162.147 79.4383 162.714 78.8074L169.252 71.0054C169.814 70.3015 170.06 69.4746 169.987 68.525C169.915 67.5784 169.528 66.8228 168.827 66.2603Z" fill="white"/>
+                        </svg>                                                 
+                    </div>
+                    <div v-if="currentItem.type === 'APT'" class="d-flex center" style="background: #AD45FF; width: 450px; height: 450px; position: relative;">
+                        <svg width="362" height="392" viewBox="0 0 462 392" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M462 97.6211V70.668H338.772V362.66H311.702V37.8984L231 0.140625L150.298 37.8975V362.66H123.228V70.668H0V97.6211H12.1816V362.66H0V391.859H462V362.66H449.818V97.6211H462ZM80.7598 331.215H53.6895V304.262H80.7598V331.215ZM80.7598 272.816H53.6895V245.863H80.7598V272.816ZM80.7598 214.418H53.6895V187.465H80.7598V214.418ZM80.7598 156.02H53.6895V129.066H80.7598V156.02ZM188.139 70.668H215.209V97.6211H188.139V70.668ZM188.139 129.066H215.209V156.02H188.139V129.066ZM188.139 187.465H215.209V214.418H188.139V187.465ZM188.139 245.863H215.209V272.816H188.139V245.863ZM273.861 362.66H246.791V331.215H215.209V362.66H188.139V304.262H273.861V362.66ZM273.861 272.816H246.791V245.863H273.861V272.816ZM273.861 214.418H246.791V187.465H273.861V214.418ZM273.861 156.02H246.791V129.066H273.861V156.02ZM273.861 97.6211H246.791V70.668H273.861V97.6211ZM408.311 331.215H381.24V304.262H408.311V331.215ZM408.311 272.816H381.24V245.863H408.311V272.816ZM408.311 214.418H381.24V187.465H408.311V214.418ZM408.311 156.02H381.24V129.066H408.311V156.02Z" fill="white"/>
+                        </svg>                                                                          
+                    </div>
+                    <div v-if="currentItem.type === 'BIZ'" class="d-flex center" style="background: #FF5A50; width: 450px; height: 450px; position: relative;">
+                        <svg width="362" height="392" viewBox="0 0 133 142">
+                            <path d="M130.631 4.25671e-05L94.2061 2.96054C92.4409 2.96054 91.8007 5.09343 93.1611 6.4318L102.853 15.9612L66.1083 52.8776L51.6569 38.3589C50.8637 37.5704 49.7929 37.1282 48.6771 37.1282C47.5613 37.1282 46.4906 37.5704 45.6974 38.3589L11.8755 72.3573L0.846291 83.5798C0.298107 84.1352 -0.00947571 84.8856 -0.00947571 85.6678C-0.00947571 86.4499 0.298107 87.2004 0.846291 87.7557L11.2023 98.16C11.4764 98.4356 11.8019 98.6542 12.1601 98.8033C12.5183 98.9524 12.9023 99.0292 13.29 99.0292C13.6778 99.0292 14.0617 98.9524 14.42 98.8033C14.7782 98.6542 15.1036 98.4356 15.3777 98.16L48.0699 65.3155L63.1333 80.4491C63.9264 81.2375 64.9972 81.6797 66.113 81.6797C67.2288 81.6797 68.2995 81.2375 69.0927 80.4491L118.218 31.0711L126.625 39.352C127.972 40.6762 130.033 40.0141 130.043 38.2643L132.999 2.36466C132.999 2.05294 132.938 1.74429 132.818 1.45647C132.699 1.16865 132.525 0.907348 132.305 0.687587C132.085 0.467825 131.823 0.293945 131.536 0.17595C131.249 0.0579544 130.941 -0.00182777 130.631 4.25671e-05Z" fill="white"/>
+                            <path d="M100.03 58.7135V137.744C100.03 138.873 100.476 139.955 101.271 140.753C102.065 141.552 103.143 142 104.267 142H116.661C117.785 142 118.862 141.552 119.657 140.753C120.451 139.955 120.898 138.873 120.898 137.744V42.9699L118.271 40.3877L100.03 58.7135Z" fill="white"/>
+                            <path d="M71.7345 86.6964V137.744C71.7345 138.873 72.1809 139.955 72.9754 140.753C73.7699 141.552 74.8475 142 75.9711 142H88.3701C89.4937 142 90.5713 141.552 91.3658 140.753C92.1603 139.955 92.6067 138.873 92.6067 137.744V66.1715L73.7492 85.1263C73.142 85.7281 72.4657 86.2551 71.7345 86.6964Z" fill="white"/>
+                            <path d="M48.0709 74.6652L43.3071 79.4511V137.744C43.3071 138.873 43.7535 139.955 44.548 140.753C45.3425 141.552 46.4201 142 47.5437 142H59.9239C60.4803 142 61.0312 141.89 61.5452 141.676C62.0592 141.462 62.5262 141.149 62.9196 140.753C63.313 140.358 63.6251 139.889 63.838 139.373C64.0509 138.856 64.1605 138.303 64.1605 137.744V88.1104C62.0042 87.724 60.0178 86.6825 58.4693 85.1262L48.0709 74.6652Z" fill="white"/>
+                            <path d="M15.9248 105.263V137.744C15.9248 138.873 16.3711 139.955 17.1656 140.753C17.9602 141.552 19.0377 142 20.1614 142H32.5604C33.1167 142 33.6676 141.89 34.1816 141.676C34.6956 141.462 35.1627 141.149 35.5561 140.753C35.9495 140.358 36.2615 139.889 36.4745 139.373C36.6874 138.856 36.7969 138.303 36.7969 137.744V85.9917L20.039 102.828C18.8959 103.978 17.4799 104.816 15.9248 105.263Z" fill="white"/>
+                        </svg>                                                                                                   
+                    </div>
+                    <div class="d-flex center mt-10">
+                        <div v-if="!currentItem.isInFavorite" @click="addToFavoriteList(currentItem)" class="menu-text s-20 list-ml-10" style="background: #FFA800; border-radius: 10px; padding: 5px 15px;">Добавить в избранное</div>
+                        <div v-else @click="removeFromFavoriteList(currentItem)" class="menu-text s-20 list-ml-10" style="background: #FF5A50; border-radius: 10px; padding: 5px 15px;">Удалить из избранного</div>
+                        <div v-if="currentItem.type === 'VEHICLE'" @click="vehAdStartTestDrive(currentItem)" class="menu-text s-20 list-ml-10" style="background: #00A3FF; border-radius: 10px; padding: 5px 15px;">Тест Драйв</div>
+                    </div>
+                </div>
+                <div class="d-flex column ml-20">
+                    <div class="menu-text f-b s-24" style="color: #00A3FF;">{{ currentItem.adName }}</div>
+                    <div class="d-flex mt-10">
+                        <span class="menu-text f-b s-22" style="background: #00A3FF; border-radius: 10px; padding: 7.5px 15px;">{{ currencyFormatSpace(currentItem.price) }} $</span>
+                        <span v-if="currentItem.bargain" class="menu-text f-b s-22 ml-5" style="background: #88E610; border-radius: 10px; padding: 7.5px 15px;">Торг</span>
+                        <span v-if="currentItem.trade" class="menu-text f-b s-22 ml-5" style="background: #AD45FF; border-radius: 10px; padding: 7.5px 15px;">Обмен</span>
+                    </div>
+                    <div class="d-flex mt-20">
+                        <div class="menu-text f-b s-20" style="color: #00A3FF">{{ currentItem.ownerNumber }}</div>
+                        <svg v-if="currentItem.ownerOnline" width="22" height="22" viewBox="0 0 22 22" class="ml-10" @click="startCallTo(currentItem.ownerNumber)">
+                            <path d="M12.332 0.00219727C11.9758 0.00219727 11.6875 0.290474 11.6875 0.646727C11.6875 1.00298 11.9758 1.29126 12.332 1.29126C16.952 1.29126 20.7109 5.05016 20.7109 9.67015C20.7109 10.0264 20.9992 10.3147 21.3554 10.3147C21.7117 10.3147 22 10.0264 22 9.67015C22 4.33894 17.6632 0.00219727 12.332 0.00219727Z" fill="#AD45FF"/>
+                            <path d="M12.332 2.58032C11.9758 2.58032 11.6875 2.8686 11.6875 3.22485C11.6875 3.58111 11.9758 3.86938 12.332 3.86938C15.5307 3.86938 18.1328 6.47144 18.1328 9.67015C18.1328 10.0264 18.4211 10.3147 18.7773 10.3147C19.1336 10.3147 19.4218 10.0264 19.4218 9.67015C19.4218 5.76082 16.2413 2.58032 12.332 2.58032Z" fill="#AD45FF"/>
+                            <path d="M12.332 5.15845C11.9758 5.15845 11.6875 5.44672 11.6875 5.80298C11.6875 6.15923 11.9758 6.44751 12.332 6.44751C14.1089 6.44751 15.5547 7.89328 15.5547 9.67016C15.5547 10.0264 15.8429 10.3147 16.1992 10.3147C16.5554 10.3147 16.8437 10.0264 16.8437 9.67016C16.8437 7.18266 14.8195 5.15845 12.332 5.15845Z" fill="#AD45FF"/>
+                            <path d="M12.332 7.73657C11.9758 7.73657 11.6875 8.02485 11.6875 8.3811C11.6875 8.73736 11.9758 9.02563 12.332 9.02563C12.6876 9.02563 12.9765 9.31455 12.9765 9.67016C12.9765 10.0264 13.2648 10.3147 13.6211 10.3147C13.9773 10.3147 14.2656 10.0264 14.2656 9.67016C14.2656 8.60394 13.3982 7.73657 12.332 7.73657Z" fill="#AD45FF"/>
+                            <path d="M8.56456 4.21336L4.91893 0.567724C4.16487 -0.186935 2.93812 -0.185689 2.1841 0.567724L1.73091 1.02087L8.11137 7.40138L8.56456 6.94818C8.92962 6.58312 9.13106 6.09719 9.13106 5.58045C9.13106 5.06431 8.92962 4.57842 8.56456 4.21336Z" fill="#AD45FF"/>
+                            <path d="M21.4344 17.1119L17.7888 13.4663C17.058 12.7355 15.7828 12.7368 15.0546 13.4663L14.6009 13.9197L20.9812 20.3L21.4344 19.8468C22.1885 19.0927 22.1885 17.866 21.4344 17.1119Z" fill="#AD45FF"/>
+                            <path d="M13.5977 14.7392C12.8798 15.0798 12.0017 14.9711 11.4083 14.3777L7.65315 10.594C7.05975 10.0006 6.95109 9.12254 7.29161 8.40458L0.869214 1.98218C-0.960821 4.79517 -0.0334713 12.0226 4.91893 16.9744C9.81211 21.8676 17.1176 23.0262 20.001 21.1425L13.5977 14.7392Z" fill="#AD45FF"/>
+                        </svg>
+                        <svg width="28" height="24" viewBox="0 0 28 24" class="ml-10" @click="startSmsTo(currentItem.ownerNumber)">
+                            <path d="M22.2578 0.515625H5.74219C2.57587 0.515625 0 3.09149 0 6.25781V15.1266C0 17.6531 1.65878 19.8536 4.06247 20.558L6.83572 23.3314C6.98975 23.4852 7.19824 23.5717 7.41592 23.5717C7.63339 23.5717 7.8421 23.4852 7.99591 23.3314L10.5399 20.7872H22.2578C25.4241 20.7872 28 18.2113 28 15.045V6.25781C28 3.09149 25.4241 0.515625 22.2578 0.515625ZM7.97113 12.1013C7.97113 11.6482 8.33835 11.2809 8.79144 11.2809H19.2086C19.6617 11.2809 20.0289 11.6482 20.0289 12.1013C20.0289 12.5544 19.6617 12.9216 19.2086 12.9216H8.79144C8.33835 12.9216 7.97113 12.5544 7.97113 12.1013ZM19.2086 10.0219H8.79144C8.33835 10.0219 7.97113 9.65463 7.97113 9.20154C7.97113 8.74866 8.33835 8.38123 8.79144 8.38123H19.2086C19.6617 8.38123 20.0289 8.74866 20.0289 9.20154C20.0289 9.65463 19.6617 10.0219 19.2086 10.0219Z" fill="#88E610"/>
+                        </svg>
+                    </div>
+                    <div class="menu-text s-18 mt-10" style="color: #00A3FF">{{ currentItem.ownerName }}</div>
+
+                    <div v-if="currentItem.type === 'VEHICLE'" class="mt-0">
+                        <div v-for="mod in (currentItem.data.modsInfo || [])" class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            {{ mod[0] }}: <span class="menu-text s-20" style="color: #000;">{{ mod[1] }}</span>
+                        </div>
+                        <div v-if="currentItem.data.color.length === 2" class="d-flex center-align list-mt-5">
+                            <div class="menu-text f-m s-20" style="color: #000;">Цвет:</div>
+                            <div class="ml-10" 
+                                style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                :style="'background: rgb('+currentItem.data.color[0][0]+', '+currentItem.data.color[0][1]+', '+currentItem.data.color[0][2]+');'"></div>
+                            <div class="ml-10" 
+                                style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                :style="'background: rgb('+currentItem.data.color[1][0]+', '+currentItem.data.color[1][1]+', '+currentItem.data.color[1][2]+');'"></div>
+                        </div>
+                        <div v-if="currentItem.data.neon && currentItem.data.neon[0] !== -1" class="d-flex center-align list-mt-5">
+                            <div class="menu-text f-m s-20" style="color: #000;">Неон:</div>
+                            <div class="ml-10" 
+                                style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                :style="'background: rgb('+currentItem.data.neon[0]+', '+currentItem.data.neon[1]+', '+currentItem.data.neon[2]+');'"></div>
+                        </div>
+
+                    </div>
+
+                    <div v-if="currentItem.type === 'HOUSE'" class="mt-0">
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">{{ currentItem.data.street }}</div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Тип: <span class="menu-text s-20" style="color: #000;">Дом</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Класс: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.class }}</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Гаражных мест: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.vehCount }}</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Гос. цена: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.defaultPrice }} $</span>
+                        </div>
+                    </div>
+
+                    <div v-if="currentItem.type === 'APT'" class="mt-0">
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">{{ currentItem.data.street }}</div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Тип: <span class="menu-text s-20" style="color: #000;">Квартира</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Класс: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.class }}</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Гаражных мест: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.vehCount }}</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Мебель: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.objectCount }}</span>
+                        </div>
+                        <div class="menu-text f-m s-20 mt-5" style="color: #00A3FF;">
+                            Гос. цена: <span class="menu-text s-20" style="color: #000;">{{ currentItem.data.defaultPrice }} $</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div v-if="tab === 1" class="main-container mt-20">
+            <div v-if="currentItemForSell === null" class="d-flex column center">
+                <div class="menu-text f-b s-23" style="color: #000000;">Выберите продаваемое имущество:</div>
+                <div v-for="sItem in itemForSellList" @click.capture="currentItemForSell = sItem" class="mt-10">
+                    <fiveVito-sellItem :data="sItem"></fiveVito-sellItem>
+                </div>
+            </div>
+            <div v-else class="d-flex column center">
+                <fiveVito-sellItem :data="currentItemForSell"></fiveVito-sellItem>
+                <div class="menu-text f-b s-24 mt-20" style="color: #00A3FF;">Укажите стоимость</div>
+                <div class="menu-input-block mt-10" style="border: 2px solid #00A3FF; border-radius: 49px; background: none; box-shadow: none; padding: 7.5px 15px; width: 200px;">
+                    <input class="menu-input" v-model.number="inputPrice" style="color: #000000; text-align: center;">
+                </div>
+                <div @click="inputBargain = !inputBargain" class="d-flex center-align mt-10" style="width: 265px;">
+                    <div style="position: relative; width: 20px; height: 20px; border: 2px solid #88E610; border-radius: 50%;">
+                        <div v-if="inputBargain" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #88E610; border-radius: 50%;"></div>
+                    </div>
+                    <div class="menu-text s-17 ml-10" style="color: #000000;">Торг</div>
+                </div>
+                <div @click="inputTrade = !inputTrade" class="d-flex center-align mt-10" style="width: 265px;">
+                    <div style="position: relative; width: 20px; height: 20px; border: 2px solid #88E610; border-radius: 50%;">
+                        <div v-if="inputTrade" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #88E610; border-radius: 50%;"></div>
+                    </div>
+                    <div class="menu-text s-17 ml-10" style="color: #000000;">Обмен</div>
+                </div>
+                <div @click="inputDayCount = 0" class="d-flex center-align mt-20" style="width: 265px;">
+                    <div style="position: relative; width: 20px; height: 20px; border: 2px solid #88E610; border-radius: 50%;">
+                        <div v-if="inputDayCount === 0" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #88E610; border-radius: 50%;"></div>
+                    </div>
+                    <div class="menu-text s-17 ml-10" style="color: #000000;">Разместить на 1 день <span style="color: #88E610;">{{ priceList[0] }}$</span></div>
+                </div>
+                <div @click="inputDayCount = 1" class="d-flex center-align mt-10" style="width: 265px;">
+                    <div style="position: relative; width: 20px; height: 20px; border: 2px solid #88E610; border-radius: 50%;">
+                        <div v-if="inputDayCount === 1" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #88E610; border-radius: 50%;"></div>
+                    </div>
+                    <div class="menu-text s-17 ml-10" style="color: #000000;">Разместить на 2 дня <span style="color: #88E610;">{{ priceList[1] }}$</span></div>
+                </div>
+                <div @click="inputDayCount = 2" class="d-flex center-align mt-10" style="width: 265px;">
+                    <div style="position: relative; width: 20px; height: 20px; border: 2px solid #88E610; border-radius: 50%;">
+                        <div v-if="inputDayCount === 2" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 15px; height: 15px; background: #88E610; border-radius: 50%;"></div>
+                    </div>
+                    <div class="menu-text s-17 ml-10" style="color: #000000;">Разместить на 3 дня <span style="color: #88E610;">{{ priceList[2] }}$</span></div>
+                </div>
+                <div @click="sendAd()" class="menu-text s-17 mt-20" style="background: #88E610; border-radius: 49px; padding: 5px 20px;">Подать объявление</div>
+            </div>
+        </div>
+
+        <div v-if="tab === 2" class="main-container mt-20">
+            <div v-for="ad in myAdList">
+                <div class="mt-20">
+                    <fiveVito-item :data="ad" :my="true" @delete="deleteAd(ad)"></fiveVito-item>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 50px;"></div>
+    </div>
+
+    <script>Vue.component("fivevito-sellitem",{data:function(){return{}},props:{data:{default:null,type:Object}},computed:{},template:`
+                <div>
+                    <div v-if="data.type === 'VEHICLE'" style="background: #00A3FF; border-radius: 20px; padding: 15px; width: 400px;">
+                        <div class="d-flex">
+                            <div>
+                                <svg width="100" height="83" viewBox="0 0 185 83">
+                                    <path d="M178.148 32.3434C174.752 31.1957 151.13 25.9775 151.13 25.9775C151.13 25.9775 107.341 0.807373 102.085 0.807373C96.8301 0.807373 60.7812 0.823566 60.7812 0.823566C51.9734 0.823566 44.6127 7.6078 36.0904 15.4624C32.0739 19.1633 27.6405 23.2363 22.7504 26.8593L4.53793 29.3071C1.90622 30.1553 0 32.6444 0 35.5854V56.6778C0 60.3179 2.91888 63.2689 6.52033 63.2689H19.0353C19.9443 73.8564 28.7548 82.1926 39.4609 82.1926C50.1664 82.1926 58.9774 73.8561 59.8864 63.2692H119.645C120.554 73.8567 129.364 82.1926 140.07 82.1926C150.776 82.1926 159.587 73.8561 160.496 63.2692H170.777C178.924 63.2692 182.905 59.7126 183.905 56.3741C186.432 47.9258 184.614 34.5287 178.148 32.3434ZM39.4609 72.2022C33.6025 72.2022 28.8361 67.3848 28.8361 61.4631C28.8361 55.5415 33.6019 50.7235 39.4609 50.7235C45.3192 50.7235 50.085 55.5409 50.085 61.4631C50.0853 67.3848 45.3192 72.2022 39.4609 72.2022ZM78.8994 25.9781H43.2676C45.8449 23.9199 48.2278 21.7351 50.423 19.7127C56.1924 14.3954 61.1754 9.80292 67.1377 9.80292C67.1377 9.80292 72.5335 9.80047 78.8997 9.79772V25.9781H78.8994ZM87.5759 9.79436C91.9857 9.79283 95.9166 9.79161 97.8887 9.79161C102.799 9.79161 122.717 21.4834 130.192 25.9784H87.5759V9.79436ZM140.07 72.2022C134.212 72.2022 129.446 67.3848 129.446 61.4631C129.446 55.5415 134.212 50.7235 140.07 50.7235C145.928 50.7235 150.695 55.5409 150.695 61.4631C150.695 67.3848 145.928 72.2022 140.07 72.2022Z" fill="white"/>
+                                </svg>                                    
+                            </div>
+                            <div class="ml-20">
+                                <div class="menu-text f-m s-20">{{ data.modelName }}</div>
+                                <div class="menu-text f-m s-15 mt-15">Номер: <span class="menu-text s-14">{{ data.number }}</span></div>
+                                <div class="menu-text f-m s-15">Гос. цена: <span class="menu-text s-14">{{ data.defaultPrice }} $</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="data.type === 'HOUSE'" style="background: #88E610; border-radius: 20px; padding: 15px; width: 400px;">
+                        <div class="d-flex">
+                            <div>
+                                <svg width="77" height="63" viewBox="0 0 77 63">
+                                    <path d="M38.5001 13.2311L11.0384 35.8704C11.0384 35.9023 11.0304 35.9493 11.0143 36.0134C10.9986 36.077 10.9902 36.1231 10.9902 36.1559V59.0806C10.9902 59.9083 11.2928 60.6256 11.8979 61.2297C12.5028 61.8341 13.2191 62.1382 14.047 62.1382H32.3862V43.7979H44.6141V62.1389H62.9532C63.7809 62.1389 64.4982 61.8354 65.1023 61.2297C65.7073 60.6263 66.0109 59.9085 66.0109 59.0806V36.1559C66.0109 36.0288 65.9935 35.9328 65.9628 35.8704L38.5001 13.2311Z" fill="white"/>
+                                    <path d="M76.4688 30.712L66.0099 22.0196V2.53331C66.0099 2.08783 65.8667 1.72148 65.5793 1.43476C65.2943 1.14837 64.9279 1.00518 64.4815 1.00518H55.3117C54.8657 1.00518 54.4995 1.14837 54.2126 1.43476C53.9264 1.72148 53.7834 2.088 53.7834 2.53331V11.8465L42.1301 2.10306C41.1124 1.27517 39.9023 0.861313 38.5011 0.861313C37.1001 0.861313 35.8901 1.27517 34.8714 2.10306L0.530715 30.712C0.212375 30.9663 0.0378992 31.3086 0.00544631 31.7385C-0.0268393 32.1681 0.0844038 32.5433 0.33951 32.8614L3.30058 36.3958C3.55569 36.6822 3.88959 36.8573 4.30361 36.9214C4.68585 36.9535 5.0681 36.8418 5.45034 36.5872L38.5001 9.02859L71.5502 36.587C71.8054 36.8092 72.1392 36.9201 72.5532 36.9201H72.6967C73.1101 36.8572 73.4433 36.6809 73.6998 36.3951L76.6612 32.8613C76.9158 32.5424 77.0274 32.1679 76.9942 31.7378C76.9616 31.3091 76.7865 30.9668 76.4688 30.712Z" fill="white"/>
+                                </svg>                             
+                            </div>
+                            <div class="ml-20">
+                                <div class="menu-text f-m s-20">{{ data.name }}</div>
+                                <div class="menu-text f-m s-15">Гос. цена: <span class="menu-text s-14">{{ data.defaultPrice }} $</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="data.type === 'APT'" style="background: #AD45FF; border-radius: 20px; padding: 15px; width: 400px;">
+                        <div class="d-flex">
+                            <div>
+                                <svg width="77" height="67" viewBox="0 0 77 67">
+                                    <path d="M77 17.0322V12.5205H56.4621V61.3975H51.9503V7.03516L38.5 0.714844L25.0497 7.03501V61.3975H20.5379V12.5205H0V17.0322H2.03027V61.3975H0V66.2852H77V61.3975H74.9697V17.0322H77ZM13.46 56.1338H8.94824V51.6221H13.46V56.1338ZM13.46 46.3584H8.94824V41.8467H13.46V46.3584ZM13.46 36.583H8.94824V32.0713H13.46V36.583ZM13.46 26.8076H8.94824V22.2959H13.46V26.8076ZM31.3564 12.5205H35.8682V17.0322H31.3564V12.5205ZM31.3564 22.2959H35.8682V26.8076H31.3564V22.2959ZM31.3564 32.0713H35.8682V36.583H31.3564V32.0713ZM31.3564 41.8467H35.8682V46.3584H31.3564V41.8467ZM45.6436 61.3975H41.1318V56.1338H35.8682V61.3975H31.3564V51.6221H45.6436V61.3975ZM45.6436 46.3584H41.1318V41.8467H45.6436V46.3584ZM45.6436 36.583H41.1318V32.0713H45.6436V36.583ZM45.6436 26.8076H41.1318V22.2959H45.6436V26.8076ZM45.6436 17.0322H41.1318V12.5205H45.6436V17.0322ZM68.0518 56.1338H63.54V51.6221H68.0518V56.1338ZM68.0518 46.3584H63.54V41.8467H68.0518V46.3584ZM68.0518 36.583H63.54V32.0713H68.0518V36.583ZM68.0518 26.8076H63.54V22.2959H68.0518V26.8076Z" fill="white"/>
+                                </svg>                     
+                            </div>
+                            <div class="ml-20">
+                                <div class="menu-text f-m s-20">{{ data.name }}</div>
+                                <div class="menu-text f-m s-15">Гос. цена: <span class="menu-text s-14">{{ data.defaultPrice }} $</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-if="data.type === 'BIZ'" style="background: #FF5A50; border-radius: 20px; padding: 15px; width: 400px;">
+                        <div class="d-flex">
+                            <div>
+                                <svg width="77" height="77" viewBox="0 0 133 142">
+                                    <path d="M130.631 4.25671e-05L94.2061 2.96054C92.4408 2.96054 91.8007 5.09343 93.1611 6.4318L102.853 15.9612L66.1082 52.8776L51.6568 38.3589C50.8636 37.5704 49.7929 37.1282 48.6771 37.1282C47.5613 37.1282 46.4906 37.5704 45.6974 38.3589L11.8754 72.3573L0.846246 83.5798C0.298061 84.1352 -0.00952148 84.8856 -0.00952148 85.6678C-0.00952148 86.4499 0.298061 87.2004 0.846246 87.7557L11.2023 98.16C11.4764 98.4356 11.8018 98.6542 12.1601 98.8033C12.5183 98.9524 12.9022 99.0292 13.29 99.0292C13.6777 99.0292 14.0617 98.9524 14.4199 98.8033C14.7781 98.6542 15.1036 98.4356 15.3777 98.16L48.0699 65.3155L63.1332 80.4491C63.9264 81.2375 64.9971 81.6797 66.1129 81.6797C67.2287 81.6797 68.2995 81.2375 69.0926 80.4491L118.218 31.0711L126.625 39.352C127.972 40.6762 130.033 40.0141 130.043 38.2643L132.999 2.36466C132.999 2.05294 132.938 1.74429 132.818 1.45647C132.699 1.16865 132.525 0.907348 132.305 0.687587C132.085 0.467825 131.823 0.293945 131.536 0.17595C131.249 0.0579544 130.941 -0.00182777 130.631 4.25671e-05Z" fill="white"/>
+                                    <path d="M100.03 58.7135V137.744C100.03 138.873 100.476 139.955 101.271 140.753C102.065 141.552 103.143 142 104.267 142H116.661C117.785 142 118.862 141.552 119.657 140.753C120.451 139.955 120.897 138.873 120.897 137.744V42.9699L118.271 40.3877L100.03 58.7135Z" fill="white"/>
+                                    <path d="M71.7345 86.6964V137.744C71.7345 138.873 72.1808 139.955 72.9754 140.753C73.7699 141.552 74.8475 142 75.9711 142H88.3701C89.4937 142 90.5713 141.552 91.3658 140.753C92.1603 139.955 92.6067 138.873 92.6067 137.744V66.1715L73.7492 85.1263C73.142 85.7281 72.4657 86.2551 71.7345 86.6964Z" fill="white"/>
+                                    <path d="M48.0709 74.6652L43.3071 79.4511V137.744C43.3071 138.873 43.7535 139.955 44.548 140.753C45.3425 141.552 46.4201 142 47.5437 142H59.9239C60.4802 142 61.0312 141.89 61.5452 141.676C62.0592 141.462 62.5262 141.149 62.9196 140.753C63.313 140.358 63.6251 139.889 63.838 139.373C64.0509 138.856 64.1605 138.303 64.1605 137.744V88.1104C62.0042 87.724 60.0178 86.6825 58.4693 85.1262L48.0709 74.6652Z" fill="white"/>
+                                    <path d="M15.9248 105.263V137.744C15.9248 138.873 16.3712 139.955 17.1657 140.753C17.9602 141.552 19.0378 142 20.1614 142H32.5604C33.1167 142 33.6677 141.89 34.1817 141.676C34.6957 141.462 35.1627 141.149 35.5561 140.753C35.9495 140.358 36.2616 139.889 36.4745 139.373C36.6874 138.856 36.797 138.303 36.797 137.744V85.9917L20.039 102.828C18.8959 103.978 17.4799 104.816 15.9248 105.263Z" fill="white"/>
+                                </svg>    
+                            </div>
+                            <div class="ml-20">
+                                <div class="menu-text f-m s-20">{{ data.name }}</div>
+                                <div class="menu-text f-m s-15">Гос. цена: <span class="menu-text s-14">{{ data.defaultPrice }} $</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,created(){},methods:{}}),Vue.component("fivevito-item",{data:function(){return{}},props:{data:{default:null,type:Object},my:{default:!1,type:Boolean}},computed:{},template:`
+                <div class="d-flex" style="height: 234px;">
+                    <div v-if="data.type === 'VEHICLE'" class="d-flex center" style="background: #00A3FF; width: 234px; height: 234px; position: relative;">
+                        <img :src="'https://files.gta5rp.com/Avito/' + data.data.model + '.png'" loading="lazy" decoding="async" style="width: 234px; height: 234px; object-fit: contain;" @error="$event.target.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22234%22 height=%22234%22%3E%3Crect fill=%22%2300A3FF%22 width=%22100%25%22 height=%22100%25%22/%3E%3C/svg%3E'" @click="openThisAd">
+                        <div v-if="my" style="position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); background: #FF5A50; border-radius: 49px; padding: 10px 25px;" @click="deleteAd">
+                            <div class="menu-text s-20">Удалить</div>
+                        </div>                               
+                    </div>
+                    <div v-if="data.type === 'HOUSE'" class="d-flex center" style="background: #88E610; width: 234px; height: 234px; position: relative;">
+                        <svg width="170" height="136" viewBox="0 0 170 136" @click="openThisAd">
+                            <path d="M85 27.666L24.3703 77.6488C24.3703 77.7194 24.3526 77.8232 24.3172 77.9646C24.2824 78.105 24.264 78.2069 24.264 78.2793V128.892C24.264 130.72 24.9321 132.303 26.2679 133.637C27.6034 134.971 29.1849 135.643 31.0127 135.643H71.5019V95.1512H98.4985V135.644H138.987C140.815 135.644 142.398 134.974 143.732 133.637C145.068 132.305 145.738 130.72 145.738 128.892V78.2793C145.738 77.9986 145.7 77.7866 145.632 77.6488L85 27.666Z" fill="white"/>
+                            <path d="M168.827 66.2603L145.736 47.0693V4.04756C145.736 3.06404 145.42 2.25522 144.785 1.62219C144.156 0.989906 143.347 0.673761 142.361 0.673761H122.117C121.132 0.673761 120.323 0.989906 119.69 1.62219C119.058 2.25522 118.742 3.06441 118.742 4.04756V24.6091L93.0144 3.09765C90.7674 1.26986 88.0957 0.35614 85.0022 0.35614C81.9091 0.35614 79.2378 1.26986 76.9886 3.09765L1.17149 66.2603C0.468667 66.8217 0.0834599 67.5773 0.0118107 68.5265C-0.0594692 69.4749 0.186133 70.3033 0.749355 71.0058L7.28679 78.8089C7.85001 79.4412 8.58719 79.8279 9.50127 79.9694C10.3452 80.0403 11.1891 79.7935 12.033 79.2314L85 18.3878L157.968 79.2311C158.531 79.7215 159.268 79.9664 160.182 79.9664H160.499C161.412 79.8275 162.147 79.4383 162.714 78.8074L169.252 71.0054C169.814 70.3015 170.06 69.4746 169.987 68.525C169.915 67.5784 169.528 66.8228 168.827 66.2603Z" fill="white"/>
+                        </svg>
+                        <div v-if="my" style="position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); background: #FF5A50; border-radius: 49px; padding: 10px 25px;" @click="deleteAd">
+                            <div class="menu-text s-20">Удалить</div>
+                        </div>                               
+                    </div>
+                    <div v-if="data.type === 'APT'" class="d-flex center" style="background: #AD45FF; width: 234px; height: 234px; position: relative;">
+                        <svg width="191" height="163" viewBox="0 0 191 163" @click="openThisAd">
+                            <path d="M191 40.6514V29.46H140.055V150.7H128.864V15.8534L95.5 0.175781L62.1362 15.8531V150.7H50.9448V29.46H0V40.6514H5.03613V150.7H0V162.824H191V150.7H185.964V40.6514H191ZM33.3877 137.644H22.1963V126.452H33.3877V137.644ZM33.3877 113.396H22.1963V102.204H33.3877V113.396ZM33.3877 89.1475H22.1963V77.9561H33.3877V89.1475ZM33.3877 64.8994H22.1963V53.708H33.3877V64.8994ZM77.7803 29.46H88.9717V40.6514H77.7803V29.46ZM77.7803 53.708H88.9717V64.8994H77.7803V53.708ZM77.7803 77.9561H88.9717V89.1475H77.7803V77.9561ZM77.7803 102.204H88.9717V113.396H77.7803V102.204ZM113.22 150.7H102.028V137.644H88.9717V150.7H77.7803V126.452H113.22V150.7ZM113.22 113.396H102.028V102.204H113.22V113.396ZM113.22 89.1475H102.028V77.9561H113.22V89.1475ZM113.22 64.8994H102.028V53.708H113.22V64.8994ZM113.22 40.6514H102.028V29.46H113.22V40.6514ZM168.804 137.644H157.612V126.452H168.804V137.644ZM168.804 113.396H157.612V102.204H168.804V113.396ZM168.804 89.1475H157.612V77.9561H168.804V89.1475ZM168.804 64.8994H157.612V53.708H168.804V64.8994Z" fill="white"/>
+                        </svg>
+                        <div v-if="my" style="position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); background: #FF5A50; border-radius: 49px; padding: 10px 25px;" @click="deleteAd">
+                            <div class="menu-text s-20">Удалить</div>
+                        </div>                               
+                    </div>
+                    <div v-if="data.type === 'BIZ'" class="d-flex center" style="background: #FF5A50; width: 234px; height: 234px; position: relative;">
+                        <svg width="133" height="142" viewBox="0 0 133 142" @click="openThisAd">
+                            <path d="M130.631 4.25671e-05L94.2061 2.96054C92.4408 2.96054 91.8007 5.09343 93.1611 6.4318L102.853 15.9612L66.1082 52.8776L51.6568 38.3589C50.8636 37.5704 49.7929 37.1282 48.6771 37.1282C47.5613 37.1282 46.4906 37.5704 45.6974 38.3589L11.8754 72.3573L0.846246 83.5798C0.298061 84.1352 -0.00952148 84.8856 -0.00952148 85.6678C-0.00952148 86.4499 0.298061 87.2004 0.846246 87.7557L11.2023 98.16C11.4764 98.4356 11.8018 98.6542 12.1601 98.8033C12.5183 98.9524 12.9022 99.0292 13.29 99.0292C13.6777 99.0292 14.0617 98.9524 14.4199 98.8033C14.7781 98.6542 15.1036 98.4356 15.3777 98.16L48.0699 65.3155L63.1332 80.4491C63.9264 81.2375 64.9971 81.6797 66.1129 81.6797C67.2287 81.6797 68.2995 81.2375 69.0926 80.4491L118.218 31.0711L126.625 39.352C127.972 40.6762 130.033 40.0141 130.043 38.2643L132.999 2.36466C132.999 2.05294 132.938 1.74429 132.818 1.45647C132.699 1.16865 132.525 0.907348 132.305 0.687587C132.085 0.467825 131.823 0.293945 131.536 0.17595C131.249 0.0579544 130.941 -0.00182777 130.631 4.25671e-05Z" fill="white"/>
+                            <path d="M100.03 58.7135V137.744C100.03 138.873 100.476 139.955 101.271 140.753C102.065 141.552 103.143 142 104.267 142H116.661C117.785 142 118.862 141.552 119.657 140.753C120.451 139.955 120.897 138.873 120.897 137.744V42.9699L118.271 40.3877L100.03 58.7135Z" fill="white"/>
+                            <path d="M71.7345 86.6964V137.744C71.7345 138.873 72.1808 139.955 72.9754 140.753C73.7699 141.552 74.8475 142 75.9711 142H88.3701C89.4937 142 90.5713 141.552 91.3658 140.753C92.1603 139.955 92.6067 138.873 92.6067 137.744V66.1715L73.7492 85.1263C73.142 85.7281 72.4657 86.2551 71.7345 86.6964Z" fill="white"/>
+                            <path d="M48.0709 74.6652L43.3071 79.4511V137.744C43.3071 138.873 43.7535 139.955 44.548 140.753C45.3425 141.552 46.4201 142 47.5437 142H59.9239C60.4802 142 61.0312 141.89 61.5452 141.676C62.0592 141.462 62.5262 141.149 62.9196 140.753C63.313 140.358 63.6251 139.889 63.838 139.373C64.0509 138.856 64.1605 138.303 64.1605 137.744V88.1104C62.0042 87.724 60.0178 86.6825 58.4693 85.1262L48.0709 74.6652Z" fill="white"/>
+                            <path d="M15.9248 105.263V137.744C15.9248 138.873 16.3712 139.955 17.1657 140.753C17.9602 141.552 19.0378 142 20.1614 142H32.5604C33.1167 142 33.6677 141.89 34.1817 141.676C34.6957 141.462 35.1627 141.149 35.5561 140.753C35.9495 140.358 36.2616 139.889 36.4745 139.373C36.6874 138.856 36.797 138.303 36.797 137.744V85.9917L20.039 102.828C18.8959 103.978 17.4799 104.816 15.9248 105.263Z" fill="white"/>
+                        </svg>
+                        <div v-if="my" style="position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); background: #FF5A50; border-radius: 49px; padding: 10px 25px;" @click="deleteAd">
+                            <div class="menu-text s-20">Удалить</div>
+                        </div>                               
+                    </div>
+                    <div class="d-flex column flex-1 ml-20">
+                        <div @click="openThisAd" class="menu-text f-b s-24" style="color: #00A3FF;">{{ data.adName }}</div>
+                        <div class="d-flex center-align mt-10">
+                            <span class="menu-text f-b s-22" style="background: #00A3FF; border-radius: 10px; padding: 7.5px 15px;">{{ currencyFormatSpace(data.price) }} $</span>
+                            <span v-if="data.bargain" class="menu-text f-b s-22 ml-5" style="background: #88E610; border-radius: 10px; padding: 7.5px 15px;">Торг</span>
+                            <span v-if="data.trade" class="menu-text f-b s-22 ml-5" style="background: #AD45FF; border-radius: 10px; padding: 7.5px 15px;">Обмен</span>
+                            <svg v-if="data.isInFavorite" class="ml-10" width="55" height="55" viewBox="0 0 145.76 139.16">
+                                <g>
+                                    <g>
+                                        <path fill="#ffc200" d="M77.71,3,96.06,40.19a5.38,5.38,0,0,0,4,2.94l41,6a5.38,5.38,0,0,1,3,9.18L114.44,87.22A5.37,5.37,0,0,0,112.89,92l7,40.87a5.39,5.39,0,0,1-7.81,5.68l-36.7-19.3a5.35,5.35,0,0,0-5,0l-36.71,19.3a5.39,5.39,0,0,1-7.81-5.68l7-40.87a5.39,5.39,0,0,0-1.54-4.76L1.63,58.27a5.38,5.38,0,0,1,3-9.18l41-6a5.38,5.38,0,0,0,4.05-2.94L68.06,3A5.38,5.38,0,0,1,77.71,3Z"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <div v-if="data.type === 'VEHICLE'" class="mt-10">
+                            <div v-if="data.data.modsInfo && data.data.modsInfo.length > 0" class="list-mt-5">
+                                <div class="menu-text f-m s-20" style="color: #000;">
+                                    {{ data.data.modsInfo[0][0] }}: <span class="menu-text s-20" style="color: #000;">{{ data.data.modsInfo[0][1] }}</span>
+                                    <span v-if="data.data.modsInfo.length > 1" class="menu-text s-20" style="color: #000;">( +{{ data.data.modsInfo.length - 1 }} других улучшений )</span>
+                                </div>    
+                            </div>
+                            <div v-if="data.data.color.length === 2" class="d-flex center-align list-mt-5">
+                                <div class="menu-text f-m s-20" style="color: #000;">Цвет:</div>
+                                <div class="ml-10" 
+                                    style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                    :style="'background: rgb('+data.data.color[0][0]+', '+data.data.color[0][1]+', '+data.data.color[0][2]+');'"></div>
+                                <div class="ml-10" 
+                                    style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                    :style="'background: rgb('+data.data.color[1][0]+', '+data.data.color[1][1]+', '+data.data.color[1][2]+');'"></div>
+                            </div>
+                            <div v-if="data.data.neon && data.data.neon[0] !== -1" class="d-flex center-align list-mt-5">
+                                <div class="menu-text f-m s-20" style="color: #000;">Неон:</div>
+                                <div class="ml-10" 
+                                    style="height: 20px; width: 20px; border-radius: 5px; border: 1px solid #000;"
+                                    :style="'background: rgb('+data.data.neon[0]+', '+data.data.neon[1]+', '+data.data.neon[2]+');'"></div>
+                            </div>
+                        </div>
+                        <div v-if="data.type === 'HOUSE'" class="mt-10">
+                            <div class="menu-text f-m s-20" style="color: #000;">{{ data.data.street }}</div>
+                            <div class="menu-text f-m s-20" style="color: #000;">
+                                Гаражных мест: <span class="menu-text s-20" style="color: #000;">{{ data.data.vehCount }}</span>
+                            </div>
+                        </div>
+                        <div v-if="data.type === 'APT'" class="mt-10">
+                            <div class="menu-text f-m s-20" style="color: #000;">{{ data.data.street }}</div>
+                            <div class="menu-text f-m s-20" style="color: #000;">
+                                Гаражных мест: <span class="menu-text s-20" style="color: #000;">{{ data.data.vehCount }}</span>
+                            </div>
+                        </div>
+                        <div v-if="data.type === 'BIZ'" class="mt-10">
+                            <div class="menu-text f-m s-20" style="color: #000;">{{ data.data.street }}</div>
+                        </div>
+                        <div class="mt-auto">
+                            <div class="d-flex">
+                                <div class="menu-text f-b s-20" style="color: #00A3FF">{{ data.ownerNumber }}</div>
+                                <svg v-if="data.ownerOnline" width="22" height="22" viewBox="0 0 22 22" class="ml-10" @click="startCallTo(data.ownerNumber)">
+                                    <path d="M12.332 0.00219727C11.9758 0.00219727 11.6875 0.290474 11.6875 0.646727C11.6875 1.00298 11.9758 1.29126 12.332 1.29126C16.952 1.29126 20.7109 5.05016 20.7109 9.67015C20.7109 10.0264 20.9992 10.3147 21.3554 10.3147C21.7117 10.3147 22 10.0264 22 9.67015C22 4.33894 17.6632 0.00219727 12.332 0.00219727Z" fill="#AD45FF"/>
+                                    <path d="M12.332 2.58032C11.9758 2.58032 11.6875 2.8686 11.6875 3.22485C11.6875 3.58111 11.9758 3.86938 12.332 3.86938C15.5307 3.86938 18.1328 6.47144 18.1328 9.67015C18.1328 10.0264 18.4211 10.3147 18.7773 10.3147C19.1336 10.3147 19.4218 10.0264 19.4218 9.67015C19.4218 5.76082 16.2413 2.58032 12.332 2.58032Z" fill="#AD45FF"/>
+                                    <path d="M12.332 5.15845C11.9758 5.15845 11.6875 5.44672 11.6875 5.80298C11.6875 6.15923 11.9758 6.44751 12.332 6.44751C14.1089 6.44751 15.5547 7.89328 15.5547 9.67016C15.5547 10.0264 15.8429 10.3147 16.1992 10.3147C16.5554 10.3147 16.8437 10.0264 16.8437 9.67016C16.8437 7.18266 14.8195 5.15845 12.332 5.15845Z" fill="#AD45FF"/>
+                                    <path d="M12.332 7.73657C11.9758 7.73657 11.6875 8.02485 11.6875 8.3811C11.6875 8.73736 11.9758 9.02563 12.332 9.02563C12.6876 9.02563 12.9765 9.31455 12.9765 9.67016C12.9765 10.0264 13.2648 10.3147 13.6211 10.3147C13.9773 10.3147 14.2656 10.0264 14.2656 9.67016C14.2656 8.60394 13.3982 7.73657 12.332 7.73657Z" fill="#AD45FF"/>
+                                    <path d="M8.56456 4.21336L4.91893 0.567724C4.16487 -0.186935 2.93812 -0.185689 2.1841 0.567724L1.73091 1.02087L8.11137 7.40138L8.56456 6.94818C8.92962 6.58312 9.13106 6.09719 9.13106 5.58045C9.13106 5.06431 8.92962 4.57842 8.56456 4.21336Z" fill="#AD45FF"/>
+                                    <path d="M21.4344 17.1119L17.7888 13.4663C17.058 12.7355 15.7828 12.7368 15.0546 13.4663L14.6009 13.9197L20.9812 20.3L21.4344 19.8468C22.1885 19.0927 22.1885 17.866 21.4344 17.1119Z" fill="#AD45FF"/>
+                                    <path d="M13.5977 14.7392C12.8798 15.0798 12.0017 14.9711 11.4083 14.3777L7.65315 10.594C7.05975 10.0006 6.95109 9.12254 7.29161 8.40458L0.869214 1.98218C-0.960821 4.79517 -0.0334713 12.0226 4.91893 16.9744C9.81211 21.8676 17.1176 23.0262 20.001 21.1425L13.5977 14.7392Z" fill="#AD45FF"/>
+                                </svg>
+                                <svg width="28" height="24" viewBox="0 0 28 24" class="ml-10" @click="startSmsTo(data.ownerNumber)">
+                                    <path d="M22.2578 0.515625H5.74219C2.57587 0.515625 0 3.09149 0 6.25781V15.1266C0 17.6531 1.65878 19.8536 4.06247 20.558L6.83572 23.3314C6.98975 23.4852 7.19824 23.5717 7.41592 23.5717C7.63339 23.5717 7.8421 23.4852 7.99591 23.3314L10.5399 20.7872H22.2578C25.4241 20.7872 28 18.2113 28 15.045V6.25781C28 3.09149 25.4241 0.515625 22.2578 0.515625ZM7.97113 12.1013C7.97113 11.6482 8.33835 11.2809 8.79144 11.2809H19.2086C19.6617 11.2809 20.0289 11.6482 20.0289 12.1013C20.0289 12.5544 19.6617 12.9216 19.2086 12.9216H8.79144C8.33835 12.9216 7.97113 12.5544 7.97113 12.1013ZM19.2086 10.0219H8.79144C8.33835 10.0219 7.97113 9.65463 7.97113 9.20154C7.97113 8.74866 8.33835 8.38123 8.79144 8.38123H19.2086C19.6617 8.38123 20.0289 8.74866 20.0289 9.20154C20.0289 9.65463 19.6617 10.0219 19.2086 10.0219Z" fill="#88E610"/>
+                                </svg>
+                            </div>
+                            <div class="menu-text s-18" style="color: #00A3FF">{{ data.ownerName }}</div>
+                        </div>
+                    </div>
+                </div>
+            `,created(){},methods:{startCallTo(a){vueApp.startCallTo(a)},startSmsTo(a){vueApp.startSmsTo(a)},openThisAd(){this.$emit("open")},deleteAd(){this.$emit("delete")},currencyFormatSpace(a){return vueApp.currencyFormatSpace(a)}}});const vueApp=new Vue({el:"#vueApp",data:{priceList:[500,900,1300],categoryList:[{name:"\u0410\u0432\u0442\u043E\u043C\u043E\u0431\u0438\u043B\u0438",code:"VEHICLE",color:"blue",sortParam:[{type:"select",value:0,list:["\u0412\u0441\u0435","\u042D\u043A\u043E\u043D\u043E\u043C","\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442","\u041A\u043E\u043C\u0444\u043E\u0440\u0442","\u0411\u0438\u0437\u043D\u0435\u0441","\u042D\u043B\u0438\u0442\u043D\u044B\u0439"]}]},{name:"\u0414\u043E\u043C\u0430",code:"HOUSE",color:"green",sortParam:[{type:"select",value:0,list:["\u0412\u0441\u0435","\u042D\u043A\u043E\u043D\u043E\u043C","\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442","\u041A\u043E\u043C\u0444\u043E\u0440\u0442","\u041F\u0440\u0435\u0441\u0442\u0438\u0436","\u042D\u043B\u0438\u0442\u043D\u043E\u0435 \u0436\u0438\u043B\u044C\u0451"]}]},{name:"\u041A\u0432\u0430\u0440\u0442\u0438\u0440\u044B",code:"APT",color:"purple",sortParam:[{type:"select",value:0,list:["\u0412\u0441\u0435","\u042D\u043A\u043E\u043D\u043E\u043C","\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442","\u041A\u043E\u043C\u0444\u043E\u0440\u0442","\u041A\u043E\u043C\u0444\u043E\u0440\u0442+","\u0411\u0438\u0437\u043D\u0435\u0441","\u041F\u0440\u0435\u043C\u0438\u0443\u043C","\u042D\u043B\u0438\u0442\u043D\u044B\u0439","\u041B\u044E\u043A\u0441","\u041F\u043B\u0430\u0442\u0438\u043D\u0443\u043C"]}]},{name:"\u0411\u0438\u0437\u043D\u0435\u0441\u044B",code:"BIZ",color:"red",sortParam:[]}],currentCategory:null,prevStartFrom:0,startFrom:0,hasNext:!1,itemList:[],lastItemList:[],favoriteItemList:[],searchInput:"",searchMod:!1,currentItem:null,tab:0,itemForSellList:[],currentItemForSell:null,inputPrice:0,inputBargain:!1,inputTrade:!1,inputDayCount:0,myAdList:[],blockRequest:!1},computed:{},methods:{async onOpen(){if(this._opening)return;this._opening=!0;try{this.openTab(0);const a=await mainBrowser.getAsync("server_5vito_getLast");const rows=Array.isArray(a)?a.slice(0,12):[];let b=[];for(const c of rows){try{const item=await this.convertClientToItem(c);if(item)b.push(item)}catch(e){}}this.lastItemList=b}catch(a){notifyError(a)}this._opening=!1},async openTab(a){if(!this.blockRequest){this.blockRequest=!0;try{if(0===a)this.updateFavoriteList();else if(1===a){const a=await mainBrowser.getAsync("server_5vito_sellList");this.itemForSellList=[];const sellRows=Array.isArray(a)?a.slice(0,50):[];for(const b of sellRows)"V"===b[0]?this.itemForSellList.push({type:"VEHICLE",id:b[1],model:b[2],modelName:b[3],defaultPrice:b[4],number:b[5]}):"H"===b[0]?this.itemForSellList.push({type:"HOUSE",id:b[1],name:b[2],defaultPrice:b[3]}):"A"===b[0]?this.itemForSellList.push({type:"APT",id:b[1],name:b[2],defaultPrice:b[3]}):"B"===b[0]&&this.itemForSellList.push({type:"BIZ",id:b[1],name:b[2],defaultPrice:b[3]});this.currentItemForSell=null}else if(2===a){const a=await mainBrowser.getAsync("server_5vito_myAd");let b=[];const rows=Array.isArray(a)?a.slice(0,20):[];for(const c of rows){try{const item=await this.convertClientToItem(c);if(item)b.push(item)}catch(e){}}this.myAdList=b}this.tab=a,this.currentCategory=null}catch(a){notifyError(a)}this.blockRequest=!1}},async updateFavoriteList(){try{const a=await (window.mainBrowser&&mainBrowser.callClientAsync?mainBrowser.callClientAsync("__client_5vito_fList_get"):rpc.callClient("__client_5vito_fList_get"));this.favoriteItemList=Array.isArray(a)?a.slice(0,50):[]}catch(a){this.favoriteItemList=[]}},async addToFavoriteList(a){a.isInFavorite=!0,await rpc.callClient("__client_5vito_fList_add",a),await this.updateFavoriteList()},async removeFromFavoriteList(a){a.isInFavorite=!1,await rpc.callClient("__client_5vito_fList_delete",a),await this.updateFavoriteList()},async openCategory(a,b){if(!this.blockRequest){this.blockRequest=!0;try{let c=(a.sortParam||[]).map(a=>a.value);for(const a of b)c[a[0]]=a[1];const d=await mainBrowser.getAsync("server_5vito_get",[a.code,0,c]);for(const c of b)a.sortParam[c[0]].value=c[1];this.startFrom=0,this.prevStartFrom=0,this.currentCategory=a,this.tab=0,this.searchMod=!1,this.currentItem=null,this.hasNext=d[0];let e=[];const rows=Array.isArray(d[1])?d[1].slice(0,20):[];for(const a of rows){try{const item=await this.convertClientToItem(a);if(item)e.push(item)}catch(err){}}this.itemList=e}catch(a){notifyError(a)}this.blockRequest=!1}},async getItemList(a){if(!this.blockRequest){this.blockRequest=!0;try{const b=await mainBrowser.getAsync("server_5vito_get",[this.currentCategory.code,a,this.currentCategory.sortParam.map(a=>a.value)]);this.prevStartFrom=this.startFrom,this.startFrom=a,this.searchMod=!1,this.hasNext=b[0];let c=[];const rows=Array.isArray(b[1])?b[1].slice(0,20):[];for(const a of rows){try{const item=await this.convertClientToItem(a);if(item)c.push(item)}catch(err){}}this.itemList=c,window.scrollTo({top:0,behavior:"smooth"})}catch(a){notifyError(a)}this.blockRequest=!1}},async startSearch(){if(!this.blockRequest){if(3>this.searchInput.length||20<this.searchInput.length)return notifyError("\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u044F \u043F\u043E\u0438\u0441\u043A\u0430");if(null==this.currentCategory)return notifyError("\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u043A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u044E \u0434\u043B\u044F \u043F\u043E\u0438\u0441\u043A\u0430");this.blockRequest=!0;try{this.prevStartFrom=0,this.startFrom=0,this.searchMod=!0;const a=await mainBrowser.getAsync("server_5vito_getSearch",[this.currentCategory.code,this.searchInput]);let b=[];const rows=Array.isArray(a)?a.slice(0,20):[];for(const c of rows){try{const item=await this.convertClientToItem(c);if(item)b.push(item)}catch(e){}}this.itemList=b,window.scrollTo({top:0,behavior:"smooth"})}catch(a){notifyError(a)}this.blockRequest=!1}},async sendAd(){if(!this.blockRequest){if(0>=this.inputPrice)return notifyError("\u0426\u0435\u043D\u0430 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u043C\u0435\u043D\u044C\u0448\u0435 0");this.blockRequest=!0;try{await mainBrowser.getAsync("server_5vito_createAd",[this.currentItemForSell.type,this.currentItemForSell.id,this.inputPrice,this.inputBargain,this.inputTrade,this.inputDayCount]),setTimeout(()=>this.openTab(2),100)}catch(a){notifyError(`${a}`)}this.blockRequest=!1}},async deleteAd(a){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_5vito_deleteAd",[a.type,a.id]),this.myAdList=this.myAdList.filter(b=>b!=a)}catch(a){notifyError(a)}this.blockRequest=!1}},async convertClientToItem(a){if(!a||!Array.isArray(a))return null;const b=""+a[1]+a[0];let raw=a[9];if(typeof raw==="string"){try{raw=JSON.parse(raw)}catch(e){raw={}}}if(!raw||"object"!=typeof raw)raw={};const c={uId:b,id:a[0],type:a[1],adName:a[2],price:a[3],bargain:a[4],trade:a[5],ownerName:a[6],ownerNumber:a[7],ownerOnline:a[8],isInFavorite:null!=this.favoriteItemList.find(a=>a.uId===b),data:Object.assign({},raw)};if("VEHICLE"===c.type){c.data.modsInfo=[];const modMap={11:{name:"Двигатель",data:["1","2","3","4"]},12:{name:"Тормоза",data:["Уличные","Спортивные","Гоночные"]},13:{name:"Трансмиссия",data:["Уличная","Спортивная","Гоночная"]},15:{name:"Подвеска",data:["Полу-спортивная","Спортивная","Гоночная","Раллийная"]},18:{name:"Турбо",data:["Установлен"]},22:{name:"Ксеноновые фары",data:["Белый","Синий","Голубой","Бирюзовый","Зеленый","Светло-жёлтый","Жёлтый","Оранжевый","Красный","Светло-розовый","Розовый","Фиолетовый","Светло-фиолетовый"]},55:{name:"Тонировка",data:["Лимузин","Тёмные дымные стёкла","Дымовые"]}},nameMap={0:"Спойлер",1:"Бампер",2:"Задний бампер",3:"Боковая юбка",4:"Выхлоп",5:"Рама",6:"Решетка",7:"Капот",10:"Крыша",14:"Гудок",23:"Колеса",48:"Принты"};const mods=Array.isArray(c.data.mods)?c.data.mods.slice(0,32):[];for(const d of mods){if(!d||d.length<2)continue;const e=modMap[d[0]+""];if(e&&e.data[parseInt(d[1])]){c.data.modsInfo.push([e.name,e.data[parseInt(d[1])]]);continue}const f=nameMap[d[0]+""];if(f)c.data.modsInfo.push([f,parseInt(d[1])])}}else if("HOUSE"===c.type||"APT"===c.type||"BIZ"===c.type){c.data.street=c.data.street||c.data.className||c.data.typeName||""}return c},async vehAdStartTestDrive(a){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_5vito_taskVehTestDrive"),rpc.triggerClient("__client_5vito_startTestDrive",a.data),mp.trigger("__client_menu_playerMenu_endDonate")}catch(a){mp.trigger("clientFunc_setWaypoint",-157.9,-1168.25),notifyError(`Вы должны находиться возле Platinum автосалона для тест-драйва данного автомобиля. Точка отмечена у Вас в GPS. Чтобы не потерять данное объявление для тест-драйва, добавьте его в Избранное.`)}this.blockRequest=!1}},startCallTo(a){mp.trigger("client_smartphone_startCallTo",a),mp.trigger("__client_menu_playerMenu_endDonate")},startSmsTo(a){mp.trigger("client_smartphone_startSmsTo",a),mp.trigger("__client_menu_playerMenu_endDonate")},currencyFormatSpace(a){return a.toString().split("").reverse().reduce(function(a,b,c){return"-"==b?a:b+(c&&!(c%3)?" ":"")+a},"")}}});$(()=>{vueApp.onOpen()});</script>
+    
+    <script src="./browser-page.js"></script>
+</body>
+</html>

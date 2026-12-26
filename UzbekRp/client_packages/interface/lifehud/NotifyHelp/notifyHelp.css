@@ -1,0 +1,35 @@
+#notifyHelpBlock {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: 16%;
+    transform: translateX(-50%);
+    z-index: 2147483000;
+    pointer-events: none;
+}
+
+#notifyHelpBlock:not(.notify-help-visible) {
+    display: none !important;
+}
+
+#notifyHelpBlock.notify-help-visible {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#notifyHelpTextBlock {
+    font-family: 'Geometria Regular', 'Gilroy', sans-serif;
+    font-size: 21px;
+    color: #fff;
+    text-shadow: 1px 1px 1px black;
+}
+
+#notifyHelpKey {
+    padding: 2.5px 5px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.6);
+    font-family: 'Geometria Regular', 'Gilroy', sans-serif;
+    font-size: 21px;
+    color: #fff;
+}

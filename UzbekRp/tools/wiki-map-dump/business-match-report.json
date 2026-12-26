@@ -1,0 +1,1915 @@
+[
+  {
+    "id": 0,
+    "type": 0,
+    "from": {
+      "id": 0,
+      "type": 0,
+      "x": -48.67511,
+      "y": -1757.63708,
+      "z": 28.301012
+    },
+    "to": {
+      "id": "shop_247_2",
+      "x": -46.77,
+      "y": -1757.94,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.9290424149043552
+  },
+  {
+    "id": 1,
+    "type": 0,
+    "from": {
+      "id": 1,
+      "type": 0,
+      "x": 26.0222683,
+      "y": -1345.7157,
+      "z": 28.3770237
+    },
+    "to": {
+      "id": "shop_247_3",
+      "x": 24.47,
+      "y": -1347.32,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 3,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.2323340621835226
+  },
+  {
+    "id": 2,
+    "type": 0,
+    "from": {
+      "id": 2,
+      "type": 0,
+      "x": -707.8869,
+      "y": -914.564941,
+      "z": 18.0955868
+    },
+    "to": {
+      "id": "shop_247_1",
+      "x": -706.06,
+      "y": -913.48,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.124773066348732
+  },
+  {
+    "id": 3,
+    "type": 0,
+    "from": {
+      "id": 3,
+      "type": 0,
+      "x": 374.167572,
+      "y": 325.756866,
+      "z": 102.446373
+    },
+    "to": {
+      "id": "shop_247_5",
+      "x": 372.57,
+      "y": 326.43,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 5,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.7335932848104973
+  },
+  {
+    "id": 4,
+    "type": 0,
+    "from": {
+      "id": 4,
+      "type": 0,
+      "x": 1136.16907,
+      "y": -981.5899,
+      "z": 45.29581
+    },
+    "to": {
+      "id": "shop_247_8",
+      "x": 1134.24,
+      "y": -982.44,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 8,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.1080752061773897
+  },
+  {
+    "id": 5,
+    "type": 0,
+    "from": {
+      "id": 5,
+      "type": 0,
+      "x": 1163.05481,
+      "y": -324.008667,
+      "z": 68.08507
+    },
+    "to": {
+      "id": "shop_247_7",
+      "x": 1164.76,
+      "y": -322.79,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 7,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.0959060553824025
+  },
+  {
+    "id": 6,
+    "type": 0,
+    "from": {
+      "id": 6,
+      "type": 0,
+      "x": -1223.5304,
+      "y": -907.096741,
+      "z": 11.206357
+    },
+    "to": {
+      "id": "shop_247_4",
+      "x": -1221.95,
+      "y": -908.36,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 4,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.0232368771553486
+  },
+  {
+    "id": 7,
+    "type": 0,
+    "from": {
+      "id": 7,
+      "type": 0,
+      "x": -1487.44141,
+      "y": -379.9454,
+      "z": 39.0434
+    },
+    "to": {
+      "id": "shop_247_19",
+      "x": -1486.24,
+      "y": -378.04,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 19,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.2525397106598803
+  },
+  {
+    "id": 8,
+    "type": 0,
+    "from": {
+      "id": 8,
+      "type": 0,
+      "x": 2557.25562,
+      "y": 382.614655,
+      "z": 107.502937
+    },
+    "to": {
+      "id": "shop_247_10",
+      "x": 2557.23,
+      "y": 380.85,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 10,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.7648409711430124
+  },
+  {
+    "id": 9,
+    "type": 0,
+    "from": {
+      "id": 9,
+      "type": 0,
+      "x": 1166.571,
+      "y": 2708.696,
+      "z": 37.03771
+    },
+    "to": {
+      "id": "shop_247_14",
+      "x": 1165.96,
+      "y": 2710.8,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 14,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.190921495627121
+  },
+  {
+    "id": 10,
+    "type": 0,
+    "from": {
+      "id": 10,
+      "type": 0,
+      "x": 1961.81482,
+      "y": 3740.96387,
+      "z": 31.2237453
+    },
+    "to": {
+      "id": "shop_247_15",
+      "x": 1960.11,
+      "y": 3740.05,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 15,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.934313730835893
+  },
+  {
+    "id": 11,
+    "type": 0,
+    "from": {
+      "id": 11,
+      "type": 0,
+      "x": 1698.371,
+      "y": 4924.963,
+      "z": 40.9436722
+    },
+    "to": {
+      "id": "shop_247_16",
+      "x": 1698.06,
+      "y": 4922.96,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 16,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.027000246669669
+  },
+  {
+    "id": 12,
+    "type": 0,
+    "from": {
+      "id": 12,
+      "type": 0,
+      "x": -1820.79041,
+      "y": 792.2837,
+      "z": 136.9999
+    },
+    "to": {
+      "id": "shop_247_6",
+      "x": -1820.14,
+      "y": 794.16,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 6,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.9858335423947322
+  },
+  {
+    "id": 13,
+    "type": 0,
+    "from": {
+      "id": 13,
+      "type": 0,
+      "x": 2678.8855,
+      "y": 3280.88184,
+      "z": 54.1211281
+    },
+    "to": {
+      "id": "shop_247_9",
+      "x": 2677.93,
+      "y": 3279.3,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 9,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.8480254423571976
+  },
+  {
+    "id": 14,
+    "type": 0,
+    "from": {
+      "id": 14,
+      "type": 0,
+      "x": 547.1696,
+      "y": 2671.12476,
+      "z": 41.0365
+    },
+    "to": {
+      "id": "shop_247_13",
+      "x": 549.06,
+      "y": 2671.27,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 13,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.895971206954354
+  },
+  {
+    "id": 15,
+    "type": 0,
+    "from": {
+      "id": 15,
+      "type": 0,
+      "x": -3039.447,
+      "y": 586.1812,
+      "z": 6.78892946
+    },
+    "to": {
+      "id": "shop_247_11",
+      "x": -3038.99,
+      "y": 584.56,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 11,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.684380728932877
+  },
+  {
+    "id": 16,
+    "type": 0,
+    "from": {
+      "id": 16,
+      "type": 0,
+      "x": -2968.86426,
+      "y": 390.537537,
+      "z": 13.9233131
+    },
+    "to": {
+      "id": "shop_247_18",
+      "x": -2966.42,
+      "y": 390.91,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 18,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 2.472475608366612
+  },
+  {
+    "id": 17,
+    "type": 0,
+    "from": {
+      "id": 17,
+      "type": 0,
+      "x": 1729.50073,
+      "y": 6414.415,
+      "z": 33.91722
+    },
+    "to": {
+      "id": "shop_247_17",
+      "x": 1727.89,
+      "y": 6415.24,
+      "category": "shop",
+      "group": "business",
+      "blipId": 11,
+      "color": null,
+      "name": "Магазин 24/7",
+      "label": 17,
+      "sizeScale": 1,
+      "link": "/docs/businesses/product-shops",
+      "description": "Продукты, еда для готовки и бытовые мелочи.",
+      "z": 30
+    },
+    "dist": 1.809717141682451
+  },
+  {
+    "id": 108,
+    "type": 0,
+    "from": {
+      "id": 108,
+      "type": 0,
+      "x": -2983.7188,
+      "y": 390.61264,
+      "z": 13.7458515
+    },
+    "to": {
+      "id": "PRODUCT_SHOP_18",
+      "x": -2973.93,
+      "y": 393.29,
+      "z": 14.04,
+      "category": "api"
+    },
+    "dist": 10.1483428208553
+  },
+  {
+    "id": 18,
+    "type": 1,
+    "from": {
+      "id": 18,
+      "type": 1,
+      "x": -70.15056,
+      "y": -1760.3136,
+      "z": 28.41404
+    },
+    "to": {
+      "id": "GAS_STATION_1",
+      "x": -70.09,
+      "y": -1760.91,
+      "z": 28.53,
+      "category": "api"
+    },
+    "dist": 0.5994668244366449
+  },
+  {
+    "id": 19,
+    "type": 1,
+    "from": {
+      "id": 19,
+      "type": 1,
+      "x": 172.451324,
+      "y": -1559.03955,
+      "z": 28.1263161
+    },
+    "to": {
+      "id": "GAS_STATION_3",
+      "x": 177.33,
+      "y": -1554.39,
+      "z": 28.22,
+      "category": "api"
+    },
+    "dist": 6.7394209480841045
+  },
+  {
+    "id": 20,
+    "type": 1,
+    "from": {
+      "id": 20,
+      "type": 1,
+      "x": 264.886475,
+      "y": -1258.879,
+      "z": 28.0228939
+    },
+    "to": {
+      "id": "GAS_STATION_19",
+      "x": 264.93,
+      "y": -1263.26,
+      "z": 28.29,
+      "category": "api"
+    },
+    "dist": 4.381216203935358
+  },
+  {
+    "id": 21,
+    "type": 1,
+    "from": {
+      "id": 21,
+      "type": 1,
+      "x": -319.5451,
+      "y": -1471.67883,
+      "z": 29.42862
+    },
+    "to": {
+      "id": "GAS_STATION_2",
+      "x": -316.43,
+      "y": -1477.71,
+      "z": 29.55,
+      "category": "api"
+    },
+    "dist": 6.788141098923887
+  },
+  {
+    "id": 22,
+    "type": 1,
+    "from": {
+      "id": 22,
+      "type": 1,
+      "x": -723.8925,
+      "y": -937.3113,
+      "z": 17.914732
+    },
+    "to": {
+      "id": "GAS_STATION_21",
+      "x": -724.02,
+      "y": -934.02,
+      "z": 18.21,
+      "category": "api"
+    },
+    "dist": 3.293768653078088
+  },
+  {
+    "id": 23,
+    "type": 1,
+    "from": {
+      "id": 23,
+      "type": 1,
+      "x": 620.7857,
+      "y": 268.837,
+      "z": 101.969376
+    },
+    "to": {
+      "id": "GAS_STATION_6",
+      "x": 634.85,
+      "y": 268.77,
+      "z": 102.09,
+      "category": "api"
+    },
+    "dist": 14.064459587556149
+  },
+  {
+    "id": 24,
+    "type": 1,
+    "from": {
+      "id": 24,
+      "type": 1,
+      "x": 817.717346,
+      "y": -1028.6488,
+      "z": 25.161602
+    },
+    "to": {
+      "id": "GAS_STATION_20",
+      "x": 818.22,
+      "y": -1040.83,
+      "z": 25.75,
+      "category": "api"
+    },
+    "dist": 12.19156653116062
+  },
+  {
+    "id": 25,
+    "type": 1,
+    "from": {
+      "id": 25,
+      "type": 1,
+      "x": 1179.27014,
+      "y": -330.56427,
+      "z": 68.19659
+    },
+    "to": {
+      "id": "GAS_STATION_10",
+      "x": 1179.39,
+      "y": -330.77,
+      "z": 68.32,
+      "category": "api"
+    },
+    "dist": 0.23809924926380513
+  },
+  {
+    "id": 26,
+    "type": 1,
+    "from": {
+      "id": 26,
+      "type": 1,
+      "x": -1436.48718,
+      "y": -277.064758,
+      "z": 45.0876579
+    },
+    "to": {
+      "id": "gas_8",
+      "x": -1432.04,
+      "y": -282.29,
+      "category": "gas",
+      "group": "business",
+      "blipId": 152,
+      "color": "#595959",
+      "name": "Заправка",
+      "label": 8,
+      "sizeScale": 1,
+      "link": "/docs/businesses/gas-station",
+      "description": "Здесь можно заправить топливом любой транспорт.",
+      "z": 30
+    },
+    "dist": 6.861527811716966
+  },
+  {
+    "id": 27,
+    "type": 1,
+    "from": {
+      "id": 27,
+      "type": 1,
+      "x": 1208.16565,
+      "y": -1402.72083,
+      "z": 34.10414
+    },
+    "to": {
+      "id": "GAS_STATION_5",
+      "x": 1208.89,
+      "y": -1390,
+      "z": 34.38,
+      "category": "api"
+    },
+    "dist": 12.741436293110747
+  },
+  {
+    "id": 28,
+    "type": 1,
+    "from": {
+      "id": 28,
+      "type": 1,
+      "x": -2096.6228,
+      "y": -316.9181,
+      "z": 11.9032888
+    },
+    "to": {
+      "id": "GAS_STATION_9",
+      "x": -2096.31,
+      "y": -313.45,
+      "z": 12.17,
+      "category": "api"
+    },
+    "dist": 3.482177687884414
+  },
+  {
+    "id": 30,
+    "type": 1,
+    "from": {
+      "id": 30,
+      "type": 1,
+      "x": 2580.98145,
+      "y": 361.828461,
+      "z": 107.348755
+    },
+    "to": {
+      "id": "GAS_STATION_7",
+      "x": 2573.63,
+      "y": 361.95,
+      "z": 107.47,
+      "category": "api"
+    },
+    "dist": 7.35245461264622
+  },
+  {
+    "id": 31,
+    "type": 1,
+    "from": {
+      "id": 31,
+      "type": 1,
+      "x": 2005.0813,
+      "y": 3774.10132,
+      "z": 31.2839413
+    },
+    "to": {
+      "id": "GAS_STATION_16",
+      "x": 2005.04,
+      "y": 3774.34,
+      "z": 31.4,
+      "category": "api"
+    },
+    "dist": 0.24222682014998823
+  },
+  {
+    "id": 32,
+    "type": 1,
+    "from": {
+      "id": 32,
+      "type": 1,
+      "x": -2555.15967,
+      "y": 2334.33081,
+      "z": 31.9579868
+    },
+    "to": {
+      "id": "GAS_STATION_14",
+      "x": -2555.45,
+      "y": 2334.24,
+      "z": 32.08,
+      "category": "api"
+    },
+    "dist": 0.3042005341874301
+  },
+  {
+    "id": 33,
+    "type": 1,
+    "from": {
+      "id": 33,
+      "type": 1,
+      "x": -1798.73,
+      "y": 802.12854,
+      "z": 137.531235
+    },
+    "to": {
+      "id": "GAS_STATION_11",
+      "x": -1799.11,
+      "y": 802.59,
+      "z": 137.65,
+      "category": "api"
+    },
+    "dist": 0.5977836829488568
+  },
+  {
+    "id": 34,
+    "type": 1,
+    "from": {
+      "id": 34,
+      "type": 1,
+      "x": 1700.30139,
+      "y": 6417.06543,
+      "z": 31.6440334
+    },
+    "to": {
+      "id": "GAS_STATION_17",
+      "x": 1707.1,
+      "y": 6413.93,
+      "z": 31.76,
+      "category": "api"
+    },
+    "dist": 7.486789646904314
+  },
+  {
+    "id": 35,
+    "type": 1,
+    "from": {
+      "id": 35,
+      "type": 1,
+      "x": 179.905975,
+      "y": 6602.824,
+      "z": 30.748167
+    },
+    "to": {
+      "id": "GAS_STATION_18",
+      "x": 180.03,
+      "y": 6602.64,
+      "z": 30.87,
+      "category": "api"
+    },
+    "dist": 0.22189682427816507
+  },
+  {
+    "id": 62,
+    "type": 2,
+    "from": {
+      "id": 62,
+      "type": 2,
+      "x": -38.86128,
+      "y": -1109.93738,
+      "z": 25.3180676
+    },
+    "to": {
+      "id": "car_classic_1",
+      "x": -60.12,
+      "y": -1089.37,
+      "category": "car_classic",
+      "group": "business",
+      "blipId": 101,
+      "color": null,
+      "name": "Классический автосалон",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/transport-shops",
+      "description": "Автосалон с классическим модельным рядом.",
+      "z": 30
+    },
+    "dist": 29.57955875436291
+  },
+  {
+    "id": 63,
+    "type": 2,
+    "from": {
+      "id": 63,
+      "type": 2,
+      "x": -69.81321,
+      "y": 62.2322,
+      "z": 70.77199
+    },
+    "to": {
+      "id": "CARSHOP_ECONOMY_2",
+      "x": -65.05,
+      "y": 60.26,
+      "z": 70.97,
+      "category": "api"
+    },
+    "dist": 5.155360544530325
+  },
+  {
+    "id": 51,
+    "type": 3,
+    "from": {
+      "id": 51,
+      "type": 3,
+      "x": -804.3302,
+      "y": -224.708,
+      "z": 36.1046944
+    },
+    "to": {
+      "id": "car_classic_5",
+      "x": -801.94,
+      "y": -228.15,
+      "category": "car_classic",
+      "group": "business",
+      "blipId": 101,
+      "color": null,
+      "name": "Классический автосалон",
+      "label": 5,
+      "sizeScale": 1,
+      "link": "/docs/businesses/transport-shops",
+      "description": "Автосалон с классическим модельным рядом.",
+      "z": 30
+    },
+    "dist": 4.190515486190183
+  },
+  {
+    "id": 52,
+    "type": 3,
+    "from": {
+      "id": 52,
+      "type": 3,
+      "x": -177.171967,
+      "y": -1156.82336,
+      "z": 21.99276
+    },
+    "to": {
+      "id": "car_classic_1",
+      "x": -60.12,
+      "y": -1089.37,
+      "category": "car_classic",
+      "group": "business",
+      "blipId": 101,
+      "color": null,
+      "name": "Классический автосалон",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/transport-shops",
+      "description": "Автосалон с классическим модельным рядом.",
+      "z": 30
+    },
+    "dist": 135.09670149140842
+  },
+  {
+    "id": 65,
+    "type": 4,
+    "from": {
+      "id": 65,
+      "type": 4,
+      "x": -44.5133858,
+      "y": -1660.68408,
+      "z": 28.1631565
+    },
+    "to": {
+      "id": "CARSHOP_ECONOMY_1",
+      "x": -43.24,
+      "y": -1673.1,
+      "z": 28.49,
+      "category": "api"
+    },
+    "dist": 12.481048867865214
+  },
+  {
+    "id": 53,
+    "type": 5,
+    "from": {
+      "id": 53,
+      "type": 5,
+      "x": 267.107971,
+      "y": -1155.36377,
+      "z": 28.1670113
+    },
+    "to": {
+      "id": "CARSHOP_MOTO_ECONOMY_1",
+      "x": 267.81,
+      "y": -1158.52,
+      "z": 28.27,
+      "category": "api"
+    },
+    "dist": 3.233362418557699
+  },
+  {
+    "id": 36,
+    "type": 6,
+    "from": {
+      "id": 36,
+      "type": 6,
+      "x": 21.63345,
+      "y": -1107.34387,
+      "z": 28.6770172
+    },
+    "to": {
+      "id": "SHOP_AMMO_1",
+      "x": 14.72,
+      "y": -1115.75,
+      "z": 28.7,
+      "category": "api"
+    },
+    "dist": 10.883878558648165
+  },
+  {
+    "id": 37,
+    "type": 6,
+    "from": {
+      "id": 37,
+      "type": 6,
+      "x": 251.889053,
+      "y": -49.6348534,
+      "z": 68.8210449
+    },
+    "to": {
+      "id": "SHOP_AMMO_5",
+      "x": 242.57,
+      "y": -47.45,
+      "z": 68.9,
+      "category": "api"
+    },
+    "dist": 9.57174661158038
+  },
+  {
+    "id": 38,
+    "type": 6,
+    "from": {
+      "id": 38,
+      "type": 6,
+      "x": 842.509033,
+      "y": -1033.32227,
+      "z": 27.0748672
+    },
+    "to": {
+      "id": "SHOP_AMMO_3",
+      "x": 846.55,
+      "y": -1020.93,
+      "z": 26.53,
+      "category": "api"
+    },
+    "dist": 13.03448388115106
+  },
+  {
+    "id": 39,
+    "type": 6,
+    "from": {
+      "id": 39,
+      "type": 6,
+      "x": 810.5145,
+      "y": -2156.691,
+      "z": 28.4990139
+    },
+    "to": {
+      "id": "SHOP_AMMO_2",
+      "x": 814.77,
+      "y": -2146.87,
+      "z": 28.42,
+      "category": "api"
+    },
+    "dist": 10.70333224981819
+  },
+  {
+    "id": 40,
+    "type": 6,
+    "from": {
+      "id": 40,
+      "type": 6,
+      "x": -662.3655,
+      "y": -935.7581,
+      "z": 20.7092171
+    },
+    "to": {
+      "id": "SHOP_AMMO_4",
+      "x": -661.34,
+      "y": -946.17,
+      "z": 20.67,
+      "category": "api"
+    },
+    "dist": 10.462280433060414
+  },
+  {
+    "id": 41,
+    "type": 6,
+    "from": {
+      "id": 41,
+      "type": 6,
+      "x": 2568.034,
+      "y": 294.548523,
+      "z": 107.614853
+    },
+    "to": {
+      "id": "SHOP_AMMO_10",
+      "x": 2566.77,
+      "y": 304.12,
+      "z": 107.61,
+      "category": "api"
+    },
+    "dist": 9.654577565151653
+  },
+  {
+    "id": 42,
+    "type": 6,
+    "from": {
+      "id": 42,
+      "type": 6,
+      "x": 1693.68811,
+      "y": 3759.47852,
+      "z": 33.5853424
+    },
+    "to": {
+      "id": "SHOP_AMMO_6",
+      "x": 1701.96,
+      "y": 3753.47,
+      "z": 33.35,
+      "category": "api"
+    },
+    "dist": 10.223819088897434
+  },
+  {
+    "id": 43,
+    "type": 6,
+    "from": {
+      "id": 43,
+      "type": 6,
+      "x": -1117.62939,
+      "y": 2698.13062,
+      "z": 17.4341488
+    },
+    "to": {
+      "id": "SHOP_AMMO_9",
+      "x": -1110.1,
+      "y": 2691.56,
+      "z": 17.6,
+      "category": "api"
+    },
+    "dist": 9.993235760078
+  },
+  {
+    "id": 44,
+    "type": 6,
+    "from": {
+      "id": 44,
+      "type": 6,
+      "x": -3171.50513,
+      "y": 1087.38428,
+      "z": 19.7187443
+    },
+    "to": {
+      "id": "SHOP_AMMO_7",
+      "x": -3161.7,
+      "y": 1084.36,
+      "z": 19.85,
+      "category": "api"
+    },
+    "dist": 10.260937765882037
+  },
+  {
+    "id": 45,
+    "type": 6,
+    "from": {
+      "id": 45,
+      "type": 6,
+      "x": -330.120819,
+      "y": 6083.33838,
+      "z": 30.3347664
+    },
+    "to": {
+      "id": "SHOP_AMMO_8",
+      "x": -321.31,
+      "y": 6077.1,
+      "z": 30.23,
+      "category": "api"
+    },
+    "dist": 10.795736032117398
+  },
+  {
+    "id": 89,
+    "type": 7,
+    "from": {
+      "id": 89,
+      "type": 7,
+      "x": 77.1179,
+      "y": -1389.99341,
+      "z": 28.2561245
+    },
+    "to": {
+      "id": "clothing_2",
+      "x": 78.04,
+      "y": -1387.7,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.4718409815560496
+  },
+  {
+    "id": 90,
+    "type": 7,
+    "from": {
+      "id": 90,
+      "type": 7,
+      "x": 124.869553,
+      "y": -224.2603,
+      "z": 53.4378281
+    },
+    "to": {
+      "id": "clothing_10",
+      "x": 126.95,
+      "y": -224.18,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 10,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.08199611186213
+  },
+  {
+    "id": 91,
+    "type": 7,
+    "from": {
+      "id": 91,
+      "type": 7,
+      "x": -162.869019,
+      "y": -303.649963,
+      "z": 38.6132774
+    },
+    "to": {
+      "id": "clothing_premium_3",
+      "x": -165.14,
+      "y": -303.37,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 3,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.288172629792146
+  },
+  {
+    "id": 92,
+    "type": 7,
+    "from": {
+      "id": 92,
+      "type": 7,
+      "x": -710.954834,
+      "y": -152.8793,
+      "z": 36.29514
+    },
+    "to": {
+      "id": "clothing_premium_1",
+      "x": -709.18,
+      "y": -151.4,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.3104900384022824
+  },
+  {
+    "id": 93,
+    "type": 7,
+    "from": {
+      "id": 93,
+      "type": 7,
+      "x": 424.077484,
+      "y": -809.021667,
+      "z": 28.3711414
+    },
+    "to": {
+      "id": "clothing_3",
+      "x": 422.93,
+      "y": -811.44,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 3,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.676761855142405
+  },
+  {
+    "id": 94,
+    "type": 7,
+    "from": {
+      "id": 94,
+      "type": 7,
+      "x": -1193.31384,
+      "y": -768.7349,
+      "z": 16.1994419
+    },
+    "to": {
+      "id": "clothing_1",
+      "x": -1193.86,
+      "y": -766.96,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 1.8570300901169774
+  },
+  {
+    "id": 95,
+    "type": 7,
+    "from": {
+      "id": 95,
+      "type": 7,
+      "x": -819.275757,
+      "y": -1073.36792,
+      "z": 10.2081
+    },
+    "to": {
+      "id": "clothing_11",
+      "x": -816.5,
+      "y": -1073.21,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 11,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.780245609554838
+  },
+  {
+    "id": 96,
+    "type": 7,
+    "from": {
+      "id": 96,
+      "type": 7,
+      "x": -1450.62341,
+      "y": -236.644,
+      "z": 48.6891251
+    },
+    "to": {
+      "id": "clothing_premium_2",
+      "x": -1456.38,
+      "y": -231.84,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 7.497782634092707
+  },
+  {
+    "id": 97,
+    "type": 7,
+    "from": {
+      "id": 97,
+      "type": 7,
+      "x": -3171.64185,
+      "y": 1043.26953,
+      "z": 19.7432079
+    },
+    "to": {
+      "id": "clothing_4",
+      "x": -3169.44,
+      "y": 1043.23,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 4,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.2022048141350656
+  },
+  {
+    "id": 98,
+    "type": 7,
+    "from": {
+      "id": 98,
+      "type": 7,
+      "x": 1199.35791,
+      "y": 2708.408,
+      "z": 37.1026421
+    },
+    "to": {
+      "id": "clothing_6",
+      "x": 1201.89,
+      "y": 2707.55,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 6,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.673507764735366
+  },
+  {
+    "id": 99,
+    "type": 7,
+    "from": {
+      "id": 99,
+      "type": 7,
+      "x": 1692.65051,
+      "y": 4819.899,
+      "z": 40.94313
+    },
+    "to": {
+      "id": "clothing_7",
+      "x": 1691.96,
+      "y": 4817.3,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 7,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.6891643795239997
+  },
+  {
+    "id": 100,
+    "type": 7,
+    "from": {
+      "id": 100,
+      "type": 7,
+      "x": -1098.40515,
+      "y": 2711.51514,
+      "z": 17.9878674
+    },
+    "to": {
+      "id": "clothing_9",
+      "x": -1095.79,
+      "y": 2712.05,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 9,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.6692854366104553
+  },
+  {
+    "id": 101,
+    "type": 7,
+    "from": {
+      "id": 101,
+      "type": 7,
+      "x": 1.91776168,
+      "y": 6511.477,
+      "z": 30.7578487
+    },
+    "to": {
+      "id": "clothing_8",
+      "x": -0.83,
+      "y": 6510.85,
+      "category": "clothing",
+      "group": "business",
+      "blipId": 20,
+      "color": null,
+      "name": "Магазин одежды",
+      "label": 8,
+      "sizeScale": 1,
+      "link": "/docs/businesses/clothes-shop",
+      "description": "Базовая одежда для вашего персонажа по низкой цене.",
+      "z": 30
+    },
+    "dist": 2.818390187691511
+  },
+  {
+    "id": 102,
+    "type": 9,
+    "from": {
+      "id": 102,
+      "type": 9,
+      "x": 1322.82751,
+      "y": -1652.85474,
+      "z": 51.15293
+    },
+    "to": {
+      "id": "tattoo_1",
+      "x": 1324.93,
+      "y": -1650.78,
+      "category": "tattoo",
+      "group": "business",
+      "blipId": 21,
+      "color": null,
+      "name": "Тату салон",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/tattoo-parlors",
+      "description": "Здесь персонажу набивают татуировки.",
+      "z": 30
+    },
+    "dist": 2.953812835590643
+  },
+  {
+    "id": 104,
+    "type": 9,
+    "from": {
+      "id": 104,
+      "type": 9,
+      "x": 322.850616,
+      "y": 180.665817,
+      "z": 102.466492
+    },
+    "to": {
+      "id": "tattoo_2",
+      "x": 320.06,
+      "y": 181.6,
+      "category": "tattoo",
+      "group": "business",
+      "blipId": 21,
+      "color": null,
+      "name": "Тату салон",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/tattoo-parlors",
+      "description": "Здесь персонажу набивают татуировки.",
+      "z": 30
+    },
+    "dist": 2.942827812996367
+  },
+  {
+    "id": 106,
+    "type": 9,
+    "from": {
+      "id": 106,
+      "type": 9,
+      "x": 1864.0509,
+      "y": 3747.34619,
+      "z": 31.91189
+    },
+    "to": {
+      "id": "tattoo_3",
+      "x": 1862.53,
+      "y": 3748.46,
+      "category": "tattoo",
+      "group": "business",
+      "blipId": 21,
+      "color": null,
+      "name": "Тату салон",
+      "label": 3,
+      "sizeScale": 1,
+      "link": "/docs/businesses/tattoo-parlors",
+      "description": "Здесь персонажу набивают татуировки.",
+      "z": 30
+    },
+    "dist": 1.8851285171307475
+  },
+  {
+    "id": 107,
+    "type": 9,
+    "from": {
+      "id": 107,
+      "type": 9,
+      "x": -293.7037,
+      "y": 6200.194,
+      "z": 30.3670979
+    },
+    "to": {
+      "id": "tattoo_4",
+      "x": -291.9,
+      "y": 6199.86,
+      "category": "tattoo",
+      "group": "business",
+      "blipId": 21,
+      "color": null,
+      "name": "Тату салон",
+      "label": 4,
+      "sizeScale": 1,
+      "link": "/docs/businesses/tattoo-parlors",
+      "description": "Здесь персонажу набивают татуировки.",
+      "z": 30
+    },
+    "dist": 1.8343635653819208
+  },
+  {
+    "id": 54,
+    "type": 10,
+    "from": {
+      "id": 54,
+      "type": 10,
+      "x": -1283.5199,
+      "y": -1118.02747,
+      "z": 5.875785
+    },
+    "to": {
+      "id": "barber_5",
+      "x": -1284.23,
+      "y": -1115.16,
+      "category": "barber",
+      "group": "business",
+      "blipId": 18,
+      "color": null,
+      "name": "Барбершоп",
+      "label": 5,
+      "sizeScale": 1,
+      "link": "/docs/businesses/barbershops",
+      "description": "Здесь меняют внешность персонажа: причёска, борода, макияж, маникюр и многое другое.",
+      "z": 30
+    },
+    "dist": 2.9540863580639467
+  },
+  {
+    "id": 56,
+    "type": 10,
+    "from": {
+      "id": 56,
+      "type": 10,
+      "x": 1211.39929,
+      "y": -473.4254,
+      "z": 65.09695
+    },
+    "to": {
+      "id": "barber_1",
+      "x": 1211.43,
+      "y": -470.64,
+      "category": "barber",
+      "group": "business",
+      "blipId": 18,
+      "color": null,
+      "name": "Барбершоп",
+      "label": 1,
+      "sizeScale": 1,
+      "link": "/docs/businesses/barbershops",
+      "description": "Здесь меняют внешность персонажа: причёска, борода, макияж, маникюр и многое другое.",
+      "z": 30
+    },
+    "dist": 2.7855692890503034
+  },
+  {
+    "id": 57,
+    "type": 10,
+    "from": {
+      "id": 57,
+      "type": 10,
+      "x": -816.667053,
+      "y": -184.219467,
+      "z": 36.4488945
+    },
+    "to": {
+      "id": "barber_2",
+      "x": -821.83,
+      "y": -183.34,
+      "category": "barber",
+      "group": "business",
+      "blipId": 18,
+      "color": null,
+      "name": "Барбершоп",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/barbershops",
+      "description": "Здесь меняют внешность персонажа: причёска, борода, макияж, маникюр и многое другое.",
+      "z": 30
+    },
+    "dist": 5.237316481643852
+  },
+  {
+    "id": 60,
+    "type": 10,
+    "from": {
+      "id": 60,
+      "type": 10,
+      "x": 1932.87646,
+      "y": 3730.065,
+      "z": 31.7344341
+    },
+    "to": {
+      "id": "barber_3",
+      "x": 1930.64,
+      "y": 3728,
+      "category": "barber",
+      "group": "business",
+      "blipId": 18,
+      "color": null,
+      "name": "Барбершоп",
+      "label": 3,
+      "sizeScale": 1,
+      "link": "/docs/businesses/barbershops",
+      "description": "Здесь меняют внешность персонажа: причёска, борода, макияж, маникюр и многое другое.",
+      "z": 30
+    },
+    "dist": 3.0440069532771377
+  },
+  {
+    "id": 61,
+    "type": 10,
+    "from": {
+      "id": 61,
+      "type": 10,
+      "x": -279.581451,
+      "y": 6227.88525,
+      "z": 30.5855236
+    },
+    "to": {
+      "id": "barber_4",
+      "x": -277.81,
+      "y": 6230.64,
+      "category": "barber",
+      "group": "business",
+      "blipId": 18,
+      "color": null,
+      "name": "Барбершоп",
+      "label": 4,
+      "sizeScale": 1,
+      "link": "/docs/businesses/barbershops",
+      "description": "Здесь меняют внешность персонажа: причёска, борода, макияж, маникюр и многое другое.",
+      "z": 30
+    },
+    "dist": 3.275162012466157
+  },
+  {
+    "id": 72,
+    "type": 11,
+    "from": {
+      "id": 72,
+      "type": 11,
+      "x": -1337.256,
+      "y": -1278.13989,
+      "z": 3.750463
+    },
+    "to": {
+      "id": "MASK_SHOP_1",
+      "x": -1335.66,
+      "y": -1280.68,
+      "z": 3.84,
+      "category": "api"
+    },
+    "dist": 2.999895800207188
+  },
+  {
+    "id": 46,
+    "type": 12,
+    "from": {
+      "id": 46,
+      "type": 12,
+      "x": -362.323944,
+      "y": -132.513672,
+      "z": 37.56013
+    },
+    "to": {
+      "id": "ls_custom_2",
+      "x": -356.09,
+      "y": -134.73,
+      "category": "ls_custom",
+      "group": "business",
+      "blipId": 19,
+      "color": null,
+      "name": "LS Custom",
+      "label": 2,
+      "sizeScale": 1,
+      "link": "/docs/businesses/los-santos-customs",
+      "description": "Здесь автомобиль можно затюнинговать: поставить обвес, улучшить характеристики и поменять цвет.",
+      "z": 30
+    },
+    "dist": 6.61620492417821
+  },
+  {
+    "id": 47,
+    "type": 12,
+    "from": {
+      "id": 47,
+      "type": 12,
+      "x": -1141.93359,
+      "y": -1987.27222,
+      "z": 12.044673
+    },
+    "to": {
+      "id": "LS_CUSTOM_3",
+      "x": -1139.55,
+      "y": -2005.85,
+      "z": 12.18,
+      "category": "api"
+    },
+    "dist": 18.730067031820656
+  },
+  {
+    "id": 48,
+    "type": 12,
+    "from": {
+      "id": 48,
+      "type": 12,
+      "x": -205.707169,
+      "y": -1306.13916,
+      "z": 30.2227116
+    },
+    "to": {
+      "id": "LS_CUSTOM_1",
+      "x": -206.64,
+      "y": -1341.88,
+      "z": 33.89,
+      "category": "api"
+    },
+    "dist": 35.7530113078629
+  },
+  {
+    "id": 50,
+    "type": 12,
+    "from": {
+      "id": 50,
+      "type": 12,
+      "x": 113.341774,
+      "y": 6613.407,
+      "z": 30.7330151
+    },
+    "to": {
+      "id": "auto_workshop_1",
+      "x": 109.95,
+      "y": 6627.78,
+      "category": "auto_workshop",
+      "group": "business",
+      "blipId": 237,
+      "color": "#13ddfc",
+      "name": "Автомастерская",
+      "sizeScale": 1,
+      "link": "/docs/businesses/auto-workshop",
+      "description": "Специализированная мастерская в Палето-Бэй для детальной кастомизации управляемости и внешнего вида транспорта.",
+      "z": 30
+    },
+    "dist": 14.767777756557155
+  },
+  {
+    "id": 77,
+    "type": 13,
+    "from": {
+      "id": 77,
+      "type": 13,
+      "x": -700.102844,
+      "y": -934.06604,
+      "z": 17.8939
+    },
+    "to": {
+      "id": "car_wash_1",
+      "x": -699.81,
+      "y": -933.46,
+      "category": "car_wash",
+      "group": "car_wash",
+      "blipId": 36,
+      "color": "#c1f3ff",
+      "name": "Автомойка",
+      "label": 1,
+      "sizeScale": 1,
+      "description": "Возвращает блеск автомобилю.",
+      "z": 30
+    },
+    "dist": 0.6730840140250275
+  },
+  {
+    "id": 70,
+    "type": 15,
+    "from": {
+      "id": 70,
+      "type": 15,
+      "x": -914.888062,
+      "y": -2038.64575,
+      "z": 8.284985
+    },
+    "to": {
+      "id": "CARSHOP_PREMIUM_2",
+      "x": -906.2,
+      "y": -2036.16,
+      "z": 8.4,
+      "category": "api"
+    },
+    "dist": 9.036668322913162
+  }
+]

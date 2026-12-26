@@ -1,0 +1,24 @@
+<div id="faction_gov_locker">
+    <template>
+        <div v-if="loaded" id="dialog-block">
+            <div id="dialog-content">
+                <div id="dialog-header">РАЗДЕВАЛКА</div>
+                <div id="dialog-content-area" class="yk-scroll">
+                    <div id="dialog-list-box">
+                        <div
+                            v-for="(item, index) in items"
+                            :key="index"
+                            class="dialog-list-item dialog-list-item-button"
+                            @click="selectItem(index)"
+                        >
+                            {{ item }}
+                        </div>
+                    </div>
+                </div>
+                <div id="dialog-buttons-area">
+                    <button class="dialog-btn yk-btn orange s-18 list-ml-10" @click="cancel">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

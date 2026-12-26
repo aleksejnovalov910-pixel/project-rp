@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
+  <ellipse cx="60" cy="50" rx="54" ry="46" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <ellipse cx="60" cy="50" rx="44" ry="38" fill="#0a2848" stroke="#3d8fd1" stroke-width="1.5"/>
+  <path d="M60 18 L68 38 L90 38 L72 50 L78 72 L60 58 L42 72 L48 50 L30 38 L52 38 Z" fill="#c9a227" opacity="0.9"/>
+  <text x="60" y="88" text-anchor="middle" fill="#7ec8ff" font-family="Arial,sans-serif" font-size="8" font-weight="bold">LSPD</text>
+</svg>

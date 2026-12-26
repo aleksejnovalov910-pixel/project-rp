@@ -1,0 +1,123 @@
+<div id="playerDocumentMenu">
+    <template v-if="loaded">
+        <div class="content-block center playerDoc-screen">
+            <div class="playerDoc-wrapper">
+                <div class="playerDoc-bar-block">
+                    <div class="playerDoc-bar-button" :class="{'active': type == 0}" @click="type = 0">
+                        <img class="playerDoc-bar-ico" :src="docUi + 'playerPas-ico' + (type == 0 ? '-active' : '') + '.png'">
+                    </div>
+                    <div class="playerDoc-bar-button" :class="{'active': type == 1}" @click="type = 1">
+                        <img class="playerDoc-bar-ico" :src="docUi + 'playerLic-ico' + (type == 1 ? '-active' : '') + '.png'">
+                    </div>
+                    <div v-if="data.medicCard != null" class="playerDoc-bar-button" :class="{'active': type == 2}" @click="type = 2">
+                        <img class="playerDoc-bar-ico" :src="docUi + 'playerMed-ico' + (type == 2 ? '-active' : '') + '.png'">
+                    </div>
+                    <div v-if="data.militaryCard != null" class="playerDoc-bar-button" :class="{'active': type == 3}" @click="type = 3">
+                        <img class="playerDoc-bar-ico" :src="docUi + 'playerLic-lic-army.png'">
+                    </div>
+                </div>
+                <div v-if="type == 0" class="playerDoc-content playerDoc-content--passport">
+                    <img class="playerDoc-image-bg" :src="docUi + 'playerPas-bg.png'" alt="">
+                    <div class="playerDoc-field playerDoc-field--id">{{ formatPasNumber(data.pasNumber) }}</div>
+                    <div class="playerDoc-field playerDoc-field--name">{{ data.firstName }}</div>
+                    <div class="playerDoc-field playerDoc-field--surname">{{ data.secondName }}</div>
+                    <div class="playerDoc-field playerDoc-field--gender">{{ data.genderText }}</div>
+                    <div class="playerDoc-field playerDoc-field--birth">{{ data.birthDate }}</div>
+                    <div class="playerDoc-field playerDoc-field--status">{{ data.status }}</div>
+                </div>
+                <div v-if="type == 1" class="playerDoc-content playerDoc-content--license">
+                    <img class="playerDoc-image-bg" :src="docUi + 'playerLic-bg.png'">
+                    <div class="playerDoc-license-scroll menu-scroll opacity">
+                        <div class="d-flex wrap">
+                            <div v-if="data.licDriverStandart" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-driver.png'">
+                                    <div class="playerLic-header-text">Водительские права</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>На автомобиль</div>
+                                    <div v-if="data.licDriverMoto">На мототехнику</div>
+                                    <div v-if="data.licDriverTruck">На грузовое авто</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licDriverPlane" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-plane.png'">
+                                    <div class="playerLic-header-text">Воздушный</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>Лицензия на вертолёт</div>
+                                    <div>Лицензия на самолёт</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licDriverWater" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-water.png'">
+                                    <div class="playerLic-header-text">Водный транспорт</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>Лицензия на лодки</div>
+                                    <div>Лицензия на яхты</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licWeapon" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-weapon.png'">
+                                    <div class="playerLic-header-text">На оружие</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>Легкое</div>
+                                    <div>Среднее</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licBiz || data.licFishing" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-biz.png'">
+                                    <div class="playerLic-header-text">На бизнес</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div v-if="data.licBiz">Малый и средний бизнес</div>
+                                    <div v-if="data.licFishing">Ловля рыбы</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licLawyer" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-lay.png'">
+                                    <div class="playerLic-header-text">Адвокатская</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>Консультация</div>
+                                    <div>Защита</div>
+                                </div>
+                            </div>
+                            <div v-if="data.licArmy" class="playerLic-block">
+                                <div class="playerLic-header">
+                                    <img class="playerLic-image" :src="docUi + 'playerLic-lic-army.png'">
+                                    <div class="playerLic-header-text">Служба</div>
+                                </div>
+                                <div class="playerLic-info">
+                                    <div>Сертификат о прохождении военной службы</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div v-if="type == 2 && data.medicCard != null" class="playerDoc-content playerDoc-content--med">
+                    <img class="playerDoc-image-bg" :src="docUi + 'playerMed-bg.png'">
+                    <div class="playerDoc-field playerDoc-field--med-name">{{ data.firstName }} {{ data.secondName }}</div>
+                    <div class="playerDoc-field playerDoc-field--med-date">{{ data.medicCard.date }}</div>
+                    <div class="playerDoc-field playerDoc-field--med-info">{{ data.medicCard.info }}</div>
+                    <div class="playerDoc-field playerDoc-field--med-medic">{{ data.medicCard.medic }}</div>
+                </div>
+                <div v-if="type == 3 && data.militaryCard != null" class="playerDoc-content playerDoc-content--mil">
+                    <img class="playerDoc-image-bg" :src="docUi + 'ng-doc.png'">
+                    <div class="playerDoc-field playerDoc-field--mil-name">{{ data.firstName }} {{ data.secondName }}</div>
+                    <div class="playerDoc-field playerDoc-field--mil-date">{{ data.militaryCard.date }}</div>
+                    <div class="playerDoc-field playerDoc-field--mil-issuer">{{ data.militaryCard.issuer }}</div>
+                    <div class="playerDoc-field playerDoc-field--mil-type">{{ data.militaryCard.fromArmy ? 'Военный билет' : 'Приписное удостоверение' }}</div>
+                </div>
+            </div>
+            <div @click="docClose()" class="yk-text w-5 s-13 playerDoc-closeHint">ЗАКРЫТЬ МЕНЮ (ESC)</div>
+        </div>
+    </template>
+</div>

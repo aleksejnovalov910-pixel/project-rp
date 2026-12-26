@@ -1,0 +1,28 @@
+#factionMafiaWarWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#factionMafiaWarWrapper.faction-mafia-war-open {
+    display: flex;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#factionMafiaWarWrapper #faction_mafia_war {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+#factionMafiaWarWrapper .content-block.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>СМЕНА ВНЕШНОСТИ</title>
+<link rel="stylesheet" href="package://cef/PlayerMenu/Lib/css/fonts.css">
+<link rel="stylesheet" href="package://interface/lifehud/Menu/UI/style.css">
+<style>
+html, body { width:100%; height:100%; overflow:hidden; margin:0; background:transparent; font-family:'Geometria Regular', Montserrat, sans-serif; }
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; }
+#dialog-content { position:relative; display:flex; flex-direction:column; background:rgba(29,38,52,0.95); border:1px solid #30343A; box-shadow:0 4px 4px rgba(0,0,0,0.25); border-radius:10px; padding:15px 30px 50px 30px; text-align:center; min-width:380px; }
+#dialog-header { font-weight:600; font-size:18px; color:#6779A5; text-transform:uppercase; }
+#dialog-content-area { margin-top:10px; font-weight:500; font-size:18px; line-height:22px; color:#fff; }
+#dialog-buttons-area { margin-top:25px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.yk-btn { min-width:220px; }
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div id="dialog-content">
+    <div id="dialog-header">СМЕНА ВНЕШНОСТИ</div>
+    <div id="dialog-content-area">Поменять внешность персонажа?</div>
+    <div id="dialog-buttons-area">
+      <button class="yk-btn green s-18" id="btn-money">20000$</button>
+      <button class="yk-btn purple s-18" id="btn-coupon">Купон</button>
+      <button class="yk-btn orange s-18" id="btn-cancel">Отмена</button>
+      <button class="yk-btn s-18" id="btn-exit">Выйти</button>
+    </div>
+  </div>
+</div>
+<script>
+function send(mode) {
+  if (window.mp) mp.trigger('server.surgeon.appearance.pay', mode);
+}
+document.getElementById('btn-money').addEventListener('click', function(){ send('money'); });
+document.getElementById('btn-coupon').addEventListener('click', function(){ send('coupon'); });
+document.getElementById('btn-cancel').addEventListener('click', function(){ send('cancel'); });
+document.getElementById('btn-exit').addEventListener('click', function(){ send('exit'); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') send('cancel'); });
+</script>
+</body>
+</html>

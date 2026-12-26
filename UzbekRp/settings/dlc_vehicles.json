@@ -1,0 +1,2991 @@
+[
+    {
+        "name": "18rs7",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "2019M5",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "2020rs7",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "2022c63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "2023audirs3",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "2023m2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "240z",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "296gtb",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "350z",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 600000,
+        "shop": true
+    },
+    {
+        "name": "400z",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "812superfast",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "918spyder",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "a45",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "a80",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "a90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "abarth695",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "acursx",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ae86",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 400000,
+        "shop": true
+    },
+    {
+        "name": "agerars",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "alfatz",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "alphard",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "altezza",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ambusprinter",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "amggt16",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "amgone1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "astondb11",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "astravxr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "atlantic",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "audi80",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "audiq8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "audisport",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "auditt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "avtr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "banana",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "barracuda",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "battista",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "beetle63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "benflyingspur",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bentayga",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bentley20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmw1m",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmw2002",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmw323ti",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmw730",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe28",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe34",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 300000,
+        "shop": true
+    },
+    {
+        "name": "bmwe36",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe38",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 250000,
+        "shop": true
+    },
+    {
+        "name": "bmwe39",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe46",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe70",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1700000,
+        "shop": true
+    },
+    {
+        "name": "bmwe90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwg05",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwg07",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwix",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwm2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwm5f90lci",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwm70",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwm760",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwr75",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwxm",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bmwz4",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "boattail",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "boss70",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bros150",
+        "class": "Motoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "brz20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "bubbletop",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "buickgnx",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "c32",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "c63s",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "c63s12",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 2500000,
+        "shop": true
+    },
+    {
+        "name": "c63scoupe",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 4500000,
+        "shop": true
+    },
+    {
+        "name": "california15",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cam08",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 500000,
+        "shop": true
+    },
+    {
+        "name": "camper5rp",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "camry",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 600000,
+        "shop": true
+    },
+    {
+        "name": "camry70",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1300000,
+        "shop": true
+    },
+    {
+        "name": "capri74",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "carrera19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "carreragt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "carry",
+        "class": "Elite Autoroom",
+        "slots": 45,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cayen19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cayennegt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "caymangt4rs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cbrrr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ceed",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "centenario",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "charger20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5200000,
+        "shop": true
+    },
+    {
+        "name": "charger68",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "chaser100",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "chaser81",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "chevelle67",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "chiron",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "chirontaxi",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "christ",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cilindri12",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "civic19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "civic2023",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "civic6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cls08",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1400000,
+        "shop": true
+    },
+    {
+        "name": "cls17",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "coach2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cobra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cobra93",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "combine",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "contmk",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "corvette09",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "corvettec8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cosmo",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "countach",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "countach22",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ct5v",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ctsv",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cullinan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "cyber",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "dakar",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "db11",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "deborah",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "defender",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "demon20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1800000,
+        "shop": true
+    },
+    {
+        "name": "divo",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "droptail",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ducati900",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ducativ4s",
+        "class": "Motoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "durango",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "e55",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1000000,
+        "shop": true
+    },
+    {
+        "name": "e63s",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "e63swagon",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "elantra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "elemento",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "eli",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "eliminator",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "emira",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ep3",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "eqg",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "eqs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "eqssuv",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "escalade19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "escalade25",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "escort1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "escort92",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "espada",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "etronrs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "etype",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "evija",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "evo10",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "evo6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 500000,
+        "shop": true
+    },
+    {
+        "name": "evo9",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1000000,
+        "shop": true
+    },
+    {
+        "name": "evoque",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "exp100",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "explorer",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "f12",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "f40",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fbiford",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "fera250",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fera458",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fera48",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ferrari19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fiatx",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "firebird",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fireblade",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "focus03",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "focusrs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fordgt500",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fordraptor",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 6000000,
+        "shop": true
+    },
+    {
+        "name": "ftype15",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "fx50s",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "g63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "g65",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "galant",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gallardo",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gemera",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ghostbusters",
+        "class": "Elite Autoroom",
+        "slots": 45,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "giulia",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "giuliagta",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gl63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gladiator19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gle1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "golf1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "golf7",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "golf8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "golfmk3",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "golfr32",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gremlin",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gsx18",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gt17",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gt322",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 2500000,
+        "shop": true
+    },
+    {
+        "name": "gt40",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gt63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gtr17",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gtr2000",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "gtr33",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1000000,
+        "shop": true
+    },
+    {
+        "name": "gtr34",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1300000,
+        "shop": true
+    },
+    {
+        "name": "h1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "h2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "h2r",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hamamg",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "harley1",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "harley2",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "harleystreet",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hawk",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hayabusa",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hiphiz",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hollow",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hornet",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "hotrod",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "huracan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "i8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5500000,
+        "shop": true
+    },
+    {
+        "name": "impala67",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "impala96",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "impreza08",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1400000,
+        "shop": true
+    },
+    {
+        "name": "impreza14",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "impreza18",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 350000,
+        "shop": true
+    },
+    {
+        "name": "impreza98",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "indian19",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "infinitiq60",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "integra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "intensa",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "international",
+        "class": "Elite Autoroom",
+        "slots": 45,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ipace",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "isf",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "jagmk2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "jaguarxe",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "jeep15",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "jesko",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "kabluk",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "karman",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "kiaev6gt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "kiastinger",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ktm125",
+        "class": "Motoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ktm390",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ktm450",
+        "class": "Motoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ktm690",
+        "class": "Motoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lambsc18",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lanzador",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lc200",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lc300",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lc500",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "legacy90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lfa",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "li9",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lp7004",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lucidair",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lucidsapphire",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lxf19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "lykan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m3e30",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m3e36",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m3g81",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 3100000,
+        "shop": true
+    },
+    {
+        "name": "m4f82",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1800000,
+        "shop": true
+    },
+    {
+        "name": "m4g82",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m5cs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m5e60",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1800000,
+        "shop": true
+    },
+    {
+        "name": "m5f10",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m5g90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m5g99",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m6f13",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m760bmw",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "m8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "macanev",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mark100",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mark90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "marussiab1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "maseratigt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "matiz",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "maybach",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mc20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mc720s",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mclaren20",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mclarenp1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "merc6x6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "merse63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mersls",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "merssl63",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "metropol",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "mgmgb",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "miata",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "minibug",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "minic",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "minicar",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "minifiat",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mistral",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "models",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "monza",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "morgan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mr2gt",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "murcielagosv",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mustang19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mustang24",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "mustang65",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1500000,
+        "shop": true
+    },
+    {
+        "name": "mx515",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "navigator19",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "niniette",
+        "class": "Elite Autoroom",
+        "slots": 10,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "nisr32",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "nsx18",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "nsx95",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "octaviaa7",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "octaviars",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "oppressor3",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "p90d",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 6000000,
+        "shop": true
+    },
+    {
+        "name": "pajevo",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "panamera",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "panigale",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "phuayra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "polcharger",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "polexplorer",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "polgallardo",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "polsvr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "poltahoe",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "poltaurus",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "porsche365",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "porsche73",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "pounder24",
+        "class": "Elite Autoroom",
+        "slots": 45,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "pullman",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "pulsar",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "purosangue",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "q7v12",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "quadra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r111",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r1m",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r31",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r50",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r62008",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r62010",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "r813",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "R8audi",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "ram2022",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rcf",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rcv213",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "regalia",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "regera",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "revuelto",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "rivian",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rmax",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "roma",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rrghost",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rrover17",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rrwraith",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rs2",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rs4",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rs52020",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rs6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rs602",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 3100000,
+        "shop": true
+    },
+    {
+        "name": "rs62020",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rsq8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rx7",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "rx8",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "s13",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "s15",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "s2000",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "s63coupe",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "s65w222",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sc300",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "school",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "scooby",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "seashark24",
+        "class": "Elite Autoroom",
+        "slots": 10,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "senat",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "senna",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sera",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sf90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "sian",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "silvia94",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sl280",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sl300",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sl65bs",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "slr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "smalljoe",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "snowmobile",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "snowquad",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "spectre",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "speedtail",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 250000,
+        "shop": true
+    },
+    {
+        "name": "srt10ram",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "stagea",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "starion88",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "sterrato",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "subsvx",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "suburban800",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "svj",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "svr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "tahoe1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "taurus",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "taycan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "taycanct",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "technical23",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "tecnomar",
+        "class": "Elite Autoroom",
+        "slots": 10,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "temerario",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "teslaroad",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "tlc100",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "toronado",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "tourbillon",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "transit",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": false
+    },
+    {
+        "name": "tundra",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "tuscan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "urus",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "urus24",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "urus6x6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "valkyriespider",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vantage",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vclass",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "veneno",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 5000000,
+        "shop": true
+    },
+    {
+        "name": "veyron",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "victor",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vision6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "voiture",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vol30",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vol850",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "vulcan",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "w140",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 1500000,
+        "shop": true
+    },
+    {
+        "name": "w164",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "w221",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "w223",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "wald2018",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "wrang6x6",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "x5e53",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "x6f96",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "x6m18",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "xc90",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "xclass",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "yacht1",
+        "class": "Elite Autoroom",
+        "slots": 10,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "yarisgr",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "yeti",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "z4g29",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "zeekr001",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "zeekr009",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "zl1",
+        "class": "Elite Autoroom",
+        "slots": 25,
+        "price": 700000,
+        "shop": true
+    },
+    {
+        "name": "zx10rr",
+        "class": "Elite Autoroom",
+        "slots": 5,
+        "price": 2800000,
+        "shop": true
+    },
+    {
+        "name": "zx300",
+        "class": "Motoroom",
+        "slots": 5,
+        "price": 700000,
+        "shop": true
+    }
+]

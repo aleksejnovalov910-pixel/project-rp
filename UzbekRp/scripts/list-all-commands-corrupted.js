@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = require('path');
+const file = path.join(__dirname, '..', 'dotnet/resources/NeptuneEvo/Core/Commands.cs');
+const content = fs.readFileSync(file, 'utf8');
+const set = new Set();
+const re = /"([^"\n]*\uFFFD[^"\n]*)"/g;
+let m;
+while ((m = re.exec(content)) !== null) set.add(m[1]);
+const re2 = /\$"([^"\n]*\uFFFD[^"\n]*)"/g;
+while ((m = re2.exec(content)) !== null) set.add(m[1]);
+console.log('unique', set.size);
+[...set].sort().forEach((s) => console.log(JSON.stringify(s)));

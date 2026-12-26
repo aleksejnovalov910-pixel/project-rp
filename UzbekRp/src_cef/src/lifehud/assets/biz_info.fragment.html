@@ -1,0 +1,22 @@
+<div id="biz_info">
+    <template>
+        <div v-if="loaded" id="biz-dialog-block">
+            <div id="biz-dialog-content">
+                <div id="biz-dialog-header">{{ name }}</div>
+                <div id="biz-dialog-content-area">
+                    <div class="biz-line"><span class="biz-label">Владелец:</span> <span class="biz-value">{{ owner }}</span></div>
+                    <div class="biz-line"><span class="biz-label">Тип:</span> <span class="biz-value">{{ type }}</span></div>
+                    <div class="biz-line"><span class="biz-label">Гос. цена:</span> <span class="biz-value">{{ fmtMoney(price) }}</span> <span class="biz-money">$</span></div>
+                    <div class="biz-line"><span class="biz-label">Аренда:</span> <span class="biz-value">{{ fmtMoney(rent) }}</span> <span class="biz-money">$</span></div>
+                    <div class="biz-line"><span class="biz-label">Налог:</span> <span class="biz-value">{{ tax }} %</span></div>
+                    <div class="biz-line biz-line-roof"><span class="biz-label">Крыша:</span> <span class="biz-value">{{ mafia }}</span></div>
+                </div>
+                <div id="biz-dialog-buttons-area">
+                    <button v-if="canWar" class="yk-btn green s-18" type="button" @click="declareWar">Забить стрелу</button>
+                    <button v-if="canBuy" class="yk-btn green s-18" type="button" @click="buy">Купить</button>
+                    <button class="yk-btn purple s-18" type="button" @click="closeMenu">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

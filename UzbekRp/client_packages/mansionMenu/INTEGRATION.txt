@@ -1,0 +1,42 @@
+mansionMenu — меню покупки особняка для организации
+
+ИСТОЧНИК В ПРОЕКТЕ
+  Оригинал UI:  PlayerDialog/UI/style.css + client_dialog_show (MSG)
+  Связанные события семьи: server_playerFamily_house_sellHouse, server_playerFamily_house_toggleDoor
+  Шаблон автономного меню: FamilyCreate/ (клиент) + PlayerDialog/ (стили диалога)
+
+ПОДКЛЮЧЕНИЕ КЛИЕНТА
+  require("./mansionMenu/clientMansionMenu.js");
+
+СЕРВЕР ОТКРЫВАЕТ МЕНЮ
+  player.call("client_menu_mansionBuy", JSON.stringify({
+    id: 12,
+    price: 30000000,
+    rent: 800
+  }));
+
+ПОДТВЕРЖДЕНИЕ С КЛИЕНТА
+  server_playerFamily_house_buy(houseId)
+
+ОТМЕНА С СЕРВЕРА
+  player.call("client_menu_cancelMansionBuy");
+
+СОБЫТИЯ UI -> КЛИЕНТ
+  client_mansionMenu_taskClose
+
+ЗАКРЫТИЕ МЕНЮ (клиент -> сервер)
+  server_playerFamily_house_buyMenuClosed
+
+ФАЙЛЫ
+  index.html              — CEF интерфейс
+  mansionMenu.js          — Vue логика меню
+  clientMansionMenu.js    — открытие/закрытие + курсор
+  mockData.js             — тестовые данные
+  UI/                     — style.css, dialog.css, script.js (MenuManager)
+  lib/                    — css, js, fonts (копия из FamilyCreate)
+
+ТЕСТ UI В БРАУЗЕРЕ
+  Открыть mansionMenu/index.html в Chrome/Edge.
+  Меню откроется с ценой 30 000 000$ и налогом 800$.
+  Все ресурсы локально в mansionMenu/, без ../../Lib и ../../Menu.
+  В RAGE: package://mansionMenu/...

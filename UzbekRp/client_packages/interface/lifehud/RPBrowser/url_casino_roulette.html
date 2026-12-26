@@ -1,0 +1,567 @@
+<html>
+<head>
+    <script src="./UI/script.js"></script>
+    <meta charset="utf-8" />
+    <style>html, body { margin: 0; min-height: 100%; }</style>
+</head>
+
+<body>
+
+<style>
+
+        body {
+            background: radial-gradient(60.97% 67.87% at 44.82% 35.65%, rgba(14, 67, 146, 0.85) 0%, #041528 100%) 100% 100% no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        #rouletteWrapper {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 1079px;
+            z-index: 1;
+            margin: 0 auto 20px;
+        }
+
+        #rouletteHeaderBlock {
+            position: relative;
+            padding: 15px 55px;
+            background: linear-gradient(90deg, #02427D -17.57%, rgba(0, 82, 157, 0) 49.79%, #02427D 100%);
+            border-radius: 20px;
+        }
+
+        #rouletteCaseBlock {
+            margin-top: 50px;
+        }
+
+        .gRoulette-prize-image-block {
+            position: relative;
+        }
+        .gRoulette-prize-image-block:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 65%;
+            height: 65%;
+            z-index: 0;
+            border-radius: 50%;
+        }
+        .gRoulette-prize-image-block.purple:before {
+            background: #8F00FF;
+            box-shadow: 0px 0px 20px rgba(255, 0, 199, 0.4);
+        }
+        .gRoulette-prize-image-block.teal:before {
+            background: #07A4C7;
+            box-shadow: 0px 0px 20px rgba(0, 163, 255, 0.4);
+        }
+        .gRoulette-prize-image-block.dark-blue:before {
+            background: #0F53D8;
+            box-shadow: 0px 0px 20px rgba(0, 71, 255, 0.4);
+        }
+        .gRoulette-prize-image-block.orange:before {
+            background: #FAB511;
+            box-shadow: 0px 0px 20px rgba(255, 245, 0, 0.4);
+        }
+        .gRoulette-prize-image-block.red:before {
+            background: #A90A00;
+            box-shadow: 0px 0px 20px rgba(255, 0, 0, 0.4);
+        }
+        .gRoulette-prize-image-block.light-blue:before {
+            background: #0094FF;
+            box-shadow: 0px 0px 20px rgba(0, 133, 255, 0.4);
+        }
+        .gRoulette-prize-image-block.dark-orange:before {
+            background: #FF4D00;
+            box-shadow: 0px 0px 20px rgba(255, 122, 0, 0.4);
+        }
+        .gRoulette-prize-image-block.green:before {
+            background: #00FFB2;
+            box-shadow: 0px 0px 20px rgba(0, 255, 240, 0.4);
+        }
+        .gRoulette-prize-image-block.blue:before {
+            background: #007DF0;
+            box-shadow: 0px 0px 20px rgba(0, 133, 255, 0.4);
+        }
+        .gRoulette-prize-image-block.light-green:before {
+            background: #BDFF00;
+            box-shadow: 0px 0px 20px rgba(82, 255, 0, 0.4);
+        }
+        .gRoulette-prize-image {
+            position: relative;
+            height: 71px;
+            width: 72px;
+            z-index: 1;
+        }
+
+        #rouletteCaseSpinBlock {
+            margin-top: 50px;
+        }
+
+        #rouletteTableBlock {
+            position: relative;
+            background: rgba(0, 87, 255, 0.1);
+            border-radius: 20px;
+            padding: 28px 40px;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        #rouletteTableBlock::-webkit-scrollbar {
+            display: none;
+        }
+        #rouletteTableSpin {
+            white-space: nowrap;
+            margin-left: 0 !important;
+            transform: none !important;
+        }
+        .gRoulette-spin-prize-image-block {
+            display: inline-block;
+            position: relative;
+            width: 222px;
+            height: 222px;
+            background: #1C479E;
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+            border-radius: 22px;
+            padding: 1px;
+            margin-left: 37px;
+        }
+        .gRoulette-spin-prize-image-block.purple {
+            background: linear-gradient(180deg, #BD00FF 0%, #7000FF 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.teal {
+            background: linear-gradient(180deg, #00FFD1 0%, #00DACD 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.dark-blue {
+            background: linear-gradient(180deg, #00E0FF 0%, #0094FF 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.orange {
+            background: linear-gradient(180deg, #FAFF00 0%, #FF9900 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.red {
+            background: linear-gradient(180deg, #FF7A00 0%, #FF0000 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.light-blue {
+            background: linear-gradient(180deg, #00F0FF 0%, #0094FF 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.dark-orange {
+            background: linear-gradient(180deg, #FF7A00 0%, #FFB800 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(255, 184, 0, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.green {
+            background: linear-gradient(180deg, #00F0FF 0%, #00FF0A 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 255, 41, 0.3);
+        }
+        .gRoulette-spin-prize-image-block.light-green {
+            background: linear-gradient(180deg, #FAFF00 0%, #52FF00 100%);
+        }
+        .gRoulette-spin-prize-image-block.blue {
+            background: linear-gradient(180deg, #00FFE0 0%, #0066FF 100%);
+            box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.25), 0px 0px 20px rgba(0, 194, 255, 0.3);
+        }
+        .gRoulette-spin-prize-image-wrapper {
+            position: relative;
+            height: 100%;
+            background: #1C479E;
+            border-radius: 22px;
+        }
+        .gRoulette-spin-prize-image-block:first-child {
+            margin-left: 0px;
+        }
+
+        .gRoulette-spin-prize-image-wrapper:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 151px;
+            height: 151px;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        .gRoulette-spin-prize-image-block.purple .gRoulette-spin-prize-image-wrapper:before {
+            background: #8F00FF;
+            box-shadow: 0px 0px 20px rgba(255, 0, 199, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.teal .gRoulette-spin-prize-image-wrapper:before {
+            background: #07A4C7;
+            box-shadow: 0px 0px 20px rgba(0, 163, 255, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.dark-blue .gRoulette-spin-prize-image-wrapper:before {
+            background: #0F53D8;
+            box-shadow: 0px 0px 20px rgba(0, 71, 255, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.orange .gRoulette-spin-prize-image-wrapper:before {
+            background: #FAB511;
+            box-shadow: 0px 0px 20px rgba(255, 245, 0, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.red .gRoulette-spin-prize-image-wrapper:before {
+            background: #A90A00;
+            box-shadow: 0px 0px 20px rgba(255, 0, 0, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.light-blue .gRoulette-spin-prize-image-wrapper:before {
+            background: #0094FF;
+            box-shadow: 0px 0px 20px rgba(0, 133, 255, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.dark-orange .gRoulette-spin-prize-image-wrapper:before {
+            background: #FF4D00;
+            box-shadow: 0px 0px 20px rgba(255, 122, 0, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.green .gRoulette-spin-prize-image-wrapper:before {
+            background: #00FFB2;
+            box-shadow: 0px 0px 20px rgba(0, 255, 240, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.light-green .gRoulette-spin-prize-image-wrapper:before {
+            background: #BDFF00;
+            box-shadow: 0px 0px 20px rgba(82, 255, 0, 0.4);
+        }
+        .gRoulette-spin-prize-image-block.blue .gRoulette-spin-prize-image-wrapper:before {
+            background: #007DF0;
+            box-shadow: 0px 0px 20px rgba(0, 133, 255, 0.4);
+        }
+
+        .gRoulette-spin-prize-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 222px;
+            height: 222px;
+            z-index: 2;
+        }
+
+        #rouletteSpinStripe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        .roulette-slin-btn {
+            font-family: 'Geometria Bold';
+            font-size: 20px;
+        }
+        .roulette-slin-btn:hover {
+            text-shadow: 0px 0px 4px rgba(255, 255, 255, 0.69);
+            color: #fff;
+        }
+
+        .roulette-btn-opencase {
+            background: linear-gradient(90deg, #00D1FF 0%, #0066FF 100%); 
+            border-radius: 10px; 
+            box-shadow: none; 
+            padding: 20px 50px;
+        }
+        .roulette-btn-opencase:hover {
+            box-shadow: 0px 0px 10px rgba(0, 133, 255, 0.95);
+        }
+
+        .roulette-checkbox-block {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .roulette-checkbox {
+            position: relative;
+            width: 27px;
+            height: 27px;
+            appearance: none;
+            -webkit-appearance: none;
+            background: #0157A7;
+            border-radius: 6px;
+            border: none;
+        }
+        .roulette-checkbox:focus {
+            outline: none;
+        }
+        .roulette-checkbox-check {
+            content: '';
+            position: absolute;
+            top: 13.5px;
+            left: 13.5px;
+            transform: translate(-50%, -50%);
+        }
+
+    </style>
+
+    <div id="vueApp">
+    <div id="rouletteWrapper" v-if="load">
+
+        <div id="rouletteHeaderBlock">
+            <div class="d-flex center-align">
+                <div>
+                    <div class="menu-text s-15">Ваш баланс:</div>
+                    <div class="menu-text f-b s-20">{{ currentMoney }} {{ buyTypeShortName }}</div>
+                </div>
+                <div @click="openShop" class="d-flex" style="margin-left: 50px;">
+                    <svg width="23" height="25" viewBox="0 0 23 25" class="pe-none">
+                        <path d="M22.1368 19.6537H19.7226V17.122C19.7226 16.8686 19.6264 16.6255 19.4553 16.4464C19.2842 16.2672 19.0522 16.1665 18.8102 16.1665H18.7549C18.635 16.1664 18.5164 16.1911 18.4056 16.2391C18.2949 16.2871 18.1943 16.3574 18.1096 16.4462C18.0248 16.5349 17.9576 16.6403 17.9118 16.7562C17.866 16.8722 17.8424 16.9965 17.8425 17.122V19.6537H15.4277C15.1988 19.6537 14.9792 19.749 14.8173 19.9185C14.6555 20.088 14.5645 20.3179 14.5645 20.5577V20.6092C14.5645 20.8489 14.6555 21.0789 14.8173 21.2484C14.9792 21.4179 15.1988 21.5131 15.4277 21.5131H17.8425V24.0449C17.8425 24.2983 17.9386 24.5413 18.1097 24.7205C18.2808 24.8997 18.5129 25.0004 18.7549 25.0004H18.8102C19.0522 25.0004 19.2842 24.8997 19.4553 24.7205C19.6264 24.5413 19.7226 24.2983 19.7226 24.0449V21.5131H22.1368C22.3657 21.5131 22.5853 21.4179 22.7472 21.2484C22.909 21.0789 23 20.8489 23 20.6092V20.5577C23 20.3179 22.909 20.088 22.7472 19.9185C22.5853 19.749 22.3657 19.6537 22.1368 19.6537Z" fill="white"/>
+                        <path d="M11.6123 20.3836H1.76949V17.1407H4.37948C5.83322 17.1407 7.0503 15.9363 7.07739 14.4139C7.08408 14.0445 7.02038 13.6774 6.89003 13.3341C6.75967 12.9908 6.56527 12.6782 6.3182 12.4145C6.07112 12.1507 5.77632 11.9413 5.45103 11.7983C5.12575 11.6553 4.7765 11.5816 4.42371 11.5816H1.76949V8.33874H17.2525C18.0402 8.33951 18.8103 8.09435 19.4643 7.63458V13.4833C19.4643 13.729 19.5576 13.9647 19.7235 14.1384C19.8894 14.3122 20.1144 14.4098 20.3491 14.4098C20.5837 14.4098 20.8088 14.3122 20.9747 14.1384C21.1406 13.9647 21.2338 13.729 21.2338 13.4833V4.16937C21.2338 3.06358 20.8144 2.00309 20.0677 1.22118C19.3211 0.439272 18.3084 0 17.2525 0L4.42371 0C4.18907 0 3.96403 0.0976159 3.79811 0.271373C3.63219 0.445131 3.53897 0.680796 3.53897 0.926527V3.24284H2.65423C2.41958 3.24284 2.19454 3.34046 2.02862 3.51422C1.8627 3.68797 1.76949 3.92364 1.76949 4.16937V6.48569H0.884743C0.650095 6.48569 0.425057 6.5833 0.259135 6.75706C0.0932137 6.93082 0 7.16648 0 7.41221L0 21.3101C0 21.5558 0.0932137 21.7915 0.259135 21.9653C0.425057 22.139 0.650095 22.2366 0.884743 22.2366H11.6123C11.8469 22.2366 12.0719 22.139 12.2379 21.9653C12.4038 21.7915 12.497 21.5558 12.497 21.3101C12.497 21.0644 12.4038 20.8287 12.2379 20.655C12.0719 20.4812 11.8469 20.3836 11.6123 20.3836ZM5.30846 1.85305H17.2138C18.4248 1.85305 19.44 2.85544 19.4638 4.12304C19.4736 4.66477 19.302 5.19299 18.9788 5.61608C18.6556 6.03918 18.2011 6.33044 17.6943 6.43936V4.16937C17.6943 3.92364 17.6011 3.68797 17.4352 3.51422C17.2693 3.34046 17.0442 3.24284 16.8096 3.24284H5.30846V1.85305ZM3.53897 5.0959H15.9254V6.48569H3.53897V5.0959ZM1.76949 13.4346H4.39828C4.87383 13.4346 5.28302 13.8168 5.30735 14.3148C5.31335 14.4403 5.29494 14.5656 5.25324 14.6834C5.21153 14.8011 5.14742 14.9087 5.06477 14.9997C4.98213 15.0907 4.88269 15.1632 4.77249 15.2127C4.66229 15.2622 4.54363 15.2877 4.42371 15.2877H1.76949V13.4346Z" fill="white"/>
+                    </svg>                        
+                    <div class="menu-text s-18 pe-none" style="margin-left: 15px;">Пополнить</div>   
+                </div>
+                <div class="ml-auto">
+                    <div v-if="!openGiftList" @click="getGiftList" class="d-flex">
+                        <svg width="25" height="25" viewBox="0 0 25 25" class="pe-none">
+                            <path d="M15.6338 8.06934H11.4789C11.1677 8.06934 10.9155 8.32739 10.9155 8.6457V24.4238C10.9155 24.7421 11.1677 25.0002 11.4789 25.0002H15.6338C15.945 25.0002 16.1972 24.7421 16.1972 24.4238V8.6457C16.1972 8.32739 15.945 8.06934 15.6338 8.06934Z" fill="white"/>
+                            <path d="M14.1549 3.38623H12.9577C12.6077 3.38623 12.3239 3.67654 12.3239 4.03465V6.34012C12.3239 6.69823 12.6077 6.98854 12.9577 6.98854H14.1549C14.505 6.98854 14.7887 6.69823 14.7887 6.34012V4.03465C14.7887 3.67654 14.505 3.38623 14.1549 3.38623Z" fill="white"/>
+                            <path d="M11.6549 6.33966C10.4601 6.00883 9.23045 5.82739 7.99293 5.79932C7.1706 5.8027 6.35279 5.92396 5.56335 6.15955C7.18307 7.56444 9.85913 7.42035 11.831 6.84398C11.7514 6.6843 11.6922 6.5148 11.6549 6.33966Z" fill="white"/>
+                            <path d="M12.5352 2.84577C11.6801 1.51586 10.3767 0.554218 8.87327 0.144041C8.31036 -0.0158688 7.72048 -0.0503809 7.14342 0.042834C6.56636 0.136049 6.01556 0.354821 5.5282 0.684387C5.15923 1.00655 4.85931 1.40322 4.64724 1.84954C4.43516 2.29586 4.31552 2.7822 4.29581 3.27805C4.91769 3.09953 5.55409 2.97896 6.19722 2.91782C6.162 1.8011 6.86623 1.3328 8.662 1.72906C9.40144 1.87315 10.2817 2.48554 10.9859 3.27805L11.8662 3.49418C12.014 3.20908 12.249 2.98133 12.5352 2.84577Z" fill="white"/>
+                            <path d="M22.9578 2.73767C22.8348 2.27863 22.6215 1.85013 22.3308 1.47846C22.0402 1.10679 21.6784 0.79979 21.2676 0.576282C19.3662 -0.39634 16.5845 0.324121 14.331 2.73767C14.6267 2.82082 14.8916 2.99186 15.0921 3.22913C15.2927 3.4664 15.42 3.75922 15.4578 4.07052C17.1479 1.94516 19.3662 1.65697 20.4226 2.19732C20.7954 2.40512 21.0736 2.75439 21.1972 3.16994C21.253 3.46414 21.2473 3.76707 21.1805 4.05886C21.1138 4.35065 20.9875 4.6247 20.8099 4.86303C20.2113 5.7636 17.7465 5.90769 15.6691 5.2953H15.493V6.05179C15.4829 6.41765 15.3596 6.77082 15.1409 7.06043C16.1483 7.35932 17.1907 7.51686 18.2395 7.52873C19.9648 7.52873 21.5845 7.06043 22.3592 5.87167C22.6854 5.43025 22.9088 4.91852 23.0125 4.37544C23.1163 3.83236 23.0975 3.27223 22.9578 2.73767Z" fill="white"/>
+                            <path d="M1.51408 10.0143C1.73194 8.87297 2.27035 7.82141 3.06338 6.98834C3.71287 6.33894 4.51228 5.86807 5.38732 5.61946L5.70423 5.54741H5.91549C6.50319 5.40048 7.10629 5.32789 7.71127 5.33128C8.44067 5.29705 9.1716 5.33323 9.89437 5.43935H9.85916L11.6197 5.79958V4.32263C11.6142 4.21332 11.6261 4.10382 11.6549 3.99842H11.5141C7.39437 2.95375 3.34507 3.13387 1.44366 5.51139C0 7.34857 0 8.06903 0 8.06903" fill="white"/>
+                            <path d="M10.2113 24.4237V13.4727H3.38028C3.14345 13.4725 2.91577 13.5662 2.74506 13.7341C2.57435 13.9021 2.47389 14.1311 2.46478 14.3732V23.7032C2.46478 23.9516 2.56124 24.1898 2.73292 24.3655C2.90461 24.5411 3.13747 24.6398 3.38028 24.6398H10.2465C10.2182 24.5716 10.2061 24.4975 10.2113 24.4237Z" fill="white"/>
+                            <path d="M23.7324 13.4727H16.9014V24.4237C16.9065 24.4975 16.8945 24.5716 16.8662 24.6398H23.7324C23.9752 24.6398 24.208 24.5411 24.3797 24.3655C24.5514 24.1898 24.6479 23.9516 24.6479 23.7032V14.3732C24.6388 14.1311 24.5383 13.9021 24.3676 13.7341C24.1969 13.5662 23.9692 13.4725 23.7324 13.4727Z" fill="white"/>
+                            <path d="M10.2113 8.60931C10.2004 8.54688 10.213 8.48257 10.2465 8.4292H3.02816C2.79134 8.42902 2.56366 8.52274 2.39295 8.69067C2.22224 8.8586 2.12178 9.08767 2.11267 9.32978V11.8154C2.11267 12.0638 2.20912 12.302 2.38081 12.4776C2.5525 12.6533 2.78536 12.752 3.02816 12.752H10.2113V8.60931Z" fill="white"/>
+                            <path d="M24.0845 8.4292H16.8662C16.8996 8.48257 16.9122 8.54688 16.9014 8.60931V12.752H24.0845C24.3273 12.752 24.5602 12.6533 24.7318 12.4776C24.9035 12.302 25 12.0638 25 11.8154V9.32978C24.9909 9.08767 24.8904 8.8586 24.7197 8.69067C24.549 8.52274 24.3213 8.42902 24.0845 8.4292Z" fill="white"/>
+                        </svg>                                                
+                        <div class="menu-text s-18 pe-none" style="margin-left: 15px;">Мои призы</div>   
+                    </div>
+                    <div @click="openGiftList = false" v-else class="d-flex">                                             
+                        <div class="menu-text s-18 pe-none" style="margin-left: 15px;">Назад</div>   
+                    </div>
+                </div>
+            </div>
+            <svg style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" width="140" height="127" viewBox="0 0 140 127">
+                <g clip-path="url(#clip0)">
+                <path d="M17.9275 32.7722C23.2601 23.8923 30.8159 16.5409 39.8569 11.4362C48.8978 6.33143 59.1147 3.64799 69.5094 3.64799C79.9041 3.64799 90.1209 6.33143 99.1619 11.4362C108.203 16.5409 115.759 23.8923 121.091 32.7722H125.319C119.808 22.8448 111.724 14.5687 101.909 8.8055C92.0936 3.04226 80.9056 0.00244141 69.5094 0.00244141C58.1132 0.00244141 46.9252 3.04226 37.11 8.8055C27.2947 14.5687 19.211 22.8448 13.7001 32.7722H17.9275Z" fill="white"/>
+                <path d="M119.872 96.1533C114.417 104.502 106.953 111.362 98.1582 116.111C89.3632 120.86 79.5155 123.347 69.5094 123.347C59.5033 123.347 49.6556 120.86 40.8606 116.111C32.0656 111.362 24.6019 104.502 19.1472 96.1533H14.8097C20.4714 105.561 28.4863 113.348 38.0729 118.755C47.6595 124.162 58.4904 127.004 69.5094 127.004C80.5284 127.004 91.3593 124.162 100.946 118.755C110.532 113.348 118.547 105.561 124.209 96.1533H119.872Z" fill="white"/>
+                <path d="M22.9986 53.0689C29.9037 53.3701 54.0028 49.0899 54.2962 64.8143C54.2962 68.7933 54.2962 76.8518 38.2027 76.8518H26.0981V64.7961L18.0009 68.7751V84.8737H41.2013C44.0589 84.9288 46.8993 84.421 49.559 83.3794C52.2187 82.3379 54.6451 80.7832 56.6988 78.8048C58.5567 76.9784 60.0208 74.7942 61.0015 72.3855C61.9822 69.9768 62.4589 67.3944 62.4026 64.7961C62.4595 62.1936 61.9831 59.6069 61.0024 57.1937C60.0218 54.7805 58.5575 52.5915 56.6988 50.76C54.6429 48.7865 52.2154 47.2369 49.5558 46.2001C46.8963 45.1633 44.057 44.6597 41.2013 44.7185H16.0018L22.9986 53.0689Z" fill="white"/>
+                <path d="M140 75.5558V36.1489H17.4232C12.8023 36.1489 8.37062 37.9758 5.10314 41.2276C1.83565 44.4795 0 48.8899 0 53.4887H0V92.9047H122.595C127.216 92.9047 131.648 91.0778 134.915 87.826C138.183 84.5741 140.018 80.1637 140.018 75.5649L140 75.5558ZM122.999 60.8261C123.007 62.6643 122.56 64.4762 121.696 66.1011C120.61 68.1669 118.97 69.8931 116.958 71.0883C114.946 72.2835 112.641 72.9011 110.298 72.8727H90.7015L98.7987 64.796H107.694C113.095 64.796 116.295 62.6057 115.094 56.2357C113.994 52.0559 112.994 53.0506 102.797 52.7495H86.6942V80.9311L78.597 84.8736V49.3819C78.5802 48.978 78.7254 48.5841 79.0005 48.2868L82.3017 45.0105C82.4873 44.8259 82.7364 44.7182 82.9986 44.7093H110.096C113.168 44.7022 116.142 45.7781 118.493 47.7461C120.843 49.7141 122.416 52.447 122.934 55.4599C122.991 55.8868 123.024 56.3163 123.035 56.7467L122.999 60.8261ZM69.9954 88.8983H3.97066V53.4613C3.97426 51.708 4.32528 49.9727 5.00362 48.3546C5.68197 46.7365 6.67432 45.2674 7.92387 44.0315C9.17341 42.7956 10.6556 41.817 12.2856 41.1519C13.9157 40.4868 15.6615 40.1481 17.4232 40.1553H69.9954V88.8983Z" fill="white"/>
+                <path d="M71.5268 32.8541L73.3608 7.45594C72.0587 7.30079 70.674 7.30079 69.2985 7.30079C62.1946 7.29646 55.1538 8.62789 48.5465 11.2251L57.1481 32.8541H71.5268Z" fill="white"/>
+                <path d="M108.317 32.854L113.59 28.7381C112.737 27.6521 111.848 26.6117 110.922 25.5896C106.132 20.3668 100.395 16.0908 94.0119 12.9863L84.2641 32.854H108.317Z" fill="white"/>
+                <path d="M37.3957 32.8542L28.6841 24.522C27.7671 25.5076 26.8501 26.5389 25.9331 27.5884C24.5377 29.2644 23.2454 31.0229 22.0633 32.8542H37.3957Z" fill="white"/>
+                <path d="M103.448 95.9619L109.922 102.149C110.839 101.164 111.756 100.133 112.673 99.0831C113.59 98.0336 114.305 97.0206 115.076 95.9619H103.448Z" fill="white"/>
+                <path d="M27.5103 95.9619L24.9794 97.9423C25.8322 99.0192 26.7217 100.06 27.6479 101.082C32.4371 106.305 38.1742 110.581 44.5576 113.685L53.2508 95.9619H27.5103Z" fill="white"/>
+                <path d="M66.9418 95.9619L65.227 119.215C66.5933 119.316 67.978 119.371 69.3535 119.371C76.4586 119.369 83.4995 118.031 90.1055 115.428L82.3567 95.9619H66.9418Z" fill="white"/>
+                </g>
+                <defs>
+                <clipPath id="clip0">
+                <rect width="140" height="127" fill="white"/>
+                </clipPath>
+                </defs>
+            </svg>                
+        </div>
+
+        <div v-if="currentCase == null && roulette[currentCaseIndex] && !openGiftList" id="rouletteCaseBlock">
+            <div class="d-flex center-align">
+                <svg @click="selectCase(-1)" width="23" height="37" viewBox="0 0 23 37">
+                    <path d="M1.22164 17.0563L17.6871 0.591093C18.0679 0.209966 18.5763 0 19.1184 0C19.6604 0 20.1688 0.209966 20.5496 0.591093L21.7622 1.80336C22.5512 2.59329 22.5512 3.87715 21.7622 4.66587L7.93573 18.4923L21.7775 32.3341C22.1584 32.7153 22.3686 33.2233 22.3686 33.7651C22.3686 34.3074 22.1584 34.8155 21.7775 35.1969L20.565 36.4089C20.1838 36.79 19.6758 37 19.1337 37C18.5916 37 18.0833 36.79 17.7024 36.4089L1.22164 19.9287C0.839914 19.5464 0.630251 19.0359 0.631454 18.4932C0.630251 17.9485 0.839914 17.4383 1.22164 17.0563Z" fill="#1A4D9A"/>
+                </svg>                    
+                <div @click="openCase(roulette[currentCaseIndex])" class="flex-1">
+                    <div class="menu-text f-b s-30 pe-none" style="text-align: right;">{{ roulette[currentCaseIndex].name }}</div>
+                    <div class="menu-text f-m s-20 pe-none" style="text-align: right; color: #3577D9;">
+                        {{ roulette[currentCaseIndex].donatePrice > 0 ? roulette[currentCaseIndex].donatePrice + ' DP' : '' }}
+                        {{ roulette[currentCaseIndex].donatePrice > 0 && roulette[currentCaseIndex].bpPrice > 0 ? ' | ' : '' }}
+                        {{ roulette[currentCaseIndex].bpPrice > 0 ? roulette[currentCaseIndex].bpPrice + ' BP' : '' }}
+                        {{ roulette[currentCaseIndex].specialName ? roulette[currentCaseIndex].specialPrice + ' ' + roulette[currentCaseIndex].specialName : '' }}
+                    </div>
+                    <div class="mt-20" style="text-align: right;">
+                        <button @click="openCase(roulette[currentCaseIndex])" class="roulette-btn-opencase menu-btn menu-text f-m s-25">Открыть</button>
+                    </div>
+                </div>
+                <div @click="openCase(roulette[currentCaseIndex])" class="flex-1">
+                    <img class="roulette-case-image pe-none" :src="'https://files.gta5rp.com/Roulette/' + roulette[currentCaseIndex].image">
+                </div>
+                <svg @click="selectCase(+1)" width="23" height="37" viewBox="0 0 23 37">
+                    <path d="M21.7784 17.0563L5.31292 0.591093C4.9321 0.209966 4.42373 0 3.88167 0C3.33961 0 2.83124 0.209966 2.45041 0.591093L1.23784 1.80336C0.448817 2.59329 0.448817 3.87715 1.23784 4.66587L15.0643 18.4923L1.2225 32.3341C0.841675 32.7153 0.631409 33.2233 0.631409 33.7651C0.631409 34.3074 0.841675 34.8155 1.2225 35.1969L2.43507 36.4089C2.8162 36.79 3.32426 37 3.86633 37C4.40839 37 4.91676 36.79 5.29758 36.4089L21.7784 19.9287C22.1601 19.5464 22.3698 19.0359 22.3686 18.4932C22.3698 17.9485 22.1601 17.4383 21.7784 17.0563Z" fill="#1A4D9A"/>
+                </svg>                    
+            </div>
+            <div style="margin-top: auto;">
+                <div style="background: linear-gradient(90deg, rgba(0, 133, 255, 0) 1.46%, rgba(0, 133, 255, 0.2) 50.73%, rgba(0, 133, 255, 0) 100%); padding: 10px 0px;">
+                    <div class="menu-text f-b s-22 text-center">Возможные призы</div>
+                </div>
+                <div class="d-flex center mt-10" style="flex-wrap: wrap;">
+                    <div v-for="i in currentCasePrizeList">
+                        <div :class="'gRoulette-prize-image-block ' + i.imageClass">
+                            <img class="gRoulette-prize-image" :src="'https://files.gta5rp.com/Roulette/' + i.image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="currentCase !== null && !openGiftList" id="rouletteCaseSpinBlock">
+
+            <div class="d-flex center-align" @click="!blockSpin && (currentCase = null)">
+                <svg width="9" height="14" viewBox="0 0 9 14" style="margin-top: -4px;">
+                    <path d="M0.22329 6.45372L6.45347 0.223657C6.59757 0.0794465 6.78992 0 6.99503 0C7.20013 0 7.39249 0.0794465 7.53658 0.223657L7.99539 0.682352C8.29394 0.981244 8.29394 1.46703 7.99539 1.76547L2.76376 6.9971L8.0012 12.2345C8.14529 12.3787 8.22485 12.571 8.22485 12.776C8.22485 12.9812 8.14529 13.1734 8.0012 13.3178L7.54239 13.7763C7.39818 13.9206 7.20593 14 7.00083 14C6.79573 14 6.60337 13.9206 6.45927 13.7763L0.22329 7.54059C0.0788527 7.39592 -0.000479698 7.20277 -2.38419e-05 6.99744C-0.000479698 6.79131 0.0788527 6.59827 0.22329 6.45372Z" fill="#2D59AD"/>
+                </svg>
+                <div class="menu-text s-18 ml-10" style="color: #2D59AD;">Назад</div>              
+            </div>
+
+            <div id="rouletteTableBlock" style="margin-top: 20px;">
+                <div id="rouletteTableSpin">
+                    <div v-for="i in randomPrizeList" :class="'gRoulette-spin-prize-image-block ' + i.imageClass">
+                        <div class="gRoulette-spin-prize-image-wrapper">
+                            <img class="gRoulette-spin-prize-image" :src="'https://files.gta5rp.com/Roulette/' + i.image">
+                        </div>
+                    </div>
+                </div>
+
+                <svg id="rouletteSpinStripe" viewBox="0 0 197 279">
+                    <path d="M96.3431 256.418C96.2366 259.829 95.2748 263.159 93.5462 266.101C89.8454 272.402 83.0317 276.223 75.7313 276.359L2.35762 278.437L90.2499 278.99L98.2329 270.997L106.235 278.99L197 278.57L120.87 276.498C113.235 276.387 106.162 272.171 102.699 265.357C101.57 263.137 100.862 260.728 100.61 258.25V29.8697V22.5944L100.663 22.5786C100.769 19.1673 101.73 15.8375 103.46 12.8962C107.161 6.59518 113.975 2.77409 121.275 2.63807L194.642 0.559879L106.402 0L98.2614 8.16095L90.1077 0L0 0.417537L76.1295 2.4894C83.7649 2.60012 90.8378 6.8166 94.3015 13.63C95.4298 15.85 96.138 18.2598 96.3905 20.7377V249.118V256.393L96.3431 256.418Z" fill="url(#paint0_linear)"/>
+                    <defs>
+                    <linearGradient id="paint0_linear" x1="98.5" y1="0" x2="98.5" y2="278.99" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF4D00"/>
+                    <stop offset="1" stop-color="#FFB800"/>
+                    </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="d-flex center" style="margin-top: 35px; position: relative;">
+                <button @click.capture="spinRoulette(1)"
+                    class="menu-btn roulette-slin-btn"
+                    :disabled="blockSpin"
+                    style="
+                        width: 257px; height: 60px; 
+                        background: linear-gradient(90deg, #FFE600 1.46%, #EA7000 100%); 
+                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); 
+                        border-radius: 142px 20px; z-index: 5;">
+                        Крутить x1
+                </button>
+                <button @click.capture="spinRoulette(2)"
+                    class="menu-btn roulette-slin-btn" 
+                    :disabled="blockSpin"
+                    style="
+                        width: 257px; height: 60px;
+                        background: linear-gradient(90deg, #203662 1.46%, #F26600 100%);
+                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); color: #7C2D00;
+                        border-radius: 20px 10px 40px; z-index: 4; margin-left: -170px; padding-left: 170px;">
+                        x2
+                </button>
+                <button @click.capture="spinRoulette(3)"
+                    class="menu-btn roulette-slin-btn" 
+                    :disabled="blockSpin"
+                    style="
+                        width: 257px; height: 60px;
+                        background: linear-gradient(90deg, #203662 1.46%, #F04901 100%);
+                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); color: #852000;
+                        border-radius: 20px 10px 40px; z-index: 3; margin-left: -170px; padding-left: 170px;">
+                        x3
+                </button>
+                <button @click.capture="spinRoulette(5)"
+                    class="menu-btn roulette-slin-btn" 
+                    :disabled="blockSpin"
+                    style="
+                        width: 257px; height: 60px;
+                        background: linear-gradient(90deg, #203662 1.46%, #DC3500 100%); color: #720000;
+                        border-radius: 20px 10px 40px; z-index: 2; margin-left: -170px; padding-left: 170px;">
+                        x5
+                </button>
+
+                <div style="position: absolute; right: 80px; top: 10px;">
+                    <div class="d-flex column">
+                        <div class="menu-text f-b s-18">Крутить за:</div>
+                        <div v-if="currentCase.donatePrice > 0 && currentCase.bpPrice > 0" class="mt-15">
+                            <div class="d-flex center-align" style="background: #0157A7; border-radius: 8px; padding: 10px 15px 8px 15px; position: relative;">
+                                <div @click="startSelectBuyType = !startSelectBuyType" class="menu-text f-b s-18">{{ buyTypeShortName }}</div>
+                                <div @click="startSelectBuyType = !startSelectBuyType" class="ml-auto">
+                                    <svg width="13" height="9" viewBox="0 0 13 9" class="pe-none">
+                                        <path d="M7.00726 8.1113L12.7923 2.32613C12.9262 2.19233 13 2.01371 13 1.82326C13 1.6328 12.9262 1.45419 12.7923 1.32038L12.3664 0.894346C12.0888 0.617121 11.6378 0.61712 11.3606 0.894346L6.50269 5.75229L1.63936 0.888955C1.50545 0.755151 1.32694 0.681274 1.13659 0.681274C0.946033 0.681274 0.767521 0.755151 0.633506 0.888955L0.20768 1.31499C0.0737705 1.4489 -9.95031e-07 1.62741 -1.00336e-06 1.81787C-1.01168e-06 2.00832 0.0737705 2.18694 0.20768 2.32074L5.99802 8.1113C6.13236 8.24542 6.31171 8.31908 6.50238 8.31866C6.69378 8.31908 6.87303 8.24542 7.00726 8.1113Z" fill="white"/>
+                                    </svg>                                        
+                                </div>
+                                <div v-if="startSelectBuyType" style="position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: 100%; background: #00407A; border-radius: 8px; padding: 5px;">
+                                    <div @click="buyType = 0, startSelectBuyType = false" class="menu-text f-m s-17 text-center">DP</div>
+                                    <div @click="buyType = 1, startSelectBuyType = false" class="menu-text f-m s-17 text-center mt-5">BP</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-text f-m s-18 mt-10 text-center" style="color: #2462BE;">1x = {{ currentCasePrice }} {{ buyTypeShortName }}</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex center" style="margin-top: 20px;">
+                <div @click="instantSpin = !instantSpin" class="roulette-checkbox-block mt-20">
+                    <input type="checkbox" class="roulette-checkbox pe-none" v-model="instantSpin" disabled>
+                    <span class="menu-text s-18 ml-5">Моментальная прокрутка</span>
+                    <svg v-if="instantSpin" class="roulette-checkbox-check" width="20" height="20" viewBox="0 0 13 11" fill="none">
+                        <path d="M4.97794 10.3564C4.85384 10.4812 4.68454 10.5508 4.50867 10.5508C4.3328 10.5508 4.16349 10.4812 4.0394 10.3564L0.291697 6.60806C-0.0972324 6.21914 -0.0972324 5.58846 0.291697 5.20026L0.760965 4.73087C1.15002 4.34194 1.77996 4.34194 2.16889 4.73087L4.50867 7.07077L10.8311 0.74824C11.2201 0.359311 11.8507 0.359311 12.239 0.74824L12.7083 1.21763C13.0972 1.60656 13.0972 2.23711 12.7083 2.62543L4.97794 10.3564Z" fill="white"/>
+                    </svg>                                     
+                </div>
+            </div>
+
+            <div v-if="currentCase.desc" class="d-flex center text-center" style="margin-top: 20px;">
+                <span class="menu-text s-16 ml-5">{{ currentCase.desc }}</span>
+            </div>
+
+        </div>
+
+        <div v-if="openGiftList" style="margin-top: 50px;">
+            <div class="menu-scroll" style="background: rgba(0, 87, 255, 0.1); backdrop-filter: blur(33px); border-radius: 20px; height: 100%; padding: 15px;">
+                <div class="d-flex wrap" style="justify-content: space-between;">
+                    <div v-for="g in giftList" style="margin: 5px;">
+                        <div :class="'gRoulette-spin-prize-image-block ' + g.imageClass">
+                            <div class="gRoulette-spin-prize-image-wrapper">
+                                <img class="gRoulette-spin-prize-image" :src="'https://files.gta5rp.com/Roulette/' + g.image">
+                            </div>
+                        </div>
+                        <div class="d-flex column mt-5">
+                            <button @click="takePrize(g)" class="menu-btn w-100" style="background: linear-gradient(90deg, #00D1FF 0%, #0066FF 100%); border-radius: 66px; box-shadow: none;">Забрать приз</button>
+                            <button v-if="g.price > 0" @click="sellPrize(g)" class="menu-btn w-100 mt-5" style="background: linear-gradient(90deg, #FFF500 0%, #FF9900 100%); border-radius: 66px; box-shadow: none; color: #6F3C00;">Продать +{{ g.price }}DP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-if="prizeModalOpen" style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; z-index: 9999;">
+        <img src="SiteImages/confetti.png" style="position: absolute; top: 0; left: 0; height: 100%; width: 100%;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+            <div style="position: absolute; top: 5%; left: 50%; transform: translateX(-50%); z-index: 99999;  width: 3000px;" class="menu-text f-b s-40 text-center">{{ prizeModalHeader }}</div>
+            <div :class="'gRoulette-prize-image-block ' + prizeModalImageClass">
+                <img style="z-index: 1; position: relative;" :src="'https://files.gta5rp.com/Roulette/' + prizeModalImage">
+            </div>
+            <div style="position: absolute; bottom: -10%; left: 50%; transform: translateX(-50%); z-index: 99999; width: 3000px;" class="menu-buttons text-center">
+                <button @click="prizeModalSell()" v-if="prizeModalGiftId != -1 && prizeModalGiftSellPrice > 0"
+                    class="menu-btn menu-text f-m s-20" 
+                    style="background: linear-gradient(90deg, #FFF500 0%, #F57A21 100%); border-radius: 66px; box-shadow: none; color: #6F3C00;">
+                        Продать за +{{ prizeModalGiftSellPrice }} DP
+                </button>
+                <button @click="prizeModalTakeGift()" v-if="prizeModalGiftId != -1"
+                    class="menu-btn menu-text f-m s-20" 
+                    style="background: linear-gradient(90deg, #00D1FF 0%, #0066FF 100%); border-radius: 66px; box-shadow: none;">
+                        Забрать приз
+                </button>
+                <button @click="prizeModalDeferF10()" v-if="prizeModalGiftId != -1"
+                    class="menu-btn menu-text f-m s-20" 
+                    style="background: linear-gradient(90deg, #A855F7 0%, #6366F1 100%); border-radius: 66px; box-shadow: none;">
+                        Отложить в F10
+                </button>
+                <button @click="prizeModalNext()"
+                    class="menu-btn menu-text f-m s-20" 
+                    style="background: linear-gradient(90deg, #61FF00 0%, #006299 100%); border-radius: 66px; box-shadow: none;">
+                        Продолжить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script>const vueApp=new Vue({el:"#vueApp",data:{load:!1,roulette:null,buyType:0,donate:0,bp:0,special:0,currentCase:null,currentCaseIndex:0,blockSpin:!1,blockRequest:!1,startSelectBuyType:!1,instantSpin:!1,randomPrizeList:[],needAddRoll:0,lastRandomOffset:0,rollNow:0,openGiftList:!1,giftList:[],prizeModalOpen:!1,prizeModalHeader:"",prizeModalImage:"",prizeModalImageClass:"",prizeModalGiftId:-1,prizeModalGiftSellPrice:-1,prizeModalResolve:null},computed:{currentMoney(){return 0===this.buyType?this.donate:2===this.buyType?this.special:this.bp},buyTypeShortName(){return 0===this.buyType?"DP":2===this.buyType?this.currentCase?this.currentCase.specialName:"":"BP"},currentCasePrice(){if(this.currentCase){if(0===this.buyType)return this.currentCase.donatePrice;if(1===this.buyType)return this.currentCase.bpPrice;if(2===this.buyType)return this.currentCase.specialPrice}return 0},currentCasePrizeList(){return this.roulette[this.currentCaseIndex]?this.roulette[this.currentCaseIndex].prizeList:[]}},methods:{selectCase(a){0>this.currentCaseIndex+a?this.currentCaseIndex=this.roulette.length-1:this.currentCaseIndex+a>=this.roulette.length?this.currentCaseIndex=0:this.currentCaseIndex+=a},openCase(a){this.instantSpin=!1,this.startSelectBuyType=!1,this.buyType=a.specialName?2:0<a.donatePrice?0:1,this.currentCase=a,this.randomPrizeList=this.getRandomPrizeList(this.currentCase.prizeList,4),this.$nextTick(()=>{this.$nextTick(()=>{this.$nextTick(()=>{const a=document.getElementById("rouletteTableSpin");a.style.marginLeft=`0px`})})})},async spinRoulette(a){var b=Math.floor;if(!this.blockSpin){this.blockSpin=!0;try{const c=this.currentCase,d=await mainBrowser.getAsync("server_gRoulette_spin",[this.currentCase.id,this.buyType,a]);0===this.buyType?this.donate-=a*this.currentCase.donatePrice:1===this.buyType?this.bp-=a*this.currentCase.bpPrice:2===this.buyType&&(this.special-=a*this.currentCase.specialPrice),await this._refreshSpinAsync();let e=0;for(const a of d[2]){let d=[];for(let a=0;a<c.donateCount;a++)d.push({name:"Donate Point",image:"dp.png",imageClass:["blue","dark-blue","light-blue","teal"][b(4*Math.random())]});let f=[];for(let a=0;a<c.moneyCount;a++)f.push({name:"Donate Point",image:"money.png",imageClass:["light-green","green","teal"][b(3*Math.random())]});await this._spinAsync([...this.getRandomPrizeList(c.prizeList,12),...this.getRandomPrizeList(c.prizeList.filter((a,b)=>b>=.6*c.prizeList.length),30),...this.getRandomPrizeList(c.prizeList.filter((a,b)=>3>b),4),...d,...f],{name:a[0][0],image:a[0][1],imageClass:a[0][2]},a,e++)}this.donate+=d[0],this.bp+=d[1]}catch(a){notifyError(`${a}`)}this.blockSpin=!1}},_refreshSpinAsync(){this.randomPrizeList=this.randomPrizeList.filter((a,b)=>4>b);const a=document.getElementById("rouletteTableSpin");return a.style.marginLeft=`0px`,this.needAddRoll=0,this.lastRandomOffset=0,this.rollNow=0,new Promise(a=>{this.$nextTick(()=>{this.$nextTick(()=>{setTimeout(a,100)})})})},_spinAsync(a,b,c,d){this.shuffleArray(a).forEach(a=>this.randomPrizeList.push(a)),this.randomPrizeList.push(b);const e=this.shuffleArray(a).filter((a,b)=>4>b);e.forEach(a=>this.randomPrizeList.push(a));const f=261;return new Promise(b=>{const g=document.getElementById("rouletteTableSpin"),h=(.5<Math.random()?-1:1)*(100*Math.random()),i=(a.length+this.needAddRoll)*f+(0===d?657:261)+h-this.lastRandomOffset,j=3,k=this.rollNow+i;let l=0,m=126;const n=new Audio("Sound/roulette_tick.mp3");n.loop=!1;const o=setInterval(()=>{var a=Math.max;const p=a(i/(1500/j)*(1-l/i),.25);if(this.rollNow+=p,l+=p,m-=p,0>=m&&(n.volume=.35*a(.2,1-l/i),n.currentTime=0,n.play(),m=f),g.style.marginLeft=`-${this.rollNow}px`,l>=i||this.instantSpin)return g.style.marginLeft=`-${k}px`,this.rollNow=k,clearInterval(o),this.needAddRoll=e.length,this.lastRandomOffset=h,void setTimeout(async()=>{await this.showPrizeModalAsync(c),setTimeout(b,500)},1e3)},j)})},showPrizeModalAsync(a){return new Promise(b=>{this.prizeModalHeader=a[1],this.prizeModalImage=a[0][1],this.prizeModalImageClass=a[0][2],this.prizeModalGiftId=a[2],this.prizeModalGiftSellPrice=a[3],this.prizeModalResolve=b,this.prizeModalOpen=!0})},prizeModalNext(){this.prizeModalResolve(),this.prizeModalOpen=!1},async prizeModalTakeGift(){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_playerGift_got",this.prizeModalGiftId),this.prizeModalResolve(),this.prizeModalOpen=!1}catch(a){notifyError(`Вы не можете сейчас забрать этот приз, попробуйте позже`)}this.blockRequest=!1}},async prizeModalSell(){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_playerGift_sell",this.prizeModalGiftId),this.donate+=this.prizeModalGiftSellPrice,this.prizeModalResolve(),this.prizeModalOpen=!1}catch(a){notifyError(`Вы не можете сейчас забрать этот приз, попробуйте позже`)}this.blockRequest=!1}},async getGiftList(){if(!(this.blockRequest||this.blockSpin)){this.blockRequest=!0;try{const a=await mainBrowser.getAsync("server_gRoulette_getPrizeList");this.giftList=a.map(a=>({id:a[0],price:a[1],image:a[2],imageClass:["red","orange","teal","blue","purple","green"][Math.floor(6*Math.random())]})),this.openGiftList=!0}catch(a){notifyError(`${a}`)}this.blockRequest=!1}},async takePrize(a){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_playerGift_got",a.id),this.giftList=this.giftList.filter(b=>b!=a)}catch(a){notifyError(`Вы не можете сейчас забрать этот приз, попробуйте позже`)}this.blockRequest=!1}},async sellPrize(a){if(!this.blockRequest){this.blockRequest=!0;try{await mainBrowser.getAsync("server_playerGift_sell",a.id),this.donate+=a.price,this.giftList=this.giftList.filter(b=>b!=a)}catch(a){notifyError(`${a}`)}this.blockRequest=!1}},openShop(){mp.trigger("__client_menu_playerMenu_endDonate"),rpc.triggerServer("server_player_mainMenuOpen",4)},playSound(a,b){const c=new Audio(a);c.volume=b,c.loop=!1,c.play()},getRandomPrizeList(a,b){let c=[];for(let d=0;d<b;d++)c.push(a[Math.floor(Math.random()*a.length)]);return c},shuffleArray(b){for(let a=b.length-1;0<a;a--){const c=Math.floor(Math.random()*(a+1));[b[a],b[c]]=[b[c],b[a]]}return b}}});(async()=>{try{const a=await rpc.callClient("__client_casinoRoulette_data");vueApp.roulette=a.roulette,vueApp.donate=a.donate,vueApp.bp=a.bp,vueApp.special=a.special,vueApp.load=!0}catch(a){notifyError(`${JSON.stringify(a)}`)}})();</script>
+    <script>window.vueApp=vueApp;</script>
+    <script src="../CasinoMenu/rouletteFix.js?v=63"></script>
+    
+    <script src="./browser-page.js"></script>
+</body>
+</html>

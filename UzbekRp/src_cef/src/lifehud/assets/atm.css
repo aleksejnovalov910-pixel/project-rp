@@ -1,0 +1,160 @@
+#lifehudAtmHost {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483639;
+    pointer-events: none;
+}
+
+#lifehudAtmHost.lifehud-atm-active {
+    pointer-events: auto;
+}
+
+#atmWrapperHost {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+body.atm-open #atmWrapperHost,
+#atmWrapperHost.atm-open {
+    display: flex !important;
+    pointer-events: auto;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#atmWrapperHost #atm {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    margin: auto;
+}
+
+#atmWrapperHost .content-block.center {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - 40px);
+    margin: auto;
+    pointer-events: auto;
+}
+
+:root {
+    --atm-firstColor: #4765e7;
+    --atm-secondColor: #c61417;
+    --atm-ico: url('package://interface/lifehud/Menu/UI/ATM/lombank-ico.png');
+}
+
+#atmBlock {
+    height: 700px;
+    width: 1000px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+    background: url('package://interface/lifehud/Menu/UI/ATM/atm.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+#atmWrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 100px 160px;
+    box-sizing: border-box;
+    height: 100%;
+}
+
+.atm-btn-exit {
+    display: flex;
+    align-items: center;
+    outline: none;
+    border: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    background: var(--atm-firstColor);
+    font-family: 'Geometria Medium';
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    box-shadow: 0px 3px 2px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.atm-btn-big {
+    display: flex;
+    align-items: center;
+    outline: none;
+    border: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 30px 40px;
+    border-radius: 10px;
+    background: var(--atm-firstColor);
+    font-family: 'Geometria Regular';
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0px 3px 2px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.atm-input-block {
+    padding: 10px 15px;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.atm-input {
+    width: 140px;
+    outline: none;
+    border: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: 'Geometria Regular';
+    font-size: 16px;
+    color: #909090;
+}
+
+.atm-btn-withfraw {
+    display: flex;
+    align-items: center;
+    outline: none;
+    border: none;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background: var(--atm-secondColor);
+    font-family: 'Geometria Medium';
+    font-size: 14px;
+    color: #fff;
+    text-transform: uppercase;
+    box-shadow: 0px 3px 2px 0px rgba(0, 0, 0, 0.2), inset 0px 1px 0px 0px rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+#atmWrapperHost .menu-text {
+    color: #fff;
+}

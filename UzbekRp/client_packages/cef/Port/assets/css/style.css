@@ -1,0 +1,41 @@
+#app {
+    display: flex;
+    align-items: center;
+
+    position: absolute;
+    left:50%; top:50%;
+    transform: translate(-50%, -50%);
+}
+.port_bigblock {
+    height: 10.393258426966293vh;
+    border-radius: 3.838951310861423vh;
+    background: rgba(35, 35, 35, 1);
+    position: relative;
+}
+.port_bigblock_line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    
+    width: .2vh;
+    height: 10.393258426966293vh;
+
+    background: rgb(255, 255, 255);
+}
+.port_smalblock {
+    width: 9.363295880149813vh;
+    height: 9.363295880149813vh;
+    background: rgb(100, 100, 100);
+    border-radius: 3.838951310861423vh;
+    position: absolute;
+    transition: left 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.port_smalblock span {
+    font-size: 9.363295880149813vh;
+    font-weight: 900;
+    font-style: italic;
+    color: rgb(255, 255, 255);
+}

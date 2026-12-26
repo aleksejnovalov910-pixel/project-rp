@@ -1,0 +1,18 @@
+<div id="driverSchool_theoryConfirm">
+    <template v-if="loaded">
+        <div class="driverSchool-dialog-root">
+            <div class="driverSchool-dialog-content">
+                <div class="driverSchool-dialog-header">СДАЧА ТЕСТА</div>
+                <div class="driverSchool-dialog-body">
+                    Тест состоит из 10 вопросов.<br>
+                    Можно допустить только одну ошибку.<br>
+                    Цена теста - 100$.
+                </div>
+                <div class="driverSchool-dialog-buttons">
+                    <button type="button" class="yk-btn green list-ml-10" @click="confirm()">Начать</button>
+                    <button type="button" class="yk-btn purple list-ml-10" @click="currentMenu.close()">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

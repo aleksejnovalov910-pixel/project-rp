@@ -1,0 +1,12 @@
+const fs = require("fs");
+const html = fs.readFileSync("../../Menu/__menu.html", "utf8");
+const start = html.indexOf('<div id="faction_police_dispatcher">');
+const scriptStart = html.indexOf("<script>const factionPoliceDispatcherMenu", start);
+const block = html.substring(start, scriptStart);
+const styleStart = html.lastIndexOf("<style>", start);
+const styleEnd = html.indexOf("</style>", styleStart) + 8;
+const style = html.substring(styleStart, styleEnd);
+const out = block.replace(/UI\/Police\//g, "Menu/UI/Police/");
+fs.writeFileSync("policeDispatcherMarkup.html", out.trim() + "\n");
+fs.writeFileSync("policeDispatcherStyle.html", style.trim() + "\n");
+console.log("written", out.length);

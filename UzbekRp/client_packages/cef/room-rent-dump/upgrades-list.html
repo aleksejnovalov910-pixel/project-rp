@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Улучшения помещения</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="roomRentStyles.css">
+</head>
+<body>
+    <div id="preview-bar" class="hidden"></div>
+
+    <div id="room-rent-root">
+        <div id="dialog-block">
+            <div id="dialog-content" class="buttons-vertical-mode">
+                <div id="dialog-header"></div>
+                <div id="dialog-content-area">
+                    <div id="dialog-list-box"></div>
+                </div>
+                <div id="dialog-buttons-area" class="buttons-vertical-mode">
+                    <button type="button" class="yk-btn" id="btn-back">Назад</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="roomRentCommon.js"></script>
+    <script>
+        (function () {
+            var state = RoomRent.getRoomState();
+            var listBox = document.getElementById('dialog-list-box');
+
+            document.getElementById('dialog-header').textContent = RoomRent.LOCATION_TITLE;
+
+            function goBack() {
+                window.location.href = RoomRent.buildManageUrl(state);
+            }
+
+            function renderList() {
+                var items = RoomRent.getUpgradeList(state);
+                listBox.innerHTML = '';
+
+                if (!items.length) {
+                    listBox.innerHTML = '<div class="room-muted-text">Все улучшения уже куплены.</div>';
+                    return;
+                }
+
+                items.forEach(function (item) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'dialog-list-item';
+                    btn.textContent = item.label;
+                    btn.addEventListener('click', function () {
+                        window.location.href = RoomRent.buildUpgradeDetailUrl(
+                            state,
+                            item.upgradeId,
+                            item.slotLevel
+                        );
+                    });
+                    listBox.appendChild(btn);
+                });
+            }
+
+            document.getElementById('btn-back').addEventListener('click', goBack);
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    goBack();
+                }
+            });
+
+            renderList();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+#shop247Wrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    pointer-events: auto;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#shop247Wrapper.shop247-open {
+    display: flex;
+}
+
+#shop247Wrapper #shop_247 {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    margin: auto;
+}
+
+#shop247Wrapper .content-block.center {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - 40px);
+    margin: auto;
+}
+
+#shop247Wrapper .yk-block.d-flex.flex-1.mt-20 {
+    flex: 0 0 auto;
+}
+
+#shop247Wrapper .yk-scroll.text-center.flex-1 {
+    min-height: 0;
+    max-height: 520px;
+}
+
+#shop247Wrapper .yk-tab-button {
+    fill: #4D5E77;
+}
+
+#shop247Wrapper .yk-tab-button .yk-tab-button-ico,
+#shop247Wrapper .yk-tab-button .yk-tab-button-ico path {
+    fill: #4D5E77;
+}
+
+#shop247Wrapper .yk-tab-button.active {
+    fill: #FA5C01;
+    color: #fff;
+}
+
+#shop247Wrapper .yk-tab-button.active .yk-tab-button-ico,
+#shop247Wrapper .yk-tab-button.active .yk-tab-button-ico path {
+    fill: #FA5C01;
+}

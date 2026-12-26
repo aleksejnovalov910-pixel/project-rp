@@ -1,0 +1,72 @@
+#demoPanel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    overflow-y: auto;
+    background: rgba(12, 18, 32, 0.94);
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 100000;
+    font-family: 'Geometria Regular', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #dce8ff;
+}
+
+#demoPanel h2 {
+    margin: 0 0 12px;
+    font-family: 'Geometria Bold', sans-serif;
+    font-size: 18px;
+}
+
+#demoPanel label {
+    display: block;
+    margin: 10px 0 4px;
+    opacity: 0.85;
+}
+
+#demoPanel select,
+#demoPanel input[type="number"],
+#demoPanel input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+}
+
+#demoPanel .row-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+#demoPanel button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ff5c00, #ffc702);
+    color: #1a1200;
+    font-family: 'Geometria Bold', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#actionLog {
+    margin-top: 14px;
+    padding: 8px;
+    min-height: 80px;
+    max-height: 160px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+    font-size: 11px;
+    word-break: break-word;
+}

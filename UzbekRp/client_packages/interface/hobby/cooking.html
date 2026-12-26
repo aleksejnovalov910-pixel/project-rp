@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+html,body{margin:0;padding:0;background:transparent;font-family:Montserrat,Arial,sans-serif;}
+#panel{display:none;position:fixed;inset:0;background:rgba(10,20,40,.72);align-items:center;justify-content:center;}
+#box{width:520px;background:#121a2b;border:1px solid #2c3e63;border-radius:10px;padding:20px;color:#e8eefc;}
+h2{margin:0 0 8px;font-size:18px;letter-spacing:.04em;}
+.sub{color:#9FB0DB;font-size:12px;margin-bottom:14px;}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin:6px 0;background:#1a2540;border-radius:8px;cursor:pointer;}
+.row:hover{background:#243456;}
+.row.locked{opacity:.45;cursor:not-allowed;}
+.btn{margin-top:14px;background:#ff7a1a;border:0;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;}
+</style>
+</head>
+<body>
+<div id="panel">
+  <div id="box">
+    <h2>КУЛИНАРИЯ</h2>
+    <div class="sub" id="lvl">Уровень 0</div>
+    <div id="list"></div>
+    <button class="btn" onclick="closeCooking()">ЗАКРЫТЬ</button>
+  </div>
+</div>
+<script>
+var curLvl=0;
+function openCooking(lvl, recipesJson){
+  curLvl=Number(lvl)||0;
+  document.getElementById('panel').style.display='flex';
+  document.getElementById('lvl').textContent='Уровень '+curLvl;
+  var recipes=[];
+  try{ recipes=typeof recipesJson==='string'?JSON.parse(recipesJson):recipesJson; }catch(e){}
+  var html='';
+  (recipes||[]).forEach(function(r){
+    var locked=curLvl<(r.minLvl||0);
+    html+='<div class="row '+(locked?'locked':'')+'" data-id="'+r.id+'">'+
+      '<div><b>'+r.name+'</b><div class="sub">'+r.need+' → '+r.result+' · +'+r.xp+' XP · lvl '+r.minLvl+'</div></div>'+
+      '<div>'+(locked?'🔒':'COOK')+'</div></div>';
+  });
+  document.getElementById('list').innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll('.row:not(.locked)'),function(el){
+    el.onclick=function(){
+      try{mp.trigger('client.hobbyCooking.cook', el.getAttribute('data-id'));}catch(e){}
+      closeCooking();
+    };
+  });
+}
+function closeCooking(){
+  document.getElementById('panel').style.display='none';
+  try{mp.trigger('client.hobbyCooking.close');}catch(e){}
+}
+window.openCooking=openCooking;
+window.closeCooking=closeCooking;
+</script>
+</body>
+</html>

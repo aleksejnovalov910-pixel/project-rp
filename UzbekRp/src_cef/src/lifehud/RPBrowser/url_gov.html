@@ -1,0 +1,229 @@
+<html>
+<head>
+    <script src="UI/script.js"></script>
+    <meta charset="utf-8" />
+</head>
+<body>
+
+    <style>
+
+        body {
+            background: #222733;
+        }
+
+        #lsgov-header {
+            display: flex;
+            background: #2F3545;
+            box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.25);
+            padding: 0px 20px;
+        }
+
+        .lsgov-header-button {
+            display: flex;
+            color: #8F98AE;
+            line-height: 25px;
+            padding: 0px 25px;
+        }
+        .lsgov-header-button.active {
+            background: linear-gradient(0deg, rgba(101, 141, 188, 0) 0%, rgba(61, 98, 132, 0.17) 100%);
+            color: #fff;
+            border-bottom: 5px solid #FFFFFF;
+        }
+
+        .lsgov-btn {
+            position: relative;
+            display: inline-flex;
+            background: #364459;
+            box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+            font-family: 'Geometria-Light';
+            font-size: 24px;
+            line-height: 30px;
+            color: #fff;
+        }
+        .lsgov-btn-text {
+            font-family: 'Geometria-Light';
+            font-size: 24px;
+            line-height: 30px;
+            color: #fff;
+            flex: 1;
+        }
+        .lsgov-btn-ico {
+            background: #495C79;
+            box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+            display: inline-flex;
+            align-self: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .lsgov-input-block {
+            background: #1D242F;
+            box-shadow: inset 4px 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            border: none;
+        }
+        .lsgov-input-block > input {
+            color: #fff;
+        }
+
+        .lsgov-delete-ico {
+            fill: #262F3C;
+        }
+        .lsgov-delete-ico:hover {
+            fill: #FFF;
+        }
+
+    </style>
+
+    <div id="vueApp" style="height: 100%; width: 100%;">
+
+        <div id="lsgov-header">
+            <div class="p-10">
+                <svg width="142" height="55" viewBox="0 0 142 55">
+                    <path d="M59.976 46H47.002V27.8H50.746V42.646H59.976V46ZM68.7 46.364C65.9613 46.364 63.656 45.714 61.784 44.414V40.514C62.5467 41.1727 63.552 41.7447 64.8 42.23C66.0653 42.698 67.3133 42.932 68.544 42.932C69.5667 42.932 70.4073 42.75 71.066 42.386C71.7247 42.0047 72.054 41.4847 72.054 40.826C72.054 40.1153 71.742 39.6127 71.118 39.318C70.858 39.162 70.5113 39.006 70.078 38.85L69.454 38.642L67.998 38.2L66.646 37.758C66.4553 37.706 66.048 37.5587 65.424 37.316C64.8867 37.108 64.4967 36.926 64.254 36.77C63.3527 36.146 62.7807 35.6173 62.538 35.184C62.122 34.352 61.914 33.5027 61.914 32.636C61.914 31.024 62.5293 29.7587 63.76 28.84C64.9907 27.904 66.6633 27.436 68.778 27.436C70.91 27.436 72.8947 27.9387 74.732 28.944V32.584C72.8773 31.44 70.91 30.868 68.83 30.868C66.7673 30.868 65.736 31.466 65.736 32.662C65.736 33.182 66.0567 33.598 66.698 33.91C67.0793 34.118 67.5733 34.3 68.18 34.456C68.9947 34.6813 69.6533 34.872 70.156 35.028C71.664 35.496 72.9813 36.1287 74.108 36.926C75.3213 37.7753 75.928 39.0407 75.928 40.722C75.928 42.4727 75.2433 43.8507 73.874 44.856C72.5047 45.8613 70.78 46.364 68.7 46.364ZM79.2016 45.792C78.9069 45.5147 78.8202 45.194 78.9416 44.83C79.0802 44.466 79.3142 44.2407 79.6436 44.154C79.9729 44.05 80.2936 44.128 80.6056 44.388C80.9002 44.6653 80.9782 44.986 80.8396 45.35C80.7182 45.714 80.4929 45.9393 80.1636 46.026C79.8342 46.13 79.5136 46.052 79.2016 45.792ZM92.0291 46.312C89.4291 46.312 87.2625 45.428 85.5291 43.66C83.7785 41.8573 82.9031 39.604 82.9031 36.9C82.9031 34.2133 83.7785 31.9687 85.5291 30.166C87.2625 28.3807 89.4291 27.488 92.0291 27.488C94.3865 27.488 96.3625 28.1207 97.9571 29.386V30.66C96.2411 29.308 94.2911 28.632 92.1071 28.632C89.8365 28.632 87.9385 29.4207 86.4131 30.998C84.8878 32.5407 84.1251 34.5167 84.1251 36.926C84.1251 39.318 84.8878 41.2853 86.4131 42.828C87.9385 44.388 89.8105 45.168 92.0291 45.168C94.4731 45.168 96.3885 44.4487 97.7751 43.01V35.574H98.9711V43.452C97.2205 45.3587 94.9065 46.312 92.0291 46.312ZM106.725 42.802C108.233 44.3793 110.088 45.168 112.289 45.168C114.49 45.168 116.345 44.3793 117.853 42.802C119.361 41.2073 120.115 39.24 120.115 36.9C120.115 34.5427 119.361 32.5753 117.853 30.998C116.345 29.4207 114.49 28.632 112.289 28.632C110.088 28.632 108.233 29.4207 106.725 30.998C105.217 32.5753 104.463 34.5427 104.463 36.9C104.463 39.24 105.217 41.2073 106.725 42.802ZM112.289 46.312C109.706 46.312 107.548 45.4193 105.815 43.634C104.099 41.8487 103.241 39.604 103.241 36.9C103.241 34.2307 104.099 31.9947 105.815 30.192C107.566 28.3893 109.724 27.488 112.289 27.488C114.837 27.488 116.986 28.3893 118.737 30.192C120.47 31.9773 121.337 34.2133 121.337 36.9C121.337 39.604 120.47 41.8487 118.737 43.634C117.004 45.4193 114.854 46.312 112.289 46.312ZM132.305 46.104H131.213L123.049 27.8H124.375L131.785 44.414L139.169 27.8H140.469L132.305 46.104Z" fill="white"/>
+                    <g clip-path="url(#clip0)">
+                    <path d="M22.4347 25.6007C30.8396 16.3845 40.8376 13.2636 52.2826 11.8495C65.2231 10.2403 75.8065 13.7675 75.8065 13.7675C34.5136 7.49329 19.8661 31.7124 19.8661 31.7124C19.8661 31.7124 27.6857 21.5859 48.8036 18.465C71.6772 15.0841 84.0813 26.7548 84 26.6572C51.486 13.3936 33.3431 28.3314 33.4569 28.5753L38.8543 46L24.0441 35.1908L9.05516 46L14.6313 28.3965L0 17.6035H18.3054L24.0441 0L29.2789 16.2057C29.2789 16.2057 24.5644 20.383 20.7439 27.3562L22.4347 25.6007Z" fill="white"/>
+                    </g>
+                    <defs>
+                    <clipPath id="clip0">
+                    <rect width="84" height="46" fill="white"/>
+                    </clipPath>
+                    </defs>
+                </svg>                    
+            </div>
+            <div class="d-flex ml-auto">
+                <div v-if="isPolice" @click="tab = 1" class="lsgov-header-button" :class="{'active': tab === 1}">
+                    <div class="menu-text f-l s-20 mt-auto mb-auto" :style="{'color': tab === 1 ? '#fff' : '#8F98AE'}">БАЗА ПРАВОНАРУШИТЕЛЕЙ</div>
+                </div>
+                <div @click="tab = 0" class="lsgov-header-button" :class="{'active': tab === 0}">
+                    <div class="menu-text f-l s-20 mt-auto mb-auto" :style="{'color': tab === 0 ? '#fff' : '#8F98AE'}">ГОСУДАРСТВЕННЫЕ НОВОСТИ</div>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="tab === 0" class="d-flex flex-1">
+            <div class="ml-auto mr-auto" style="margin-top: 40px;">
+                <div style="background: #272D3C; box-shadow: 0px 4px 122px rgba(0, 0, 0, 0.25); border-radius: 14px; padding: 30px 60px;">
+                    <div class="menu-text f-m s-20">ПРАВИЛА ПУБЛИКАЦИИ ГОС. НОВОСТЕЙ:</div>
+                    <div class="mt-20" style="width: 600px;">
+                        <div class="menu-text s-19"><span class="menu-text f-b s-19" style="color: #C4E2F9;">1</span> Запрещена любая OOC информация в Государственные Новости.</div>
+                        <div class="menu-text s-19"><span class="menu-text f-b s-19" style="color: #C4E2F9;">2</span> Запрещается использование нецензурных высказываний в Государственные Новости.</div>
+                        <div class="menu-text s-19"><span class="menu-text f-b s-19" style="color: #C4E2F9;">3</span> Запрещается любая реклама/агитация в Государственные Новости.</div>
+                    </div>
+                    <div class="menu-text f-m s-20" style="margin-top: 55px;">ТЕКСТ НОВОСТИ:</div>
+                    <div class="d-flex column mt-10" style="border-left: 8px solid #CEE0FB; padding-left: 20px;">
+                        <div class="menu-input-block lsgov-input-block list-mt-10">
+                            <input class="menu-input" v-model="govNews.firstLine" placeholder="Текст...">
+                        </div>
+                        <div class="menu-input-block lsgov-input-block list-mt-10">
+                            <input class="menu-input" v-model="govNews.secondLine" placeholder="Текст...">
+                        </div>
+                        <div class="menu-input-block lsgov-input-block list-mt-10">
+                            <input class="menu-input" v-model="govNews.thirdLine" placeholder="Текст...">
+                        </div>
+                    </div>
+                    <div class="text-center mt-20">
+                        <button @click="sendNewNews" class="menu-btn lsgov-btn" style="width: 300px; padding: 0;" :disabled="waitRequest">
+                            <span class="lsgov-btn-ico">
+                                <svg width="26" height="26" viewBox="0 0 26 26">
+                                    <g clip-path="url(#clip1)">
+                                    <path d="M16.0564 4.36697L1.75084 18.6736C1.67887 18.7458 1.6269 18.8369 1.60215 18.9349L0.016516 25.2993C-0.0309149 25.4908 0.0253836 25.6946 0.165202 25.8344C0.270993 25.9402 0.415142 25.9988 0.56259 25.9988C0.607752 25.9988 0.653946 25.9932 0.698902 25.9818L7.0633 24.396C7.1625 24.3713 7.25261 24.3195 7.32459 24.2475L21.6314 9.94196L16.0564 4.36697Z" fill="white"/>
+                                    <path d="M25.1753 2.41635L23.5829 0.823906C22.5186 -0.240402 20.6636 -0.23937 19.6005 0.823906L17.6499 2.77455L23.2247 8.34933L25.1753 6.39869C25.707 5.86725 25.9998 5.15991 25.9998 4.40762C25.9998 3.65532 25.707 2.94799 25.1753 2.41635Z" fill="white"/>
+                                    </g>
+                                    <defs>
+                                    <clipPath id="clip1">
+                                    <rect width="26" height="26" fill="white"/>
+                                    </clipPath>
+                                    </defs>
+                                </svg>                                    
+                            </span>
+                            <span class="lsgov-btn-text">Опубликовать</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-if="tab === 1" class="d-flex" style="height: calc(100% - 75px); width: 100%;">
+            <div class="d-flex column" style="flex: 0.3; background: #272F3C; padding: 30px 20px;">
+                <div>
+                    <div class="menu-text f-l s-20" style="color: #94ACC9;">Имя</div>
+                    <div class="menu-input-block lsgov-input-block mt-10">
+                        <input class="menu-input" v-model="arrestData.firstName" placeholder="Имя...">
+                    </div>
+                    <div class="menu-text f-l s-20 mt-30" style="color: #94ACC9;">Фамилия</div>
+                    <div class="menu-input-block lsgov-input-block mt-10">
+                        <input class="menu-input" v-model="arrestData.secondName" placeholder="Фамилия...">
+                    </div>
+                    <div class="menu-text f-l s-20 text-center" style="color: #4E6274; margin: 50px 0px;">или</div>
+                    <div class="menu-text f-l s-20" style="color: #94ACC9;">Номер паспорта</div>
+                    <div class="menu-input-block lsgov-input-block mt-10">
+                        <input class="menu-input" v-model="arrestData.passNumber" placeholder="Номер паспорта...">
+                    </div>
+                </div>
+                <div class="text-center mt-auto">
+                    <button @click="findData()" class="menu-btn lsgov-btn w-100" :disabled="waitRequest">
+                        <svg width="22" height="22" viewBox="0 0 22 22" class="mr-5">
+                            <path d="M21.2971 20.0385L16.0611 14.5928C17.4074 12.9924 18.145 10.9788 18.145 8.88249C18.145 3.98476 14.1602 0 9.2625 0C4.36477 0 0.380005 3.98476 0.380005 8.88249C0.380005 13.7802 4.36477 17.765 9.2625 17.765C11.1012 17.765 12.8533 17.2104 14.3514 16.1576L19.6272 21.6447C19.8477 21.8737 20.1443 22 20.4622 22C20.763 22 21.0484 21.8853 21.2651 21.6768C21.7254 21.2338 21.7401 20.4992 21.2971 20.0385ZM9.2625 2.31717C12.8827 2.31717 15.8278 5.2623 15.8278 8.88249C15.8278 12.5027 12.8827 15.4478 9.2625 15.4478C5.6423 15.4478 2.69718 12.5027 2.69718 8.88249C2.69718 5.2623 5.6423 2.31717 9.2625 2.31717Z" fill="white"/>
+                        </svg>                            
+                        Поиск
+                    </button>
+                </div>
+            </div>
+            <div style="flex: 1; padding: 20px; position: relative;">
+                <div v-if="arrestData.find" style="border-left: 12px solid #FFFFFF; padding-left: 5px;">
+                    <div>
+                        <div class="d-flex center-align" style="background: #272F3C;">
+                            <img :src="'https://a.rsg.sc//n/' + arrestData.find.social + '/n'" style="height: 133px; width: 133px;">
+                            <div class="ml-20">
+                                <div class="menu-text s-30">{{ arrestData.find.name }}</div>
+                                <div class="menu-text f-l s-24 mt-10">Паспорт #{{ arrestData.find.id }}</div>
+                            </div>
+                        </div>
+                        <div style="background: #364459; padding: 20px 20px;">
+                            <div class="menu-text f-l s-20" style="color: #839BB8; width: 10%; display: inline-block;">ДАТА</div>
+                            <div class="menu-text f-l s-20" style="color: #839BB8; width: 15%; display: inline-block;">СТАТЬЯ</div>
+                            <div class="menu-text f-l s-20" style="color: #839BB8; width: 25%; display: inline-block;">ПРОВОДИЛ АРЕСТ</div>
+                            <div class="menu-text f-l s-20" style="color: #839BB8; width: 20%; display: inline-block;">КОММЕНТАРИЙ</div>
+                            <div class="menu-text f-l s-20" style="color: #839BB8; width: 25%; display: inline-block;">МЕСТО ОТБЫВАНИЯ НАКАЗАНИЯ</div>
+                        </div>
+                        <div class="menu-scroll hidden" style="max-height: calc(100% - 190px);">
+                            <div v-for="d in arrestData.find.data">
+                                <div style="background: #262F3C; padding: 10px 20px; margin-top: 3px; position: relative;">
+                                    <div class="menu-text s-20" style="width: 10%; display: inline-block;">{{ d.date }}</div>
+                                    <div class="menu-text s-20" style="width: 15%; display: inline-block;">{{ d.article }}</div>
+                                    <div class="menu-text s-20" style="width: 25%; display: inline-block;">{{ d.policeman }}</div>
+                                    <div class="menu-text s-20" style="width: 20%; display: inline-block;">{{ d.comment }}</div>
+                                    <div class="menu-text s-20" style="width: 25%; display: inline-block;">{{ d.jail }}</div>
+                                    <div @click="startDeleteArrestLog(d.id)" style="position: absolute; top: 0; right: 0; height: 100%; background: #364459; display: flex; align-items: center; justify-content: center; padding: 0px 5px;">
+                                        <svg class="lsgov-delete-ico pe-none" width="34" height="34" viewBox="0 0 34 34" class="">
+                                            <path d="M5.66675 30.2222C5.66675 32.3 7.36675 34 9.44455 34H24.5557C26.6334 34 28.3334 32.3 28.3334 30.2222V7.55551H5.66675V30.2222ZM10.3229 16.7733L12.9957 14.1005L17.0001 18.105L21.0046 14.1005L23.6774 16.7733L19.6729 20.7778L23.6774 24.7823L21.0046 27.4551L17.0001 23.4505L12.9956 27.455L10.3228 24.7822L14.3273 20.7777L10.3229 16.7733Z"/>
+                                            <path d="M23.6112 1.88886L21.7222 0H12.2778L10.3889 1.88886H3.77783V5.66667H30.2222V1.88886H23.6112Z"/>
+                                        </svg>                                            
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-if="taskDeleteArrestLogId !== -1" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #293444; box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.25);">
+                    <div style="padding: 70px 85px 30px 85px;">
+                        <div class="menu-text f-m s-30 text-center">Вы уверены ?</div>
+                        <div class="d-flex center" style="margin-top: 90px;">
+                            <button @click="deleteArrestLog(taskDeleteArrestLogId)" class="menu-btn lsgov-btn" :disabled="waitRequest">Да</button>
+                            <button @click="taskDeleteArrestLogId = -1" class="menu-btn lsgov-btn" style="margin-left: 40px;" :disabled="waitRequest">Нет</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>const vueApp=new Vue({el:"#vueApp",data:{tab:1,isPolice:!0,arrestData:{firstName:"",secondName:"",passNumber:"",find:null},taskDeleteArrestLogId:-1,govNews:{firstLine:"",secondLine:"",thirdLine:""},waitRequest:!1},methods:{async findData(){if(!this.waitRequest){this.waitRequest=!0;try{let a=this.arrestData.firstName+"_"+this.arrestData.secondName;if(0<this.arrestData.passNumber.length&&(a=this.arrestData.passNumber),1===a.length&&0===this.arrestData.passNumber.length)throw"\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0434\u043B\u044F \u043F\u043E\u0438\u0441\u043A\u0430";const b=await mainBrowser.getAsync("server_arrest_get",a);this.arrestData.find={id:b[0],name:b[1],social:b[2],data:b[3].map(a=>({id:a[0],date:a[1],article:a[2],policeman:a[3],jail:a[4],comment:a[5]}))},this.arrestData.firstName="",this.arrestData.secondName="",this.arrestData.passNumber=""}catch(a){notifyError(a)}this.waitRequest=!1}},async startDeleteArrestLog(a){this.taskDeleteArrestLogId=a},async deleteArrestLog(a){if(!this.waitRequest){this.waitRequest=!0,this.taskDeleteArrestLogId=-1;try{await mainBrowser.getAsync("server_arrest_delete",a),this.arrestData.find.data=this.arrestData.find.data.filter(b=>b.id!==a)}catch(a){notifyError(a)}this.waitRequest=!1}},async sendNewNews(){if(!this.waitRequest){this.waitRequest=!0;try{await mainBrowser.getAsync("server_faction_sendGovNews",[this.govNews.firstLine,this.govNews.secondLine,this.govNews.thirdLine]),this.govNews.firstLine="",this.govNews.secondLine="",this.govNews.thirdLine=""}catch(a){notifyError(a)}this.waitRequest=!1}}}});mainBrowser.callClientAsync&&mainBrowser.callClientAsync("client_rpBrowser_getPlayerData").then(a=>{vueApp.isPolice=-1!==[1,2,8,6,9].indexOf(a.playerFactionType)}).catch(()=>{});</script>
+</body>
+</html>

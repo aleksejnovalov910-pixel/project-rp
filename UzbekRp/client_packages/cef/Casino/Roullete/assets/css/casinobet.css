@@ -1,0 +1,549 @@
+.casino-bet {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(11,22,37, .20);
+	font-family: "Geometria Regular";
+	color: #fff;
+	z-index: -2;
+}
+.casino-bet .time {
+	position: absolute;
+	font-size: 5.5vw;
+	font-weight: 700;
+	width: 20vw;
+	height: 11vw;
+	text-align: center;
+	text-shadow: 0 0 1vw #00000020;
+	left: 50%;
+	transform: translate(-50%,0%);
+}
+.text {
+	/* position: absolute; */
+	text-align: center;
+	font-weight: 500;
+	font-size: 1.3vw;
+	position: absolute;
+	bottom: 8vw;
+	width: 30vw;
+	height: 0vw;
+	opacity: 0.2;
+	left: 50%;
+	transform: translate(-50%,0);
+}
+.casino-bet .time2 {
+	position: absolute;
+	text-align: center;
+	font-size: 8vw;
+	font-weight: 700;
+	width: 20vw;
+	/* opacity: 0.1; */
+	color: #ff000014;
+	height: 11vw;
+	z-index: -2;
+	/* background: green; */
+	left: 50%;
+	transform: translate(-50%,0%);
+}
+.casino-bet .bottomcenter {
+	position: absolute;
+	left: 50%;
+	transform: translate(-50%,-0%);
+	bottom: 0vw;
+	height: 6vw;
+	width: 45vw;
+	/* background: #545454f0; */
+}
+.casino-bet .bottomcenter .fishki {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	width: 5vw;
+	height: 5vw;
+}
+.casino-bet .bottomcenter .fishki .namefishki {
+	position: absolute;
+	top: 0.5vw;
+	text-align: center;
+	width: 5vw;
+	font-size: 0.6vw;
+	color: #cfd0d2;
+	font-family: Montserrat;
+	font-weight: 600;
+}
+.casino-bet .bottomcenter .fishki .countfishki {
+	position: absolute;
+	top: 3.5vw;
+	text-align: center;
+	width: 5vw;
+	font-weight: bold;
+	font-size: 1.25vw;
+	text-shadow: 0 0 1.5vw #00000020;
+}
+.casino-bet .bottomcenter .fishki .iconkachips {
+	position: absolute;
+	width: 3vw;
+	height: 3vw;
+	left: 0.5vw;
+	bottom: 0.5vw;
+}
+.casino-bet .bottomcenter .summastavki .namesumma {
+	position: absolute;
+	font-family: Montserrat;
+	font-weight: 600;
+	color: #cfd0d2;
+	font-size: 0.6vw;
+}
+.casino-bet .bottomcenter .blocksumma .btnminuse:hover,
+.casino-bet .bottomcenter .blocksumma .btnpluse:hover {
+	transition: background 0.33s;
+	background: #ffffff40;
+}
+.casino-bet .bottomcenter .blocksumma .btnpluse {
+	position: absolute;
+	text-align: center;
+	line-height: 1.5vw;
+	top:0.75vw;
+	font-size: 0.85vw;
+	font-weight: 500;
+	right: 2.5vw;
+	width: 1.5vw;
+	height: 1.5vw;
+	z-index: 2;
+	background: #ffffff20;
+	transition: background 0.33s;
+}
+.casino-bet .bottomcenter .blocksumma .stavka {
+	position: relative;
+	text-align: center;
+	line-height: 3.25vw;
+	font-size: 1vw;
+	font-weight: 700;
+	border-radius: 1.5vh;
+}
+.casino-bet .bottomcenter .blocksumma .btnminuse {
+	position: absolute;
+	text-align: center;
+	line-height: 1.5vw;
+	top: 0.75vw;
+	font-size: 0.85vw;
+	font-weight: 500;
+	left: 2.5vw;
+	width: 1.5vw;
+	height: 1.5vw;
+	background: #ffffff20;
+	transition: background 0.33s;
+}
+.casino-bet .bottomcenter .blocksumma {
+	position: absolute;
+	top: 1vw;
+	background: #ffffff20;
+	height: 3vw;
+	width: 15vw;
+}
+.casino-bet .bottomcenter .summastavki {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	width: 5vw;
+	height: 5vw;
+	left: 8vw;
+	top: -4.5vw;
+}
+.casino-bet .bottomcenter .line {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	width: 0.1vw;
+	height: 3.5vw;
+	left: 20vw;
+	top: -17.2.5vw;
+	background: #ffffff20;
+}
+.casino-bet .bottomcenter .btnstartcas2:hover {
+	transition: background 0.33s;
+	background: #ffffff40;
+}
+.casino-bet .bottomcenter .btnstartcas2 b {
+	color: #fff;
+	font-family: "Geometria Regular";
+	text-shadow: none;
+	text-transform: capitalize;
+	font-size: 0.85vw;
+	opacity: 0.8;
+}
+.casino-bet .bottomcenter .btnstartcas2 {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	width: 8vw;
+	transition: background 0.33s;
+	font-size: 1vw;
+	height: 3vw;
+	left: 32vw;
+	top: -15vw;
+	line-height: 3vw;
+	text-align: center;
+	background: #00000061;
+	color: #ff0000;
+	text-shadow: 0 0 0.5vw #ff0000;
+	font-family: Montserrat;
+	font-weight: 700;
+	border-radius: 1.5vh;
+}
+.casino-bet .bottomcenter .btnstartcas:hover {
+	transition: background 0.33s;
+	background: #ffffff40;
+}
+.casino-bet .bottomcenter .btnstartcas {
+	position: relative;
+	margin-left: auto;
+	margin-right: auto;
+	width: 5vw;
+	transition: background 0.33s;
+	font-size: 1vw;
+	height: 3vw;
+	left: 23.5vw;
+	top: -12vw;
+	line-height: 3vw;
+	text-align: center;
+	background: #006d457d;
+	border-radius: 1.5vh;
+}
+.casino-bet .helpblock .iconkadiamond2 {
+	position: absolute;
+	left: -2.25vw;
+	top: -0.25vw;
+	width: 1.7vw;
+}
+.casino-bet .iconkadiamond {
+	position: absolute;
+	left: 0;
+	bottom: -7vw;
+	width: 22.5vw;
+}
+.namecasino2 {
+	font-size: 0.9vw;
+}
+.casino-bet .helpblock2 .iconkadiamond2 {
+	position: absolute;
+	left: -3.25vw;
+	top: -0.25vw;
+	width: 1.8vw;
+}
+.casino-bet .helpblock2 {
+	position: absolute;
+	top: 1vw;
+	right: 9vw;
+}
+.casino-bet .helpblock {
+	position: absolute;
+	top: 1vw;
+	right: 1vw;
+	opacity: 0.6;
+}
+.casino-bet .btnclosecas:hover {
+	background: #ffffff40;
+	transition: background 0.33s;
+}
+.casino-bet .btnclosecas {
+	position: absolute;
+	bottom: 1.5vw;
+	transition: background 0.33s;
+	right: 1vw;
+	width: 10.5vw;
+	height: 3vw;
+	background: #18151547;
+	font-size: 1.3vw;
+	line-height: 3vw;
+	text-align: center;
+	border-radius: 1.5vh;
+}
+.casino-bet .backgroundcasino1 {
+	position: absolute;
+	top: 20vw;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(0deg, #0b162590, #0b162500);
+	z-index: -1;
+}
+.casino-bet .backgroundcasino2 {
+	position: absolute;
+	top: 0vw;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: radial-gradient(50% 100% at 50% 50%, rgba(11, 22, 37, 0) 0%, #0b162595 100%);
+	z-index: -1;
+}
+
+@-webkit-keyframes fadeInFromNone {
+    0% {
+        display: none;
+        opacity: 0;
+    }
+
+    1% {
+        display: block;
+        opacity: 0;
+    }
+
+    100% {
+        display: block;
+        opacity: 1;
+    }
+}
+
+@-moz-keyframes fadeInFromNone {
+    0% {
+        display: none;
+        opacity: 0;
+    }
+
+    1% {
+        display: block;
+        opacity: 0;
+    }
+
+    100% {
+        display: block;
+        opacity: 1;
+    }
+}
+
+@-o-keyframes fadeInFromNone {
+    0% {
+        display: none;
+        opacity: 0;
+    }
+
+    1% {
+        display: block;
+        opacity: 0;
+    }
+
+    100% {
+        display: block;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInFromNone {
+    0% {
+        display: none;
+        opacity: 0;
+    }
+
+    1% {
+        display: block;
+        opacity: 0;
+    }
+
+    100% {
+        display: block;
+        opacity: 1;
+    }
+}
+
+.casino-bet-modern,
+.casino-bet-modern * {
+	font-family: "Geometria Regular", "Geometria Light", sans-serif !important;
+}
+
+.casino-bet-modern {
+	pointer-events: none;
+	background: transparent;
+	font-weight: 400;
+	letter-spacing: 0;
+	z-index: 0;
+}
+
+.casino-bet-modern .backgroundcasino1 {
+	top: 0;
+	background: linear-gradient(180deg, rgba(8, 14, 24, 0) 55%, rgba(8, 14, 24, 0.34) 100%);
+}
+
+.casino-bet-modern .backgroundcasino2 {
+	background: transparent;
+}
+
+.casino-panel {
+	position: absolute;
+	left: 50%;
+	bottom: 22px;
+	width: 560px;
+	height: 96px;
+	transform: translateX(-50%);
+	z-index: 10;
+	pointer-events: auto;
+	font-family: "Geometria Regular", sans-serif;
+	font-weight: 400;
+}
+
+.casino-panel .stake-block {
+	position: absolute;
+	left: 0;
+	top: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.casino-panel .label {
+	font-family: "Geometria Light", "Geometria Regular", sans-serif;
+	font-size: 12px;
+	font-weight: 300;
+	color: rgba(255, 255, 255, 0.74);
+	letter-spacing: 0.01em;
+	text-transform: none;
+}
+
+.casino-panel .stepper {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.casino-panel .step-btn {
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+	font-family: "Geometria Regular", sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.casino-panel .value-input {
+	width: 70px;
+	height: 26px;
+	border: 0;
+	outline: none;
+	border-radius: 2px;
+	background: rgba(20, 22, 28, 0.72);
+	color: #fff;
+	font-family: "Geometria Regular", sans-serif;
+	font-size: 15px;
+	font-weight: 400;
+	text-align: center;
+}
+
+.casino-panel .chips-block {
+	position: absolute;
+	left: 196px;
+	top: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 88px;
+	gap: 2px;
+}
+
+.casino-panel .chip-icon {
+	width: 62px;
+	height: 48px;
+	background: url("../images/casino/chip1.png") center / contain no-repeat;
+}
+
+.casino-panel .bet-delta {
+	position: absolute;
+	top: -16px;
+	color: #ff6a2a;
+	font-size: 13px;
+	font-weight: 400;
+	text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+
+.casino-panel .chips-count {
+	font-family: "Geometria Regular", sans-serif;
+	font-size: 15px;
+	font-weight: 400;
+	color: #fff;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.casino-panel .timer-right {
+	position: absolute;
+	top: 38px;
+	left: 318px;
+	display: flex;
+	align-items: center;
+}
+
+.casino-panel .countdown-label {
+	font-family: "Geometria Regular", sans-serif;
+	font-size: 14px;
+	font-weight: 400;
+	color: rgba(255, 255, 255, 0.86);
+	white-space: nowrap;
+}
+
+.casino-panel .exit-text {
+	position: absolute;
+	left: 50%;
+	top: 78px;
+	transform: translateX(-50%);
+	font-family: "Geometria Light", "Geometria Regular", sans-serif;
+	color: rgba(255, 255, 255, 0.48);
+	font-size: 12px;
+	font-weight: 300;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.recent-numbers {
+	position: absolute;
+	right: 8px;
+	bottom: 18px;
+	width: 82px;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	pointer-events: none;
+	font-family: "Geometria Regular", sans-serif;
+	font-weight: 400;
+}
+
+.recent-number {
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding-right: 14px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(10, 14, 22, 0.55), rgba(10, 14, 22, 0.86));
+	box-shadow: 0 2px 7px rgba(0, 0, 0, 0.16);
+	color: #fff;
+	font-size: 15px;
+	font-weight: 400;
+}
+
+.recent-number.red {
+	background: linear-gradient(90deg, rgba(130, 12, 28, 0.35), rgba(150, 17, 34, 0.9));
+}
+
+.start-button-bottom {
+	display: none;
+}
+
+.bet-hint {
+	position: absolute;
+	left: 50%;
+	bottom: 78px;
+	transform: translateX(-50%);
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	pointer-events: none;
+	white-space: nowrap;
+}

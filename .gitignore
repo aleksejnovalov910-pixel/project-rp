@@ -1,0 +1,38 @@
+
+# Temporary files
+**/logs/
+**/backups/
+**/demos/
+**/*.log
+**/*.tmp
+**/*.cache
+
+# Build artifacts
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/build/
+
+# Server binaries
+**/rage-server.exe
+**/BugTrap-x64.dll
+
+# Secrets and local settings
+**/.env
+**/.env.*
+**/secrets/
+**/credentials/
+
+# Temporary: second source version
+/Veprais new version/
+
+# Generated Codebase Memory
+**/.codebase-memory/
+
+# UzbekRP generated folders
+/UzbekRp/backups/
+/UzbekRp/logs/
+/UzbekRp/demos/
+/UzbekRp/bin/
+/UzbekRp/dotnet/

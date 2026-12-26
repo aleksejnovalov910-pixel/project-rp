@@ -1,0 +1,18 @@
+#factionGangWorkshopWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 190;
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#factionGangWorkshopWrapper.faction-gang-workshop-open {
+    display: flex;
+    pointer-events: auto;
+}
+
+#factionGangWorkshopWrapper #faction_gang_workshop {
+    pointer-events: auto;
+}

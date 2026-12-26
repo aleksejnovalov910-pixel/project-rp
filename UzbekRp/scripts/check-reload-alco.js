@@ -1,0 +1,12 @@
+const fs = require("fs");
+const assert = require("assert");
+const w = fs.readFileSync("src_client/player/weapon.js", "utf8");
+assert.ok(w.includes("IS_PED_RELOADING is unreliable"), "reload timer comment");
+assert.ok(w.includes("finishMs"), "timed finish");
+assert.ok(w.includes("syncWeaponClipAmmo(player, hash, ammo)"), "force clip sync on finish");
+const c = fs.readFileSync("src_client/player/consumables_anim.js", "utf8");
+assert.ok(c.includes("const FLAGS_ALCO_DRINK = 49"), "alco flag 49");
+assert.ok(c.includes("GIVE_WEAPON_TO_PED"), "alco restore give weapon");
+const d = fs.readFileSync("src_client/player/damage/index.js", "utf8");
+assert.ok(d.includes("isAlcoConsumableAnimActive") && d.includes("GIVE_WEAPON_TO_PED"), "damage alco give");
+console.log("check-reload-alco: ok");

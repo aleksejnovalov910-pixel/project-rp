@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <style id="inlined-style-vito">
+/* Reset & Core Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+}
+
+html {
+    background: transparent !important;
+}
+
+body {
+    background-color: transparent !important;
+    background: transparent !important;
+    color: #ffffff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+}
+
+/* MAIN VITO CONTAINER */
+.vito-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    max-height: 880px;
+    background-color: #17181c;
+    border-radius: 12px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* SIDEBAR STYLES */
+.vito-sidebar {
+    width: 240px;
+    background-color: #131417;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px 14px 14px;
+    flex-shrink: 0;
+}
+
+.vito-logo {
+    margin-bottom: 18px;
+    cursor: pointer;
+    padding-left: 4px;
+}
+.vito-logo h1 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.sidebar-action {
+    margin-bottom: 18px;
+}
+.btn-new-ad {
+    width: 100%;
+    height: 38px;
+    background-color: #24262c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-new-ad:hover {
+    background-color: #2e313a;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.btn-new-ad .plus-icon {
+    font-size: 14px;
+    margin-right: 8px;
+    color: #8f94a3;
+}
+
+/* NAV ITEMS */
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+}
+
+.nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: #9aa0b0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+.nav-item:hover, .nav-item.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+.nav-icon {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.nav-separator {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 12px 0;
+}
+
+/* CATEGORY FOLDER TREE */
+.category-folder {
+    margin-bottom: 2px;
+}
+.folder-header {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #9aa0b0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.folder-header:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.category-folder.active .folder-header {
+    color: #ffffff;
+    font-weight: 600;
+}
+.folder-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.cat-icon {
+    font-size: 12px;
+}
+.arrow-icon {
+    font-size: 9px;
+    transition: transform 0.2s ease;
+    color: #6c727f;
+}
+.category-folder.active .arrow-icon {
+    transform: rotate(180deg);
+    color: #ffffff;
+}
+
+/* SUB CATEGORIES */
+.sub-categories {
+    display: none;
+    flex-direction: column;
+    padding-left: 24px;
+    gap: 2px;
+    margin-top: 2px;
+    margin-bottom: 6px;
+    position: relative;
+    border-right: 2px solid rgba(255, 255, 255, 0.08);
+}
+.category-folder.active .sub-categories {
+    display: flex;
+}
+.sub-nav-item {
+    background: transparent;
+    border: none;
+    color: #888d9a;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.sub-nav-item:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.sub-nav-item.active {
+    color: #ffffff;
+    font-weight: 600;
+    background-color: #272930;
+}
+
+/* MAIN CONTENT AREA */
+.vito-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #17181c;
+}
+
+/* HEADER TOP BAR */
+.vito-header {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.3s ease;
+}
+
+.vito-header.theme-brown {
+    background-color: #a07345;
+}
+.vito-header.theme-pink {
+    background-color: #a3729e;
+}
+.vito-header.theme-purple, body.darkvito-mode .vito-header {
+    background-color: #4c3b60 !important;
+}
+.vito-header.theme-gray {
+    background-color: #e5e5e5;
+    color: #111111;
+}
+
+/* DARKVITO SPECIFIC THEME OVERRIDES */
+body.darkvito-mode .vito-logo h1 {
+    color: #ff3b30 !important;
+    letter-spacing: 1px;
+}
+body.darkvito-mode .vito-sidebar {
+    background-color: #121316;
+    position: relative;
+}
+body.darkvito-mode .vito-view-container {
+    background-color: #423456 !important;
+}
+body.darkvito-mode .item-card {
+    background-color: #eeeeee !important;
+    color: #111111 !important;
+    border-radius: 6px;
+}
+body.darkvito-mode .item-card .card-title {
+    color: #000000 !important;
+    font-weight: 800;
+}
+body.darkvito-mode .sidebar-map-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle at bottom left, rgba(239, 68, 68, 0.25), transparent 70%),
+                url('https://cdn-icons-png.flaticon.com/512/854/854878.png') bottom left/contain no-repeat;
+    opacity: 0.2;
+    filter: drop-shadow(0 0 8px #ff3b30) sepia(1) hue-rotate(-60deg) saturate(8);
+    pointer-events: none;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.breadcrumbs {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.1px;
+}
+.vito-header.theme-gray .breadcrumbs {
+    color: #111111;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-header-action {
+    background-color: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.btn-header-action:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 1px 4px 1px 8px;
+}
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 11px;
+    width: 120px;
+}
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+.search-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 3px 5px;
+}
+
+.btn-back {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-admin-action {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-complain {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.warning-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+    font-size: 9px;
+}
+
+.btn-close {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vito-header.theme-gray .btn-close {
+    color: #111111;
+    border-color: rgba(0,0,0,0.2);
+}
+
+/* VIEW CONTAINER & PANELS */
+.vito-view-container {
+    flex: 1;
+    padding: 14px 16px;
+    overflow-y: auto;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+.vito-view-container::-webkit-scrollbar {
+    width: 5px;
+}
+.vito-view-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.vito-view-container.theme-brown {
+    background-color: #a07345;
+}
+.vito-view-container.theme-pink {
+    background-color: #a3729e;
+}
+.vito-view-container.theme-gray {
+    background-color: #e5e5e5;
+}
+
+.view-panel {
+    display: none;
+    height: 100%;
+}
+.view-panel.active {
+    display: block;
+}
+
+/* CATALOG GRID VIEW */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.item-card {
+    background-color: #ffffff;
+    color: #111111;
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+}
+.item-card:hover {
+    transform: translateY(-2px);
+}
+
+.card-top-link {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 14px;
+    color: #999999;
+    font-weight: 700;
+}
+
+.card-img-wrapper {
+    width: 84px;
+    height: 84px;
+    background-color: #f7f7f8;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.card-img-wrapper img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #111111;
+    margin-bottom: 2px;
+    padding-right: 18px;
+}
+
+.card-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 2px;
+}
+.card-price-symbol {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #777;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #444;
+}
+.card-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111111;
+}
+.card-price-desc {
+    font-size: 9px;
+    color: #777777;
+}
+
+.card-subtext {
+    font-size: 10px;
+    color: #888888;
+    margin-bottom: 6px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    color: #999999;
+}
+.card-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* WIZARD CREATION - 1:1 ACCORDION STYLES */
+.wizard-container {
+    background-color: #e5e5e5;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+.wizard-step-box {
+    background-color: #e5e5e5;
+    border: 1px solid #c8c8c8;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.step-header-bar {
+    background-color: #e5e5e5;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #111111;
+    cursor: pointer;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.step-content-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* STEP 1 CATEGORY PILLS */
+.wizard-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.wiz-tab-btn {
+    background-color: #cfcfcf;
+    border: 1px solid #bebebe;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.wiz-tab-btn.active {
+    background-color: #a8a8a8;
+    color: #000000;
+    font-weight: 700;
+}
+
+.inventory-lot-selector {
+    display: flex;
+    gap: 8px;
+}
+.lot-item-btn {
+    background-color: #afafaf;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    padding: 7px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #111111;
+    cursor: pointer;
+}
+.lot-item-btn.active {
+    background-color: #909090;
+}
+
+/* STEP 2 - 2-COLUMN LAYOUT MATCHING SCREENSHOT 3 */
+.step2-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+.step2-left-col, .step2-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wiz-form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 4px;
+}
+
+.photo-upload-grid {
+    display: flex;
+    gap: 6px;
+}
+.photo-slot {
+    width: 38px;
+    height: 38px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.photo-slot .plus {
+    font-size: 14px;
+    color: #666;
+}
+
+.deal-type-toggle {
+    display: flex;
+    gap: 4px;
+}
+.deal-btn {
+    background-color: #ffffff;
+    border: 1px solid #bbbbbb;
+    border-radius: 3px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.deal-btn.active {
+    background-color: #cfcfcf;
+}
+
+.input-price-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.input-price-wrapper input {
+    height: 28px;
+    width: 140px;
+    border: 1px solid #aaaaaa;
+    background: #ffffff;
+    padding: 0 20px 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+}
+.price-curr-tag {
+    position: absolute;
+    right: 6px;
+    top: 5px;
+    font-size: 12px;
+    color: #333;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid #aaaaaa;
+    background: #ffffff;
+    padding: 6px;
+    font-size: 12px;
+    outline: none;
+    resize: none;
+}
+
+.market-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.step2-chart-container {
+    background-color: #f4f4f6;
+    border: 1px solid #cccccc;
+    height: 120px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* WIZARD BOTTOM FULL-WIDTH CONFIRM BUTTON */
+.wizard-confirm-bar {
+    width: 100%;
+    margin-top: 6px;
+}
+.btn-wizard-confirm {
+    width: 100%;
+    height: 36px;
+    background-color: #cfcfcf;
+    border: 1px solid #b5b5b5;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111111;
+    cursor: pointer;
+}
+.btn-wizard-confirm:hover {
+    background-color: #c2c2c2;
+}
+
+.step3-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.duration-slider-container input[type="range"] {
+    width: 100%;
+}
+.slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #666;
+    margin-top: 4px;
+}
+.slider-ticks .highlight {
+    font-weight: 800;
+    color: #000;
+}
+
+.step3-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.total-label-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.total-price-pill {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+}
+.btn-wizard-publish {
+    height: 34px;
+    padding: 0 20px;
+    background-color: #cfcfcf;
+    border: 1px solid #b5b5b5;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* DEALS TABLE STYLES */
+.deals-table-container {
+    background: #ffffff;
+    color: #111111;
+    border-radius: 6px;
+    padding: 12px;
+}
+.deals-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+.deals-table th, .deals-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+.deals-table th {
+    font-weight: 700;
+    color: #555;
+    background-color: #f7f7f8;
+}
+.badge-success {
+    background: #e6f4ea;
+    color: #137333;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+/* ITEM DETAIL VIEW */
+.detail-split-layout {
+    display: flex;
+    gap: 14px;
+    height: 100%;
+}
+
+.detail-card-left {
+    flex: 1.1;
+    background-color: #ffffff;
+    color: #111111;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-meta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #222222;
+}
+.meta-stats {
+    display: flex;
+    gap: 8px;
+    color: #666;
+    font-size: 10px;
+}
+
+.detail-time-range {
+    font-size: 9px;
+    color: #888888;
+    margin-top: 2px;
+    margin-bottom: 12px;
+}
+
+.detail-image-box {
+    height: 180px;
+    background-color: #f5f5f7;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+.detail-image-box img {
+    max-height: 85%;
+    max-width: 85%;
+    object-fit: contain;
+}
+
+.detail-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.title-row h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111111;
+}
+.heart-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.heart-btn.active {
+    color: #ff3b30;
+    border-color: #ff3b30;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+}
+.price-symbol-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #777;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #444;
+}
+.price-val {
+    font-size: 15px;
+    font-weight: 800;
+}
+.price-label {
+    font-size: 10px;
+    color: #777777;
+}
+
+.detail-subtitle {
+    font-size: 10px;
+    color: #777777;
+    margin-bottom: 16px;
+}
+
+.detail-actions-bottom {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-icon-square {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e0e0e0;
+    background-color: #f9f9fa;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action-outline {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #e0e0e0;
+    background-color: #f9f9fa;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #333333;
+    cursor: pointer;
+}
+
+.buy-bid-box {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.input-bid {
+    width: 80px;
+    height: 34px;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+}
+
+.btn-action-primary {
+    flex: 1;
+    height: 34px;
+    background-color: #efefef;
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+}
+
+/* RIGHT DETAIL PANE */
+.detail-card-right {
+    flex: 0.9;
+    background-color: #e5e5e5;
+    color: #111111;
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-tabs-header {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.right-tab-btn {
+    background-color: #d6d6d6;
+    border: 1px solid #c5c5c5;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #444444;
+    cursor: pointer;
+}
+.right-tab-btn.active {
+    background-color: #b5b5b5;
+    color: #111111;
+    border-color: #a0a0a0;
+}
+
+.right-tab-content {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+.right-tab-content.active {
+    display: flex;
+}
+
+.section-title-sm {
+    font-size: 11px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 10px;
+}
+
+.bids-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.bid-row {
+    background-color: #c95b5c;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.market-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.btn-same-ads {
+    background-color: #d6d6d6;
+    border: 1px solid #c5c5c5;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chart-timeframe-selector {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+.tf-btn {
+    background-color: #d6d6d6;
+    border: 1px solid #c5c5c5;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.tf-btn.active {
+    background-color: #b5b5b5;
+    color: #111111;
+}
+
+.chart-wrapper {
+    position: relative;
+    flex: 1;
+    background-color: #f0f0f2;
+    border-radius: 4px;
+    border: 1px solid #cccccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.chart-no-data {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 600;
+    color: #777777;
+}
+
+/* MODAL BACKDROP & COMPLAINT BOX */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+.modal-box {
+    width: 300px;
+    background-color: #e5e5e5;
+    color: #111111;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    padding: 12px 14px;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.modal-header h3 {
+    font-size: 12px;
+    font-weight: 700;
+}
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.modal-label {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.complaint-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    cursor: pointer;
+}
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-submit-complaint {
+    background-color: #d6d6d6;
+    border: 1px solid #c5c5c5;
+    border-radius: 3px;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* UTILITY CLASSES */
+.hidden {
+    display: none !important;
+}
+
+/* TOASTS */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1000;
+}
+.toast {
+    background: rgba(23, 24, 28, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5VITO - Торговая площадка GTA5RP</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-viewport">
+        <!-- 5VITO Main App Window Container -->
+        <div class="vito-container" id="vitoContainer">
+            
+            <!-- LEFT SIDEBAR -->
+            <aside class="vito-sidebar">
+                <div class="vito-logo" id="logoBtn">
+                    <h1>5VITO</h1>
+                </div>
+
+                <div class="sidebar-action">
+                    <button class="btn-new-ad" id="btnNewAd">
+                        <span class="plus-icon">+</span> Новое объявление
+                    </button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <div class="nav-group user-nav">
+                        <button class="nav-item" id="navMyAds" data-view="my-ads">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Мои объявления</span>
+                        </button>
+                        <button class="nav-item" id="navFavorites" data-view="favorites">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            <span>Избранное</span>
+                        </button>
+                        <button class="nav-item" id="navDealsHistory" data-view="deals-history">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            <span>История сделок</span>
+                        </button>
+                        <button class="nav-item" id="navViewsHistory" data-view="views-history">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span>История просмотров</span>
+                        </button>
+                    </div>
+
+                    <div class="nav-separator"></div>
+
+                    <!-- Category Tree -->
+                    <div class="nav-group categories-nav">
+                        <!-- Предметы -->
+                        <div class="category-folder active" id="cat-items">
+                            <button class="folder-header" data-cat="items">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                    Предметы
+                                </span>
+                                <span class="arrow-icon">∨</span>
+                            </button>
+                            <div class="sub-categories" id="sub-cat-items">
+                                <button class="sub-nav-item" data-subcat="useful">Полезное</button>
+                                <button class="sub-nav-item" data-subcat="fishing">Рыбалка</button>
+                                <button class="sub-nav-item active" data-subcat="tuning">Тюнинг</button>
+                                <button class="sub-nav-item" data-subcat="toys">Игрушки</button>
+                                <button class="sub-nav-item" data-subcat="skins">Скины</button>
+                                <button class="sub-nav-item" data-subcat="pets">Питомцы</button>
+                            </div>
+                        </div>
+
+                        <!-- Одежда и аксессуары -->
+                        <div class="category-folder" id="cat-clothes">
+                            <button class="folder-header" data-cat="clothes">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+                                    Одежда и аксессуары
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Сумки и рюкзаки -->
+                        <div class="category-folder" id="cat-bags">
+                            <button class="folder-header" data-cat="bags">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                    Сумки и рюкзаки
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Транспорт -->
+                        <div class="category-folder" id="cat-transport">
+                            <button class="folder-header" data-cat="transport">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    Транспорт
+                                </span>
+                                <span class="arrow-icon">❯</span>
+                            </button>
+                            <div class="sub-categories" id="sub-cat-transport">
+                                <button class="sub-nav-item" data-subcat="classic">Классический</button>
+                                <button class="sub-nav-item" data-subcat="platinum">Платиновый</button>
+                                <button class="sub-nav-item" data-subcat="rare">Редкий</button>
+                                <button class="sub-nav-item" data-subcat="commercial">Коммерческий</button>
+                                <button class="sub-nav-item" data-subcat="water">Водный</button>
+                            </div>
+                        </div>
+
+                        <!-- Квартиры -->
+                        <div class="category-folder" id="cat-apartments">
+                            <button class="folder-header" data-cat="apartments">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="6" x2="9" y2="6.01"></line><line x1="15" y1="6" x2="15" y2="6.01"></line><line x1="9" y1="10" x2="9" y2="10.01"></line><line x1="15" y1="10" x2="15" y2="10.01"></line><line x1="9" y1="14" x2="9" y2="14.01"></line><line x1="15" y1="14" x2="15" y2="14.01"></line><line x1="9" y1="18" x2="15" y2="18"></line></svg>
+                                    Квартиры
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Дома -->
+                        <div class="category-folder" id="cat-houses">
+                            <button class="folder-header" data-cat="houses">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                    Дома
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Бизнесы -->
+                        <div class="category-folder" id="cat-businesses">
+                            <button class="folder-header" data-cat="businesses">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                                    Бизнесы
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Услуги -->
+                        <div class="category-folder" id="cat-services">
+                            <button class="folder-header" data-cat="services">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                                    Услуги
+                                </span>
+                                <span class="arrow-icon">❯</span>
+                            </button>
+                            <div class="sub-categories" id="sub-cat-services">
+                                <button class="sub-nav-item" data-subcat="rent-transport">Аренда транспорта</button>
+                                <button class="sub-nav-item" data-subcat="rent-houses">Аренда домов</button>
+                                <button class="sub-nav-item" data-subcat="rent-apartments">Аренда квартир</button>
+                                <button class="sub-nav-item" data-subcat="other-services">Другое</button>
+                            </div>
+                        </div>
+
+                        <!-- DASH -->
+                        <div class="category-folder" id="cat-dash">
+                            <button class="folder-header" data-cat="dash">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                    DASH
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DARKVITO Category Tree Group -->
+                    <div class="nav-group categories-nav darkvito-categories" id="darkvitoCategories" style="display:none">
+                        <!-- Оружие & Патроны -->
+                        <div class="category-folder active" id="cat-weapons">
+                            <button class="folder-header" data-cat="weapons">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                    Оружие & Патроны
+                                </span>
+                            </button>
+                        </div>
+                        <!-- Броня -->
+                        <div class="category-folder" id="cat-armor">
+                            <button class="folder-header" data-cat="armor">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                    Броня & Защита
+                                </span>
+                            </button>
+                        </div>
+                        <!-- Нелегальные вещества -->
+                        <div class="category-folder" id="cat-substances">
+                            <button class="folder-header" data-cat="substances">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.4l-6.9-6.9a5 5 0 0 1 0-7.1l.7-.7a5 5 0 0 1 7.1 0l6.9 6.9a5 5 0 0 1 0 7.1l-.7.7a5 5 0 0 1-7.1 0z"></path></svg>
+                                    Нелегальные вещества
+                                </span>
+                            </button>
+                        </div>
+                        <!-- Спецсредства & Взлом -->
+                        <div class="category-folder" id="cat-hacking">
+                            <button class="folder-header" data-cat="hacking">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                    Спецсредства & Взлом
+                                </span>
+                            </button>
+                        </div>
+                        <!-- Черный рынок авто -->
+                        <div class="category-folder" id="cat-blackmarket-cars">
+                            <button class="folder-header" data-cat="blackmarket-cars">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    Черный рынок авто
+                                </span>
+                            </button>
+                        </div>
+                        <!-- Заказные услуги -->
+                        <div class="category-folder" id="cat-dark-services">
+                            <button class="folder-header" data-cat="dark-services">
+                                <span class="folder-title">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+                                    Заказные услуги
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+                <div class="sidebar-map-overlay" id="sidebarMapOverlay" style="display:none"></div>
+            </aside>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="vito-main">
+                <!-- TOP HEADER BAR -->
+                <header class="vito-header theme-brown" id="vitoHeader">
+                    <div class="header-left">
+                        <button class="btn-back hidden" id="btnBack">
+                            Вернуться назад
+                        </button>
+                        <div class="breadcrumbs" id="breadcrumbs">
+                            ■ Главная / Предметы / Полезное
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <div class="header-actions" id="headerDefaultActions">
+                            <button class="btn-header-action" id="btnSort">Сортировать</button>
+                            <button class="btn-header-action" id="btnFilter">
+                                Фильтр <span class="filter-icon">⚙</span>
+                            </button>
+                            <div class="search-box">
+                                <input type="text" id="searchInput" placeholder="Поиск" />
+                                <button class="search-btn" id="searchBtn">🔍</button>
+                            </div>
+                        </div>
+
+                        <div class="header-actions hidden" id="headerDetailActions">
+                            <button class="btn-admin-action" id="btnAdminRemove">Снять с публикации (Admin)</button>
+                            <button class="btn-complain" id="btnComplain">
+                                <span class="warning-circle">!</span> Пожаловаться
+                            </button>
+                        </div>
+
+                        <button class="btn-close" id="btnCloseApp" type="button" aria-label="Закрыть 5Vito" title="Закрыть">✕</button>
+                    </div>
+                </header>
+
+                <!-- VIEW CONTENT CONTAINER -->
+                <section class="vito-view-container theme-brown" id="viewContainer">
+                    
+                    <!-- VIEW 1: CATALOG GRID VIEW -->
+                    <div class="view-panel active" id="viewCatalog">
+                        <div class="items-grid" id="itemsGrid">
+                            <!-- Items populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- VIEW 2: SELLER LISTINGS VIEW -->
+                    <div class="view-panel" id="viewSellerListings">
+                        <div class="user-listings-header">
+                            <h2 id="userListingsTitle">■ Объявления от Rowan_McDuckez (продаж за месяц - 70)</h2>
+                        </div>
+                        <div class="items-grid" id="userItemsGrid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- VIEW 3: ITEM DETAIL / AUCTION VIEW -->
+                    <div class="view-panel" id="viewItemDetail">
+                        <div class="detail-split-layout">
+                            <!-- Left detail card -->
+                            <div class="detail-card-left">
+                                <div class="detail-meta-header">
+                                    <span class="ad-id" id="detailAdId">■ Объявление</span>
+                                    <div class="meta-stats">
+                                        <span class="stat-item"><span class="icon">👁</span> <span id="detailViews">0</span></span>
+                                        <span class="stat-item"><span class="icon">♡</span> <span id="detailLikes">0</span></span>
+                                    </div>
+                                </div>
+                                <div class="detail-time-range" id="detailTimeRange">03/05 07:57 (до 04/05 07:57)</div>
+
+                                <div class="detail-image-box">
+                                    <img id="detailImg" src="" alt="Товар" />
+                                </div>
+
+                                <div class="detail-info">
+                                    <div class="title-row">
+                                        <h2 id="detailTitle">Кеды KING</h2>
+                                        <button class="heart-btn" id="detailHeartBtn">♡</button>
+                                    </div>
+
+                                    <div class="price-row" id="detailPriceRow">
+                                        <span class="gavel-icon" id="detailGavel">🔨</span>
+                                        <span class="price-symbol-box">$</span>
+                                        <span class="price-val" id="detailPrice">15 150$</span>
+                                        <span class="price-label" id="detailPriceLabel">цена за лот</span>
+                                    </div>
+
+                                    <div class="detail-subtitle" id="detailSubTitle">Кеды KING (Ж)</div>
+
+                                    <div class="detail-actions-bottom">
+                                        <button class="btn-icon-square" title="Чат">💬</button>
+                                        <button class="btn-icon-square" title="Позвонить">📞</button>
+
+                                        <button class="btn-action-outline" id="btnTryOn">Примерить</button>
+                                        
+                                        <div class="buy-bid-box" id="buyBidBox">
+                                            <input type="number" id="bidInput" placeholder="50000" class="input-bid hidden" />
+                                            <span class="currency-symbol hidden" id="currencySymbol">$</span>
+                                            <button class="btn-action-primary" id="btnMainBuyBid">Сделать ставку</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right detail tab pane -->
+                            <div class="detail-card-right">
+                                <div class="right-tabs-header">
+                                    <button class="right-tab-btn active" id="tabBidHistory">История ставок</button>
+                                    <button class="right-tab-btn" id="tabMarketAnalysis">Анализ рынка</button>
+                                </div>
+
+                                <!-- Tab 1: Bid history -->
+                                <div class="right-tab-content active" id="contentBidHistory">
+                                    <div class="section-title-sm">■ История ставок</div>
+                                    <div class="bids-list" id="bidsList">
+                                        <div class="bid-row">
+                                            <span class="bider-name">Sia Groms</span>
+                                            <span class="bid-amount">15 000 $</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tab 2: Market Analysis Chart -->
+                                <div class="right-tab-content" id="contentMarketAnalysis">
+                                    <div class="market-header-row">
+                                        <div class="section-title-sm">■ Анализ рынка</div>
+                                        <button class="btn-same-ads" id="btnSameAds">Такие же объявления</button>
+                                    </div>
+
+                                    <div class="chart-timeframe-selector">
+                                        <button class="tf-btn active" data-tf="7d">7 дней</button>
+                                        <button class="tf-btn" data-tf="30d">30 дней</button>
+                                        <button class="tf-btn" data-tf="year">Год</button>
+                                    </div>
+
+                                    <div class="chart-wrapper">
+                                        <canvas id="marketChartCanvas" width="400" height="260"></canvas>
+                                        <div class="chart-no-data hidden" id="chartNoData">
+                                            <span>Недостаточно данных</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 4: CREATION WIZARD (3 ACCORDION STEPS) -->
+                    <div class="view-panel" id="viewCreationWizard">
+                        <div class="wizard-container">
+                            
+                            <!-- ACCORDION STEP 1 -->
+                            <div class="wizard-step-box active" id="wizBox1">
+                                <div class="step-header-bar" id="wizHeader1">
+                                    <span>■ 01 / Выбор лота</span>
+                                </div>
+                                <div class="step-content-body" id="wizBody1">
+                                    <div class="wizard-category-tabs" id="wizCategoryTabs">
+                                        <button class="wiz-tab-btn active" data-wizcat="items" data-kind="item">Предметы</button>
+                                        <button class="wiz-tab-btn" data-wizcat="transport" data-kind="vehicle">Транспорт</button>
+                                    </div>
+
+                                    <div class="inventory-lot-selector" id="wizLotContainer">
+                                        <div style="padding:12px;color:#666;">Загрузка ваших лотов…</div>
+                                    </div>
+
+                                    <div class="wizard-confirm-bar">
+                                        <button class="btn-wizard-confirm" id="btnConfirmStep1">Подтвердить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ACCORDION STEP 2 -->
+                            <div class="wizard-step-box" id="wizBox2">
+                                <div class="step-header-bar" id="wizHeader2">
+                                    <span>■ 02 / Оформление объявления</span>
+                                </div>
+                                <div class="step-content-body hidden" id="wizBody2">
+                                    <div class="step2-split-layout">
+                                        <!-- Left Column -->
+                                        <div class="step2-left-col">
+                                            <div class="wiz-form-group">
+                                                <label>Добавьте фотографии:</label>
+                                                <div class="photo-upload-grid">
+                                                    <div class="photo-slot upload-btn" id="btnAddPhotoSlot">
+                                                        <span class="plus">+</span>
+                                                    </div>
+                                                    <div class="photo-slot empty"></div>
+                                                    <div class="photo-slot empty"></div>
+                                                    <div class="photo-slot empty"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="wiz-form-group">
+                                                <label>Тип сделки:</label>
+                                                <div class="deal-type-toggle">
+                                                    <button class="deal-btn active" id="dealTypeBuyout">Выкуп</button>
+                                                    <button class="deal-btn" id="dealTypeAuction">Аукцион</button>
+                                                </div>
+                                            </div>
+
+                                            <div class="wiz-form-group">
+                                                <label>Цена за штуку:</label>
+                                                <div class="input-price-wrapper">
+                                                    <input type="number" id="wizardPriceInput" value="50000" />
+                                                    <span class="price-curr-tag">$</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="wiz-form-group">
+                                                <label>Описание:</label>
+                                                <textarea id="wizardDescInput" rows="2">Пикадор</textarea>
+                                            </div>
+                                        </div>
+
+                                        <!-- Right Column (Market Analysis) -->
+                                        <div class="step2-right-col">
+                                            <div class="market-header-row">
+                                                <span class="market-label">Анализ рынка:</span>
+                                            </div>
+                                            <div class="chart-timeframe-selector">
+                                                <button class="tf-btn active" data-tf="7d">7 дней</button>
+                                                <button class="tf-btn" data-tf="30d">30 дней</button>
+                                                <button class="tf-btn" data-tf="year">Год</button>
+                                            </div>
+                                            <div class="step2-chart-container">
+                                                <canvas id="step2ChartCanvas" width="360" height="150"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="wizard-confirm-bar">
+                                        <button class="btn-wizard-confirm" id="btnConfirmStep2">Подтвердить</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ACCORDION STEP 3 -->
+                            <div class="wizard-step-box" id="wizBox3">
+                                <div class="step-header-bar" id="wizHeader3">
+                                    <span>■ 03 / Подтверждение и оплата</span>
+                                </div>
+                                <div class="step-content-body hidden" id="wizBody3">
+                                    <div class="step3-layout">
+                                        <div class="wiz-form-group">
+                                            <label>Срок подачи объявления:</label>
+                                            <div class="duration-slider-container">
+                                                <input type="range" id="durationSlider" min="1" max="7" value="7" step="1" />
+                                                <div class="slider-ticks">
+                                                    <span class="tick active">1 день</span>
+                                                    <span class="tick active">2 дня</span>
+                                                    <span class="tick active">3 дня</span>
+                                                    <span class="tick active">4 дня</span>
+                                                    <span class="tick active">5 дней</span>
+                                                    <span class="tick active">6 дней</span>
+                                                    <span class="tick active highlight">7 дней</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="step3-total-row">
+                                            <div class="total-label-box">
+                                                <span>Итого за публикацию объявления:</span>
+                                                <span class="total-price-pill" id="totalPublicationCost">3 500$</span>
+                                            </div>
+                                            <button class="btn-wizard-publish" id="btnPublishAd">Опубликовать</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- VIEW 6: DEALS HISTORY -->
+                    <div class="view-panel" id="viewDealsHistory">
+                        <div class="user-listings-header">
+                            <h2>■ История сделок</h2>
+                        </div>
+                        <div class="deals-table-container">
+                            <table class="deals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Дата</th>
+                                        <th>Предмет</th>
+                                        <th>Тип</th>
+                                        <th>Сумма</th>
+                                        <th>Продавец/Покупатель</th>
+                                        <th>Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dealsTableBody">
+                                    <!-- Populated dynamically from server (vito_deals) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 7: VIEWS HISTORY -->
+                    <div class="view-panel" id="viewViewsHistory">
+                        <div class="user-listings-header">
+                            <h2>■ История просмотров (текущая сессия)</h2>
+                        </div>
+                        <div class="items-grid" id="viewsHistoryGrid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                </section>
+            </main>
+        </div>
+
+        <!-- MODAL DIALOG: COMPLAINT -->
+        <div class="modal-backdrop hidden" id="complaintModal">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3>■ Жалоба</h3>
+                    <button class="modal-close" id="btnCloseComplaint">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-label">Причина жалобы:</p>
+                    <div class="complaint-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="chkMisleading" checked />
+                            <span class="checkmark"></span>
+                            <span>Ввод в заблуждение</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="chkOffensive" />
+                            <span class="checkmark"></span>
+                            <span>Оскорбительное содержание</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="chkOtherRules" />
+                            <span class="checkmark"></span>
+                            <span>Другое нарушение правил</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-submit-complaint" id="btnSubmitComplaint">Подать жалобу</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST NOTIFICATION CONTAINER -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="../game-bridge.js"></script>
+    <script src="app.js"></script>
+    <script src="game-hook.js"></script>
+</body>
+</html>

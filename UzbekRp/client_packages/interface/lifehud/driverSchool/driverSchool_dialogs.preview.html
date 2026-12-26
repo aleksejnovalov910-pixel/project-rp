@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Автошкола — диалоги (preview)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 20%, #1a2433 0%, #0b0f14 55%);
+            font-family: Montserrat, sans-serif;
+            padding: 40px 20px 80px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6779A5;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 80px 40px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .preview-item {
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .preview-label {
+            position: absolute;
+            top: -28px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 12px;
+        }
+
+        .dialog-block {
+            position: relative;
+        }
+
+        .dialog-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: rgba(29, 38, 52, 0.95);
+            border: 1px solid #30343A;
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 30px 30px 50px 30px;
+            text-align: center;
+        }
+
+        .dialog-header {
+            font-weight: 600;
+            font-size: 18px;
+            color: #6779A5;
+            text-transform: uppercase;
+        }
+
+        .dialog-content-area {
+            min-width: 350px;
+            max-width: 700px;
+            margin-top: 10px;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 22px;
+            color: #fff;
+        }
+
+        .dialog-buttons-area {
+            position: absolute;
+            left: 50%;
+            bottom: -20px;
+            transform: translateX(-50%);
+            min-width: 100%;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .yk-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            cursor: pointer;
+            padding: 10px 30px;
+            min-width: 170px;
+            font-family: Montserrat, sans-serif;
+            font-weight: 500;
+            font-size: 18px;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 103, 47, 0.46);
+            border-radius: 4px;
+        }
+
+        .yk-btn.green { background: linear-gradient(270deg, #00CE3A 0%, #BDFF00 100%); }
+        .yk-btn.purple { background: linear-gradient(270deg, #AC43FF 0%, #4232FF 100%); }
+        .list-ml-10 { margin-left: 10px; }
+        .list-ml-10:first-child { margin-left: 0; }
+    </style>
+</head>
+<body>
+    <h1>PlayerDialog — автошкола (из дампа d:\дампы\PlayerDialog)</h1>
+
+    <div class="preview-grid">
+        <div class="preview-item">
+            <div class="preview-label">Теория — стол «Сдать тест»</div>
+            <div class="dialog-block">
+                <div class="dialog-content">
+                    <div class="dialog-header">СДАЧА ТЕСТА</div>
+                    <div class="dialog-content-area">
+                        Тест состоит из 10 вопросов.<br>
+                        Можно допустить только одну ошибку.<br>
+                        Цена теста - 100$.
+                    </div>
+                    <div class="dialog-buttons-area">
+                        <button type="button" class="yk-btn green list-ml-10">Начать</button>
+                        <button type="button" class="yk-btn purple list-ml-10">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-item">
+            <div class="preview-label">Практика — посадка в учебную машину</div>
+            <div class="dialog-block">
+                <div class="dialog-content">
+                    <div class="dialog-header">АРЕНДА МАШИНЫ</div>
+                    <div class="dialog-content-area">
+                        Хотите начать сдавать практику? Цена - 100$.
+                    </div>
+                    <div class="dialog-buttons-area">
+                        <button type="button" class="yk-btn green list-ml-10">Подтвердить</button>
+                        <button type="button" class="yk-btn purple list-ml-10">Отмена</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

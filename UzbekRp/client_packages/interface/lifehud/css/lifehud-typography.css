@@ -1,0 +1,32 @@
+/* Montserrat: плашка HUD, район, M-меню, инвентарь, G-меню */
+
+#infoPanel,
+#infoPanel .yk-text {
+    font-family: Montserrat, sans-serif;
+}
+
+#playerCurrentZonePanel .lifehud-zone-area,
+#playerCurrentZonePanel .lifehud-zone-street,
+#playerCurrentZonePanel .yk-text {
+    font-family: Montserrat, sans-serif;
+}
+
+#mMenuBlock,
+#mMenuBlock .yk-text,
+.lifehud-mmenu,
+.lifehud-mmenu .mMenu-item-block {
+    font-family: Montserrat, sans-serif;
+}
+
+#inventoryWrapper .yk-text,
+#inventoryPopupRoot .yk-text,
+#lifehudInventoryPopupHost .yk-text {
+    font-family: Montserrat, sans-serif;
+}
+
+#gMenu,
+#gMenu .yk-text {
+    font-family: Montserrat, sans-serif;
+}
+
+/* faction/org names: Montserrat via Menu/UI + FracMenu (Damp dump) — no weight overrides */

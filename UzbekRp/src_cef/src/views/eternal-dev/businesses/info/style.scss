@@ -1,0 +1,268 @@
+.business-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    * {
+        box-sizing: border-box;
+        font-family: "ProximaNova", "Montserrat", Arial, sans-serif;
+    }
+}
+
+.business-card {
+    position: relative;
+    width: 26.5rem;
+    min-height: 17rem;
+    overflow: hidden;
+    border-radius: 0.45rem;
+    pointer-events: auto;
+
+    background: rgba(14, 25, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    box-shadow:
+        0 1.5rem 4rem rgba(0, 0, 0, 0.65),
+        inset 0 0 3rem rgba(93, 133, 190, 0.08);
+
+    animation: businessShow 0.25s ease forwards;
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        opacity: 0.12;
+        filter: blur(1px) grayscale(0.1);
+        transform: scale(1.05);
+    }
+
+    &__shadow {
+        position: absolute;
+        inset: 0;
+
+        background:
+            radial-gradient(circle at 15% 45%, rgba(255, 255, 255, 0.08), transparent 0.01rem),
+            linear-gradient(
+                135deg,
+                rgba(16, 29, 47, 0.92) 0%,
+                rgba(19, 35, 56, 0.88) 48%,
+                rgba(10, 19, 32, 0.92) 100%
+            );
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 2rem;
+            top: 4.7rem;
+            width: 3.3rem;
+            height: 3.3rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: -2rem;
+            bottom: -2rem;
+            width: 12rem;
+            height: 12rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.035);
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 0.8rem;
+        right: 0.8rem;
+        z-index: 5;
+
+        width: 1.65rem;
+        height: 1.65rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 0;
+        outline: none;
+        border-radius: 0.25rem;
+
+        background: rgba(255, 255, 255, 0.08);
+        transition: 0.2s ease;
+
+        svg {
+            width: 0.65rem;
+            height: 0.65rem;
+            opacity: 0.45;
+            transition: 0.2s ease;
+        }
+
+        &:hover {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.16);
+
+            svg {
+                opacity: 1;
+            }
+        }
+    }
+
+    &__content {
+        position: relative;
+        z-index: 2;
+
+        min-height: 17rem;
+        padding: 1.45rem 2rem 1.6rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__title {
+        width: 100%;
+        text-align: center;
+
+        color: rgba(185, 201, 235, 0.85);
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: 0.04rem;
+
+        margin-bottom: 0.75rem;
+        text-shadow: 0 0 1rem rgba(110, 150, 220, 0.3);
+    }
+
+    &__info {
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        margin-top: 0.1rem;
+    }
+
+    &__buttons {
+        width: 100%;
+        margin-top: auto;
+        padding-top: 1.45rem;
+
+        display: flex;
+        gap: 0.55rem;
+
+        &--two {
+            .business-button {
+                width: 50%;
+            }
+        }
+    }
+}
+
+.business-line {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+
+    line-height: 1.35rem;
+
+    &__label {
+        color: rgba(185, 201, 220, 0.62);
+        font-size: 1.05rem;
+        font-weight: 500;
+        margin-right: 0.35rem;
+    }
+
+    &__value {
+        color: #ffffff;
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-shadow: 0 0 0.75rem rgba(255, 255, 255, 0.12);
+
+        &--money {
+            color: #b7ff2a;
+
+            &::last-letter {
+                color: #4ef253;
+            }
+        }
+    }
+
+    &--mafia {
+        margin-top: 1.35rem;
+    }
+}
+
+.business-button {
+    width: 100%;
+    height: 2.85rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+    border-radius: 0.22rem;
+
+    background: linear-gradient(90deg, #b6ff00 0%, #00e64d 100%);
+
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    text-shadow: 0 0.05rem 0.15rem rgba(0, 0, 0, 0.25);
+    box-shadow:
+        0 0.35rem 1.2rem rgba(0, 230, 77, 0.25),
+        inset 0 0 0.4rem rgba(255, 255, 255, 0.18);
+
+    transition: 0.2s ease;
+
+    &:hover {
+        cursor: pointer;
+        filter: brightness(1.08);
+        transform: translateY(-0.05rem);
+        box-shadow:
+            0 0.55rem 1.5rem rgba(0, 230, 77, 0.32),
+            inset 0 0 0.55rem rgba(255, 255, 255, 0.24);
+    }
+
+    &:active {
+        transform: translateY(0);
+        filter: brightness(0.95);
+    }
+
+    &--buy {
+        background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+        box-shadow:
+            0 0.35rem 1.2rem rgba(0, 114, 255, 0.25),
+            inset 0 0 0.4rem rgba(255, 255, 255, 0.18);
+
+        &:hover {
+            box-shadow:
+                0 0.55rem 1.5rem rgba(0, 114, 255, 0.32),
+                inset 0 0 0.55rem rgba(255, 255, 255, 0.24);
+        }
+    }
+}
+
+@keyframes businessShow {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

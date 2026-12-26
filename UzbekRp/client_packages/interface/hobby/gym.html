@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<style>
+html,body{margin:0;padding:0;overflow:hidden;background:transparent;width:100%;height:100%;}
+.jobsGame-outer-bottom{position:fixed;left:0;right:0;bottom:50px;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:9999;}
+.d-flex{display:flex;}
+.column{flex-direction:column;}
+.center{align-items:center;justify-content:center;}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</head>
+<body>
+<div id="gymGameContent" style="display:none;bottom:50px;" class="d-flex column center jobsGame-outer-bottom">
+    <div style="position:relative;width:537px;height:517px;background:radial-gradient(50% 50% at 50% 50%, rgba(8, 35, 75, 0.6745) 0%, rgba(18, 35, 61, 0.71) 52.08%, rgba(13, 17, 29, 0) 95.83%);opacity:0.86;"></div>
+    <div id="gymMainCircle" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:5px solid #fff;border-radius:50%;background:transparent;"></div>
+    <div id="gymMainCircleGreen" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:10px solid rgba(0,255,87,0.53);border-radius:50%;background:transparent;"></div>
+    <div id="gymMainCircleYellow" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:15px solid rgba(102,255,49,0.3);border-radius:50%;background:transparent;"></div>
+    <svg style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%)" width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="51" height="51" rx="25.5" fill="white"/>
+        <g clip-path="url(#gymGameContentClip)">
+        <path d="M39.5466 21.88C39.1327 21.88 38.7357 22.0497 38.443 22.3519C38.1503 22.654 37.9858 23.0638 37.9858 23.4911V28.3244H13.0136V23.4911C13.0136 23.0638 12.8492 22.654 12.5565 22.3519C12.2638 22.0497 11.8668 21.88 11.4529 21.88C11.0389 21.88 10.6419 22.0497 10.3492 22.3519C10.0565 22.654 9.89209 23.0638 9.89209 23.4911V29.9356C9.89209 30.3629 10.0565 30.7726 10.3492 31.0748C10.6419 31.3769 11.0389 31.5467 11.4529 31.5467H39.5466C39.9605 31.5467 40.3575 31.3769 40.6502 31.0748C40.9429 30.7726 41.1074 30.3629 41.1074 29.9356V23.4911C41.1074 23.0638 40.9429 22.654 40.6502 22.3519C40.3575 22.0497 39.9605 21.88 39.5466 21.88Z" fill="#383F4B"/>
+        </g>
+        <defs><clipPath id="gymGameContentClip"><rect width="31" height="32" fill="white" transform="translate(10 11)"/></clipPath></defs>
+    </svg>
+</div>
+<script>
+// downtown 1:1 — a=shrink/speed, b=start size, c=green ratio, d=callback event name
+function startGymGame(a,b,c,d){
+  function e(ev){
+    if(32!==ev.which)return;
+    if($("#gymMainCircle").height()<$("#gymMainCircleGreen").height()+10&&$("#gymMainCircle").height()>$("#gymMainCircleGreen").height()-10)return void f(2);
+    if($("#gymMainCircle").height()<$("#gymMainCircleYellow").height()+35&&$("#gymMainCircle").height()>$("#gymMainCircleYellow").height()-10)return void f(1);
+    return void f(0);
+  }
+  function f(score){
+    try{mp.trigger(d,score);}catch(err){}
+    $("body").unbind("keyup",e);
+    clearInterval(g);
+    $("#gymGameContent").fadeOut(100);
+  }
+  $("#gymMainCircle").height(b).width(b);
+  $("#gymMainCircleGreen").height(b*c).width(b*c);
+  $("#gymMainCircleYellow").height(b*c-30).width(b*c-30);
+  const g=setInterval(()=>{
+    b-=a;
+    $("#gymMainCircle").height(b).width(b);
+    if(0>=b)f(0);
+  },5);
+  $("body").bind("keyup",e);
+  $("#gymGameContent").fadeIn(100);
+}
+function stopGymGame(){
+  $("#gymGameContent").hide();
+  $("body").unbind("keyup");
+}
+window.startGymGame=startGymGame;
+window.stopGymGame=stopGymGame;
+</script>
+</body>
+</html>

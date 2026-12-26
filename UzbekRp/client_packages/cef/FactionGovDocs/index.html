@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Удостоверение</title>
+<link rel="stylesheet" href="../PlayerMenu/Lib/css/fonts.css">
+<link rel="stylesheet" href="../PlayerMenu/Menu/UI/style.css">
+<style>
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+}
+.govDoc-text {
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    color: #005468;
+    text-transform: uppercase;
+}
+.emsDoc-text {
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    color: #185a26;
+    text-transform: uppercase;
+}
+.newsDoc-text {
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    color: #cf0000;
+    text-transform: uppercase;
+}
+.ngDoc-text {
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #000;
+    text-transform: uppercase;
+}
+.ngDoc-text-mini {
+    font-family: 'Geometria Regular', Montserrat, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #000;
+    text-transform: uppercase;
+}
+.policeDoc-text {
+    position: absolute;
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-weight: 900;
+    color: #00659d;
+    text-transform: uppercase;
+}
+.lssdDoc-text {
+    position: absolute;
+    font-family: 'Geometria Bold', Montserrat, Arial, sans-serif;
+    font-weight: 900;
+    color: #000000;
+    text-transform: uppercase;
+}
+.factionDoc-close {
+    position: absolute;
+    top: calc(100% + 20px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    text-align: center;
+    text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+</style>
+<script src="../PlayerMenu/Lib/js/jquery.js"></script>
+<script src="../PlayerMenu/Lib/js/vue.js"></script>
+<script src="../PlayerMenu/Lib/js/rage-rpc.min.js"></script>
+<script>
+if (typeof window.rpc === 'undefined') {
+    window.rpc = { on: function () {}, callClient: function () { return Promise.resolve(null); } };
+}
+if (typeof window.mp === 'undefined') {
+    window.mp = { trigger: function () {} };
+}
+</script>
+<script src="../lsc-menu-dump/js/menuManager.js"></script>
+</head>
+<body scroll="no" style="overflow: hidden;">
+
+<!-- Police / FIB / Sheriff -->
+<div id="faction_policeDoc">
+    <template v-if="loaded">
+        <div class="content-block center">
+            <div v-if="type == 0" style="position: relative;">
+                <img src="UI/police.png" style="height: 300px; width: 830px;">
+                <div class="policeDoc-text" style="top: 111px; left: 125px;">{{ firstName }}</div>
+                <div class="policeDoc-text" style="top: 136px; left: 164px;">{{ secondName }}</div>
+                <div class="policeDoc-text" style="top: 163.5px; left: 180px; font-size: 11px;">{{ rank }}</div>
+            </div>
+            <div v-if="type == 1" style="position: relative;">
+                <img src="UI/fib.png" style="height: 650px;">
+                <div class="policeDoc-text" style="top: 105px; left: 174px;">{{ firstName }}</div>
+                <div class="policeDoc-text" style="top: 145px; left: 174px;">{{ secondName }}</div>
+                <div class="policeDoc-text" style="top: 190px; left: 174px;">{{ rank }}</div>
+            </div>
+            <div v-if="type == 2" style="position: relative;">
+                <img src="UI/lssd.png" style="height: 650px;">
+                <div class="lssdDoc-text" style="top: 100px; left: 202px;">{{ firstName }}</div>
+                <div class="lssdDoc-text" style="top: 145px; left: 202px;">{{ secondName }}</div>
+                <div class="lssdDoc-text" style="top: 190px; left: 202px;">{{ rank }}</div>
+                <div class="lssdDoc-text" style="top: 250px; left: 65px;">{{ rank }}</div>
+            </div>
+            <div @click="docClose()" class="yk-text w-5 s-13 factionDoc-close">ЗАКРЫТЬ МЕНЮ (ESC)</div>
+        </div>
+    </template>
+</div>
+
+<!-- Gov / EMS / News / Army / SASPA -->
+<div id="faction_govDocument">
+    <template v-if="loaded">
+        <div class="content-block center" style="position: absolute;">
+            <div v-if="data && data.type == 0" style="position: relative;">
+                <img src="UI/gov-doc.png" style="height: 200px; width: 400px;">
+                <img v-if="data.image" :src="data.image" style="position: absolute; top: 30px; left: 10px; height: 120px; width: 145px;">
+                <div class="govDoc-text" style="position: absolute; top: 55px; left: 170px;">{{ data.name }}</div>
+                <div class="govDoc-text" style="position: absolute; top: 134px; left: 170px;">{{ data.rank }}</div>
+                <div class="govDoc-text" style="position: absolute; top: 95px; left: 170px;">Правительство штата</div>
+            </div>
+            <div v-if="data && data.type == 1" style="position: relative;">
+                <img src="UI/ems-doc.png" style="height: 254px; width: 404px;">
+                <img v-if="data.image" :src="data.image" style="position: absolute; top: 80px; left: 10px; height: 120px; width: 145px;">
+                <div class="emsDoc-text" style="position: absolute; top: 110px; left: 175px;">{{ data.name.split('_')[0] }}</div>
+                <div class="emsDoc-text" style="position: absolute; top: 160px; left: 175px;">{{ data.name.split('_')[1] }}</div>
+                <div class="emsDoc-text" style="position: absolute; top: 215px; left: 175px;">{{ data.rank }}</div>
+            </div>
+            <div v-if="data && data.type == 2" style="position: relative;">
+                <img src="UI/news-doc.png" style="height: 381px; width: 606px;">
+                <img v-if="data.image" :src="data.image" style="position: absolute; top: 140px; left: 120px; height: 160px;">
+                <div class="newsDoc-text" style="position: absolute; top: 180px; left: 320px;">{{ data.name.split('_')[0] }}</div>
+                <div class="newsDoc-text" style="position: absolute; top: 240px; left: 320px;">{{ data.name.split('_')[1] }}</div>
+                <div class="newsDoc-text" style="position: absolute; top: 300px; left: 320px;">{{ data.rank }}</div>
+            </div>
+            <div v-if="data && data.type == 3" style="position: relative;">
+                <img src="UI/ng-doc.png" style="height: 515px; width: 338px;">
+                <img v-if="data.image" :src="data.image" style="position: absolute; top: 100px; left: 31px; height: 130px;">
+                <div class="ngDoc-text" style="position: absolute; top: 270px; left: 80px;">{{ data.name.split('_')[0] }}</div>
+                <div class="ngDoc-text" style="position: absolute; top: 310px; left: 80px;">{{ data.name.split('_')[1] }}</div>
+                <div class="ngDoc-text-mini" style="position: absolute; top: 380px; left: 80px;">{{ data.rank }}</div>
+            </div>
+            <div v-if="data && data.type == 4" style="position: relative;">
+                <img src="UI/saspa-doc.png" style="height: 535px; width: 348px;">
+                <img v-if="data.image" :src="data.image" style="position: absolute; bottom: 241px; left: 50%; transform: translateX(-50%); height: 161px; width: 161px;">
+                <div style="position: absolute; bottom: 27px; left: 121px;">
+                    <div class="yk-text w-7 s-25" style="text-align: left;">{{ data.name.split('_')[0] }}</div>
+                    <div class="yk-text w-7 s-25" style="text-align: left; margin-top: 5px;">{{ data.name.split('_')[1] }}</div>
+                    <div class="yk-text s-22" style="color: #989898; text-align: left; margin-top: 10px; width: 195px;">{{ data.rank }}</div>
+                </div>
+            </div>
+            <div @click="docClose()" class="yk-text w-5 s-13 factionDoc-close">ЗАКРЫТЬ МЕНЮ (ESC)</div>
+        </div>
+    </template>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

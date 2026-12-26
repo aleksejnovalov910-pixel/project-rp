@@ -1,0 +1,119 @@
+<div id="faction_mafia_war">
+    <template>
+    <div v-if="loaded" class="content-block center">
+
+        <div class="yk-block" style="background: radial-gradient(122.31% 217.44% at 1.56% 94.83%, #293342 0%, #121720 100%); width: 800px;">
+            <div class="yk-tab-block-h">
+                <button @click="tab = 0" class="yk-tab-button" :class="{'active': tab === 0}">
+                    <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9999 4.50002C10.9999 5.05202 11.4479 5.50003 12 5.50003C12.552 5.50003 13 5.05202 13 4.50002V3.8103C16.7514 4.2655 19.7346 7.24864 20.1899 11H19.5C18.948 11 18.5 11.448 18.5 12C18.5 12.552 18.948 13.0001 19.5 13.0001H20.19C19.7347 16.7515 16.7514 19.7347 13 20.1899V19.5001C13 18.9481 12.552 18.5001 12 18.5001C11.4479 18.5001 10.9999 18.9481 10.9999 19.5001V20.1898C7.2487 19.7344 4.26568 16.7513 3.81041 13.0001H4.50002C5.05202 13.0001 5.50003 12.552 5.50003 12C5.50003 11.448 5.05202 11 4.50002 11H3.81043C4.26573 7.2488 7.24873 4.26574 10.9999 3.81036V4.50002ZM10.9999 22.2017C6.14461 21.7294 2.27072 17.8554 1.79852 13.0001H1C0.448002 13.0001 0 12.552 0 12C0 11.448 0.448002 11 1 11H1.79853C2.27077 6.14471 6.14464 2.27078 10.9999 1.79845V1C10.9999 0.448002 11.4479 0 12 0C12.552 0 13 0.448002 13 1V1.79841C17.8555 2.27053 21.7296 6.14455 22.2018 11H23C23.552 11 24 11.448 24 12C24 12.552 23.552 13.0001 23 13.0001H22.2018C21.7296 17.8556 17.8555 21.7296 13 22.2018V23.0001C13 23.5521 12.552 24.0001 12 24.0001C11.4479 24.0001 10.9999 23.5521 10.9999 23.0001V22.2017ZM9.00005 12.0001C9.00005 13.6541 10.3461 15.0001 12.0001 15.0001C13.6541 15.0001 15.0001 13.6541 15.0001 12.0001C15.0001 10.3461 13.6541 9.00005 12.0001 9.00005C10.3461 9.00005 9.00005 10.3461 9.00005 12.0001ZM11.0001 12.0001C11.0001 11.4491 11.4491 11.0001 12.0001 11.0001C12.5511 11.0001 13.0001 11.4491 13.0001 12.0001C13.0001 12.5511 12.5511 13.0001 12.0001 13.0001C11.4491 13.0001 11.0001 12.5511 11.0001 12.0001Z" />
+                    </svg>
+                    <span class="yk-tab-button-text">{{ mode === 'capture' ? 'ВОЙНА ЗА ТЕРРИТОРИЮ' : (title || 'ВОЙНА ЗА БИЗНЕС') }}</span>
+                </button>
+                <button @click="tab = 1" class="yk-tab-button" :class="{'active': tab === 1}">
+                    <svg class="yk-tab-button-ico" width="24" height="24" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M21 18C21.5523 18 22 18.4477 22 19C22 19.5523 21.5523 20 21 20H7C6.44772 20 6 19.5523 6 19C6 18.4477 6.44772 18 7 18H21ZM21 11C21.5523 11 22 11.4477 22 12C22 12.5523 21.5523 13 21 13H7C6.44772 13 6 12.5523 6 12C6 11.4477 6.44772 11 7 11H21ZM21 4C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H7C6.44772 6 6 5.55228 6 5C6 4.44772 6.44772 4 7 4H21ZM2 4H4V6H2V4ZM2 11H4V13H2V11ZM2 18H4V20H2V18Z" />
+                    </svg>
+                    <span class="yk-tab-button-text">ИСТОРИЯ</span>
+                </button>
+                <svg @click="currentMenu.close()" class="ml-auto" width="14" height="14" viewBox="0 0 14 14">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.41425 7.00025L13.7072 1.70725C14.0982 1.31625 14.0982 0.68425 13.7072 0.29325C13.3162 -0.09775 12.6842 -0.09775 12.2933 0.29325L7.00025 5.58625L1.70725 0.29325C1.31625 -0.09775 0.68425 -0.09775 0.29325 0.29325C-0.09775 0.68425 -0.09775 1.31625 0.29325 1.70725L5.58625 7.00025L0.29325 12.2933C-0.09775 12.6842 -0.09775 13.3162 0.29325 13.7072C0.48825 13.9022 0.74425 14.0002 1.00025 14.0002C1.25625 14.0002 1.51225 13.9022 1.70725 13.7072L7.00025 8.41425L12.2933 13.7072C12.4882 13.9022 12.7443 14.0002 13.0002 14.0002C13.2562 14.0002 13.5122 13.9022 13.7072 13.7072C14.0982 13.3162 14.0982 12.6842 13.7072 12.2933L8.41425 7.00025Z" fill="#4D5E77"/>
+                </svg>
+            </div>
+        </div>
+
+        <div v-if="tab === 0" class="yk-block d-flex flex-1 mt-20" style="height: 520px; width: 800px; position: relative;">
+            <div class="yk-content d-flex flex-1" style="padding: 10px 10px 30px 10px;">
+                <div class="flex-1">
+                    <div style="background: #233045; border-radius: 4px; padding: 15px 20px;">
+                        <div class="yk-text w-6 s-14" style="color: #637999;">Количество человек в команде (1-127)</div>
+                        <div class="yk-input-block mt-5" style="padding: 5px; width: 77px;">
+                            <input v-model.number="memberCount" class="yk-input">
+                        </div>
+                    </div>
+                    <div class="mt-10" style="background: #233045; border-radius: 4px; padding: 15px 20px;">
+                        <div class="yk-text w-6 s-14" style="color: #637999;">Дополнительно</div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="enableMedic = !enableMedic">
+                            <input class="yk-checkbox" type="checkbox" :checked="enableMedic">
+                            <span class="yk-checkbox-text">Аптечки</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="enableAlco = !enableAlco">
+                            <input class="yk-checkbox" type="checkbox" :checked="enableAlco">
+                            <span class="yk-checkbox-text">Алкоголь/анальгетик</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="enableDrugs = !enableDrugs">
+                            <input class="yk-checkbox" type="checkbox" :checked="enableDrugs">
+                            <span class="yk-checkbox-text">Косяки/SPANK</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="enableArmour = !enableArmour">
+                            <input class="yk-checkbox" type="checkbox" :checked="enableArmour">
+                            <span class="yk-checkbox-text">Броня</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 ml-10">
+                    <div style="background: #233045; border-radius: 4px; padding: 15px 20px;">
+                        <div class="yk-text w-6 s-14" style="color: #637999;">Тип оружия</div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 0">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 0" disabled>
+                            <span class="yk-checkbox-text">Без ограничений</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 1">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 1" disabled>
+                            <span class="yk-checkbox-text">5.56 mm</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 2">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 2" disabled>
+                            <span class="yk-checkbox-text">7.62 mm</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 3">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 3" disabled>
+                            <span class="yk-checkbox-text">11.43 mm</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 4">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 4" disabled>
+                            <span class="yk-checkbox-text">9 mm</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 5">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 5" disabled>
+                            <span class="yk-checkbox-text">12 mm</span>
+                        </div>
+                        <div class="yk-checkbox-block mt-10" @click.stop.capture="weaponTypeIndex = 6">
+                            <input class="yk-checkbox circle" type="checkbox" :checked="weaponTypeIndex === 6" disabled>
+                            <span class="yk-checkbox-text">Ближний бой/рукопашная</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); text-align: center;">
+                <button @click="start()" class="yk-btn s-18 p-10-15 green" style="width: 180px;">Подтвердить</button>
+                <button @click="currentMenu.close()" class="yk-btn s-18 p-10-15 purple" style="width: 180px;">Отменить</button>
+            </div>
+        </div>
+
+        <div v-if="tab === 1" class="yk-block d-flex mt-20" style="height: 520px; width: 800px; position: relative;">
+            <div class="yk-content d-flex column flex-1" style="padding: 10px;">
+                <div class="yk-scroll flex-1 mt-10" style="flex-shrink: 0;">
+                    <div class="yk-table-header">
+                        <div style="width: 25%;">АТАКУЮЩИЕ</div>
+                        <div style="width: 25%;">ЗАЩИЩАЮЩИЕСЯ</div>
+                        <div style="width: 15%; text-align: center;">НАЧАЛО</div>
+                        <div style="width: 15%; text-align: center;">КОНЕЦ</div>
+                        <div style="width: 20%;">СТАДИЯ</div>
+                    </div>
+                    <div class="yk-table-row mt-5" v-for="h in history" style="position: relative;">
+                        <div class="d-flex center-align flex-1" style="flex-shrink: 0;">
+                            <div style="width: 25%;" class="yk-text w-6 s-16">{{ h[0] }}</div>
+                            <div style="width: 25%;" class="yk-text w-6 s-16">{{ h[1] }}</div>
+                            <div style="width: 15%; text-align: center;" class="yk-text w-5 s-15">{{ h[2] }}</div>
+                            <div style="width: 15%; text-align: center;" class="yk-text w-5 s-15">{{ h[3] }}</div>
+                            <div style="width: 20%;" :style="h[4] === 'Победа' ? 'color: #53E183;' : (h[4] === 'Поражение' ? 'color: #E33353;' : '')">{{ h[4] }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </template>
+</div>

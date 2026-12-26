@@ -1,0 +1,222 @@
+﻿<svg>
+    <defs>
+        <linearGradient id="ykTabGradActive" gradientTransform="rotate(90)">
+            <stop offset="0%" stop-color="#FFB800"/>
+            <stop offset="100%" stop-color="#FA5C01"/>
+        </linearGradient>
+    </defs>
+</svg>
+<style>
+    #shop_barbershop .barberShop-item-image {
+        width: 119px;
+        height: 146px;
+        filter: grayscale(100%);
+        margin-bottom: 20px;
+    }
+    #shop_barbershop .barberShop-item-fallback {
+        display: none;
+        width: 119px;
+        min-height: 146px;
+        margin: 0 auto 20px;
+        padding: 12px 8px;
+        box-sizing: border-box;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff;
+        text-align: center;
+        word-break: break-word;
+    }
+    #shop_barbershop .barberShop-item-fallback.active {
+        border-color: #758CC8;
+        background: rgba(58, 79, 134, 0.35);
+    }
+    #shop_barbershop .barberShop-item-image:hover,
+    #shop_barbershop .barberShop-item-image.active {
+        filter: none;
+    }
+    #shop_barbershop .barberShop-color-block {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        margin: 2.5px;
+        cursor: pointer;
+    }
+    #shop_barbershop .barberShop-color-block:hover {
+        filter: brightness(150%);
+    }
+    #shop_barbershop .barbershop-panel-inner {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        padding: 10px 0;
+        box-sizing: border-box;
+    }
+    #shop_barbershop .barbershop-list {
+        flex: 1;
+        min-height: 0;
+    }
+    #shop_barbershop .barbershop-list .yk-shadow-block-item {
+        text-align: left;
+    }
+    #shop_barbershop .barbershop-opacity-label {
+        letter-spacing: 0.08em;
+        margin-bottom: 14px;
+    }
+    #shop_barbershop .barbershop-opacity-slider .rangeslider.rangeslider--horizontal {
+        height: 3px;
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: none;
+    }
+    #shop_barbershop .barbershop-opacity-slider .rangeslider__fill {
+        background: rgba(255, 255, 255, 0.35);
+        box-shadow: none;
+    }
+    #shop_barbershop .barbershop-opacity-slider .rangeslider__handle {
+        width: 16px;
+        height: 16px;
+        background: #fff;
+        border: none;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+</style>
+<div id="shop_barbershop">
+<template>
+<div v-if="loaded">
+    <div class="yk-shadow-block-right" style="width: 297px;">
+        <div class="barbershop-panel-inner">
+            <div id="menuMainRightList" class="yk-scroll hidden barbershop-list" style="height: calc(100% - 10px);">
+                <div v-if="selectedTab === 0">
+                    <div v-for="(hair, hairIndex) in hairList" v-on:click.stop="selectHair(hairIndex, selectedHairColor, selectedHairColor2)" class="text-center">
+                        <img class="barberShop-item-image" :class="{'active': selectedHair === hairIndex}" :src="getHairPreviewUrl(hair)" @error="onPreviewImageError">
+                        <div class="barberShop-item-fallback yk-text w-4 s-16" :class="{'active': selectedHair === hairIndex}">{{ hair.name }}</div>
+                    </div>
+                </div>
+                <div v-if="selectedTab === 9">
+                    <div v-for="(beard, beardIndex) in beardCustomList" v-on:click.stop="selectBeardCustom(beard, selectedBeardCustomColor)" class="text-center">
+                        <img class="barberShop-item-image" :class="{'active': beard === selectedBeardCustom}" :src="getBeardPreviewUrl(beard)" @error="onPreviewImageError">
+                        <div class="barberShop-item-fallback yk-text w-4 s-16" :class="{'active': beard === selectedBeardCustom}">{{ beard.name }}</div>
+                    </div>
+                </div>
+                <template v-if="selectedTab !== 0 && selectedTab !== 9">
+                    <div v-if="hasRemoveOption()" class="yk-shadow-block-item" v-on:click.stop="selectRemove()" :class="{'active': removedOverlay}">
+                        <div v-on:click.stop="selectRemove()" class="yk-text w-4 s-18" style="padding: 0px 20px;">Убрать</div>
+                    </div>
+                    <div v-for="(item, itemIndex) in getVariantItems()" class="yk-shadow-block-item" v-on:click.stop="selectVariant(item, itemIndex)" :class="{'active': isVariantActive(item, itemIndex)}">
+                        <div v-on:click.stop="selectVariant(item, itemIndex)" class="yk-text w-4 s-18" style="padding: 0px 20px;">{{ getVariantLabel(item, itemIndex) }}</div>
+                    </div>
+                </template>
+            </div>
+            <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);">
+                <svg width="26" height="25" viewBox="0 0 26 25">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M23.0003 8.10027C23.0003 8.38187 22.8914 8.66347 22.6747 8.87797L13.7858 17.6779C13.3514 18.108 12.6492 18.108 12.2147 17.6779L3.32583 8.87797C2.89139 8.44787 2.89139 7.75267 3.32583 7.32257C3.76028 6.89248 4.4625 6.89248 4.89694 7.32257L13.0003 15.3448L21.1036 7.32257C21.538 6.89248 22.2403 6.89248 22.6747 7.32257C22.8914 7.53707 23.0003 7.81867 23.0003 8.10027Z" fill="#3B4662"/>
+                </svg>
+            </div>
+        </div>
+        <div style="position: absolute; top: 50%; left: 100%; transform: translate(-50%, -50%);">
+            <div v-show="hasTab(0)" v-on:click.stop.capture="selectTab(0);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 0}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="30" height="33" viewBox="0 0 30 33"><path d="M20.5263 32.9961H27.6316C28.2597 32.9961 28.8621 32.7478 29.3063 32.3058C29.7505 31.8638 30 31.2643 30 30.6392V14.9268C30 6.69545 23.2717 0 15 0C6.72829 0 0 6.69545 0 14.9268V30.6392C0 31.2643 0.249529 31.8638 0.693694 32.3058C1.13786 32.7478 1.74028 32.9961 2.36842 32.9961H9.47368H20.5263ZM15 33.4749C12.0696 33.4718 9.26016 32.312 7.18807 30.25C5.11598 28.188 3.9505 23.3422 3.94737 20.4261V17.4084C4.91985 16.9831 5.79657 16.3677 6.52551 15.5988C7.25444 14.8299 7.82074 13.9231 8.19079 12.9323C10.7349 16.0306 17.549 18.3128 26.0526 18.7695V20.4261C26.0495 23.3422 24.884 28.188 22.8119 30.25C20.7398 32.312 17.9304 33.4718 15 33.4749Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ПРИЧЕСКИ</div>
+            </div>
+            <div v-show="hasTab(8)" v-on:click.stop.capture="selectTab(8);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 8}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="31" height="38" viewBox="0 0 31 38"><path d="M22.0711 14.5479L23.5567 10.869C18.6225 10.3712 14.6059 11.7501 13.3321 12.6661C13.7976 13.4444 14.816 15.3477 14.9841 16.2338C15.3353 18.1222 15.6227 19.7567 15.8395 21.0908C15.9068 21.4952 16.0969 21.8698 16.3848 22.1649C16.6726 22.4601 17.0445 22.6619 17.4512 22.7437C17.8578 22.8254 18.28 22.7831 18.6618 22.6225C19.0436 22.4618 19.3669 22.1904 19.5889 21.8442C19.9385 21.3596 20.1498 20.791 20.2006 20.1981C21.456 12.7773 33.2755 16.8146 27.259 27.8064C25.8934 30.3322 23.859 32.4447 21.3728 33.9185C18.8866 35.3922 16.042 36.172 13.1421 36.1747C10.1475 36.1698 7.27708 34.9928 5.16005 32.9015C3.04302 30.8102 1.85219 27.9754 1.84864 25.0186V16.5557C1.84402 13.0309 3.12555 9.62243 5.45853 6.9545C6.07194 7.05406 7.93402 8.05301 9.6062 9.19301C10.4305 9.7721 11.202 10.4212 11.912 11.1328C17.4226 7.59834 26.4977 9.51328 26.4977 9.51328L25.1533 12.5284C27.7245 12.3409 29.8589 12.993 30.8941 13.6352C30.8672 4.40734 24.2189 0.00829694 16.7604 0C12.3168 0.00483144 8.05655 1.74994 4.91442 4.85245C1.77229 7.95496 0.00489315 12.1615 0 16.5491L0 25.012C0.00177927 28.4549 1.38728 31.7565 3.85228 34.1916C6.31728 36.6268 9.66026 37.9965 13.1472 38C17.8803 37.9943 22.4178 36.1353 25.7646 32.8307C29.1114 29.5261 30.9942 25.0457 31 20.3723V15.575C26.7683 13.0627 22.0711 14.5479 22.0711 14.5479Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ФОРМА ВИСКОВ</div>
+            </div>
+            <div v-show="hasTab(5)" v-on:click.stop.capture="selectTab(5);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 5}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="47" height="12" viewBox="0 0 47 12"><path d="M0 7.96699C0.795663 10.7846 2.46968 12.3738 4.17276 11.9243C10.8621 10.1497 25.8523 3.90718 32.4322 3.90718C42.3668 3.90718 44.4409 8.21938 46.486 9.28411C46.5458 9.31586 46.6152 9.33059 46.6848 9.3263C46.7544 9.32201 46.8209 9.2989 46.8751 9.26012C46.9293 9.22134 46.9687 9.16878 46.9878 9.10957C47.007 9.05036 47.005 8.98738 46.9821 8.9292C45.9205 6.222 40.9655 -2.6035 22.2003 0.752403C13.5196 2.30416 8.14437 3.24862 4.76727 4.25618C1.61815 5.1967 0 5.46289 0 7.96699Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">БРОВИ</div>
+            </div>
+            <div v-show="hasTab(1)" v-on:click.stop.capture="selectTab(1);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 1}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="34" height="31" viewBox="0 0 33 22"><path d="M32.9875 2.81873C33.0116 5.38612 33.0341 7.78986 32.72 9.88327L29.9995 8.39934C30.9586 6.60122 31.5409 4.12277 31.5409 0.716976C31.5409 0.321288 31.862 0.000127303 32.2577 0.000127303C32.6534 0.000127303 32.9746 0.321288 32.9746 0.716976C32.9746 1.31358 32.9796 1.90515 32.9847 2.48821L32.9875 2.81873Z"/><path d="M28.7961 10.1221C28.1882 10.7909 27.5042 11.3108 26.7701 11.7132L30.521 14.9954C31.3228 14.1599 31.869 13.1499 32.2395 12.0003L28.7961 10.1221Z"/><path d="M24.8913 12.8444L28.8839 16.3382C27.2732 17.5176 25.3993 18.684 23.4641 19.6093L21.5337 12.9931C22.5808 12.9435 23.6386 12.8152 24.6545 12.5449C24.7127 12.6554 24.7917 12.7573 24.8913 12.8444Z"/><path d="M18.7018 11.3437C18.1754 10.5454 17.3785 10.0357 16.4875 10.0357C15.1331 10.0357 14.0989 10.6729 13.8103 12.2672C13.8077 12.3154 13.7995 12.3673 13.7851 12.4234L11.7068 20.5378C13.351 21.1372 14.9848 21.5049 16.4876 21.5049C18.0224 21.5049 19.6938 21.1213 21.3732 20.4992L18.7018 11.3437Z"/><path d="M11.3215 12.9886L9.60724 19.6553C8.14204 18.9616 6.71003 18.1279 5.3987 17.2527L9.21668 14.1289C9.40505 13.9748 9.82803 13.4662 10.2266 12.8961C10.5893 12.9389 10.9548 12.9689 11.3215 12.9886Z"/><path d="M7.99667 12.4319C7.05491 12.1336 6.1629 11.6958 5.35699 11.0629L1.326 13.3664C1.75909 14.2333 2.34529 14.991 3.14028 15.6169C3.3014 15.7436 3.46607 15.8707 3.63403 15.9979L7.89409 12.5124C7.92142 12.4901 7.95591 12.463 7.99667 12.4319Z"/><path d="M3.86354 9.51076L0.616043 11.3665C0.429981 10.5961 0.309964 9.77151 0.231313 8.90269L2.92134 7.91163C3.2033 8.51031 3.51899 9.04088 3.86354 9.51076Z"/><path d="M2.1955 5.95319C1.78152 4.5059 1.5151 2.76952 1.43273 0.68828C1.41694 0.291181 1.07286 -0.00706336 0.688667 0.000127303C0.293046 0.0159199 -0.0152119 0.348505 0.000580709 0.744193V0.748494C0.04648 1.92124 0.0579044 3.0696 0.0679848 4.17925C0.0761847 5.05032 0.0842001 5.90015 0.108862 6.72195L2.1955 5.95319Z"/><path d="M10.0998 2.25209C10.4524 2.0169 10.9289 2.11209 11.1641 2.4647C11.3993 2.8173 11.3041 3.29381 10.9515 3.529L8.39765 5.23239C8.04504 5.46758 7.56854 5.37239 7.33335 5.01978C7.09816 4.66717 7.19334 4.19067 7.54595 3.95548L10.0998 2.25209Z"/><path d="M13.937 2.25209C14.2896 2.0169 14.7661 2.11209 15.0013 2.4647C15.2365 2.8173 15.1413 3.29381 14.7887 3.529L12.2349 5.23239C11.8823 5.46758 11.4058 5.37239 11.1706 5.01978C10.9354 4.66717 11.0306 4.19067 11.3832 3.95548L13.937 2.25209Z"/><path d="M19.9085 2.25209C19.5559 2.0169 19.0794 2.11209 18.8442 2.4647C18.609 2.8173 18.7042 3.29381 19.0568 3.529L21.6106 5.23239C21.9632 5.46758 22.4397 5.37239 22.6749 5.01978C22.9101 4.66717 22.8149 4.19067 22.4623 3.95548L19.9085 2.25209Z"/><path d="M23.7457 2.25209C23.3931 2.0169 22.9166 2.11209 22.6814 2.4647C22.4462 2.8173 22.5414 3.29381 22.894 3.529L25.4479 5.23239C25.8005 5.46758 26.277 5.37239 26.5122 5.01978C26.7473 4.66717 26.6522 4.19067 26.2995 3.95548L23.7457 2.25209Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ЩЕТИНА</div>
+            </div>
+            <div v-show="hasTab(9)" v-on:click.stop.capture="selectTab(9);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 9}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="34" height="31" viewBox="0 0 34 31"><path d="M32.6725 5.60939C32.2239 5.88713 31.8925 6.3556 31.4062 6.55473C30.574 6.89557 29.6574 6.32573 29.0159 5.68233C27.7591 4.42185 26.8745 2.7778 25.4755 1.68754C23.8594 0.427882 21.6226 0.0633897 19.7076 0.747462C19.1648 0.941329 18.6392 1.22618 18.1971 1.60223C18.0462 1.73055 17.9051 1.86951 17.7762 2.01913C17.5848 2.24148 17.4206 2.48736 17.2924 2.75682C17.0981 3.16485 17.0032 3.61555 16.9999 4.06844C16.9998 4.08459 16.9998 4.10073 16.9999 4.11688C17.0052 4.85024 17.2498 5.58553 17.7006 6.15099C17.7946 6.26878 17.8974 6.3792 18.0089 6.48069C18.9984 7.38119 20.5813 7.49987 21.687 6.75632C21.8955 6.61618 22.0981 6.44481 22.344 6.40427C22.6017 6.36189 22.8581 6.4716 23.0951 6.58433C24.3354 7.17475 25.5052 7.91617 26.7588 8.47617C27.1182 8.63675 27.4879 8.78147 27.864 8.90287L27.8831 12.5529C27.8831 15.5329 25.5279 17.9573 22.633 17.9573C21.7617 17.9573 20.8991 17.7333 20.1385 17.3094C19.8958 17.1743 19.6115 17.1421 19.346 17.2195C18.5869 17.4412 17.7975 17.5536 16.9999 17.5536C16.2023 17.5536 15.4129 17.4412 14.6538 17.2195C14.3883 17.1421 14.104 17.1742 13.8613 17.3094C13.1007 17.7333 12.238 17.9573 11.3668 17.9573C8.47188 17.9573 6.11671 15.5328 6.11671 12.5501L6.10794 8.91196C6.49363 8.78878 6.87268 8.64078 7.24097 8.47617C8.49459 7.91617 9.66427 7.17482 10.9047 6.58433C11.1417 6.47154 11.3979 6.36182 11.6558 6.40427C11.9017 6.44481 12.1043 6.61612 12.3128 6.75632C13.4185 7.49973 15.0014 7.38112 15.9909 6.48069C16.0706 6.40813 16.1459 6.331 16.2167 6.24987C16.7202 5.67283 16.9944 4.89376 16.9999 4.11688C16.9998 4.10073 16.9998 4.08459 16.9999 4.06844C16.9966 3.61555 16.9017 3.16484 16.7075 2.75682C16.5761 2.48093 16.4071 2.22973 16.2097 2.00319C16.0846 1.85964 15.9482 1.72599 15.8027 1.60223C15.3605 1.22625 14.835 0.941398 14.2922 0.747462C12.3771 0.0633897 10.1403 0.427882 8.52427 1.68754C7.12522 2.77794 6.24062 4.42192 4.98375 5.68239C4.34227 6.32572 3.42566 6.89564 2.59352 6.5548C2.10716 6.35553 1.77573 5.88713 1.32722 5.60945C0.300248 4.97364 -0.238174 5.92541 0.101627 6.85264C0.118428 6.89837 0.136424 6.94342 0.15515 6.98806C0.126396 7.08766 0.109529 7.1915 0.109529 7.298V14.4662C0.109529 18.149 1.8851 21.5695 4.85911 23.6162L13.3191 29.4386C14.4372 30.2081 15.7186 30.5928 17 30.5928C18.2815 30.5928 19.5629 30.208 20.6809 29.4386L29.141 23.6162C32.115 21.5695 33.8906 18.149 33.8906 14.4662V7.29793C33.8906 7.1915 33.8737 7.08759 33.845 6.98799C33.8638 6.94335 33.8817 6.8983 33.8985 6.85257C34.2379 5.92528 33.6995 4.97358 32.6725 5.60939Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">БОРОДА</div>
+            </div>
+            <div v-show="hasTab(2)" v-on:click.stop.capture="selectTab(2);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 2}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="35" height="29" viewBox="0 0 35 29"><path d="M35 13.1252C35 13.1252 34.8384 10.502 33.7419 9.37781C32.6455 8.2536 31.161 7.66058 30.0317 7.09847C28.9023 6.53637 26.0001 4.91282 25.3546 4.63176C24.7091 4.35071 21.3221 3.9132 21.1285 0.634252C21.1285 0.634252 17.516 -0.833782 13.9034 0.69702C13.9034 0.69702 14.3544 3.44478 9.80604 4.50623C9.80604 4.50623 6.48381 5.81781 5.32253 7.00479C5.32253 7.00479 4.3548 7.28584 3.35513 7.69149C2.54998 8.01845 1.40999 8.34729 0.592253 10.695C0.284089 11.6065 0.15573 12.5659 0.213869 13.5233C0.234191 13.9299 0.193547 14.5211 0 15.3427C0 15.3427 0.839024 15.6865 4.80673 16.1231C4.65644 15.4957 4.54847 14.8595 4.48351 14.2185C4.41964 13.3753 4.96737 13.8437 4.96737 13.8437C4.96737 13.8437 6.03188 18.9336 6.8709 20.1206C7.70993 21.3076 8.88185 24.7523 8.62347 29L26.4298 28.9578C26.4298 28.9578 26.0001 26.8762 27.8059 21.0574C29.6117 15.2387 29.9997 14.1557 29.9997 14.1557C29.9997 14.1557 29.9997 13.7191 30.3868 13.7191C30.7739 13.7191 30.6452 14.2813 30.6452 14.2813L35 13.1252Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ГРУДЬ</div>
+            </div>
+            <div v-show="hasTab(3)" v-on:click.stop.capture="selectTab(3);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 3}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="41" height="23" viewBox="0 0 41 23"><path d="M40.6939 10.6988C40.328 10.2906 31.5254 0.689453 20.5001 0.689453C9.47474 0.689453 0.672231 10.2906 0.306194 10.6988C-0.102044 11.1551 -0.102044 11.8449 0.306194 12.3012C0.672231 12.7094 9.4749 22.3105 20.5001 22.3105C31.5252 22.3105 40.3279 12.7094 40.6939 12.3012C41.1021 11.8449 41.1021 11.1551 40.6939 10.6988ZM20.5001 19.9082C15.8643 19.9082 12.0919 16.1358 12.0919 11.5C12.0919 6.8642 15.8643 3.0918 20.5001 3.0918C25.1359 3.0918 28.9083 6.8642 28.9083 11.5C28.9083 16.1358 25.1359 19.9082 20.5001 19.9082Z"/><path d="M21.7012 9.09766C21.7012 7.88928 22.3011 6.82624 23.2136 6.1724C22.3947 5.75319 21.4814 5.49414 20.5 5.49414C17.1885 5.49414 14.4942 8.18853 14.4942 11.5C14.4942 14.8115 17.1885 17.5059 20.5 17.5059C23.4648 17.5059 25.9187 15.341 26.4035 12.5123C23.9847 13.2911 21.7012 11.4617 21.7012 9.09766Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ЛИНЗЫ</div>
+            </div>
+            <div v-show="hasTab(4)" v-on:click.stop.capture="selectTab(4);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 4}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="31" height="20" viewBox="0 0 31 20"><path d="M30.9868 7.43775C30.9054 7.03634 30.5008 6.86908 30.3485 6.80608L30.3379 6.80167C28.8956 6.20245 27.5826 4.83211 26.3128 3.50686C24.5848 1.70339 22.9527 0 20.9495 0C18.9093 0 17.8454 0.554801 16.9906 1.00057C16.4332 1.29118 15.9929 1.52078 15.4132 1.52078C14.9592 1.52078 14.5458 1.30969 14.0224 1.04242C13.1609 0.602527 11.981 0 9.87691 0C7.85727 0 6.09611 1.89474 4.39293 3.72714C3.1542 5.0598 1.87333 6.43785 0.606108 6.91643C0.459432 6.97187 0.108741 7.1442 0.0194055 7.54686C-0.0534071 7.875 0.0789159 8.22502 0.412454 8.5873C1.07897 9.3112 1.63585 10.3312 2.28059 11.5123C3.29066 13.3624 4.43542 15.4595 6.409 17.1258C8.69952 19.0599 11.6424 20 15.4059 20C19.2992 20 22.3704 18.9626 24.795 16.8287C26.8592 15.0119 28.0739 12.7178 29.0499 10.8743C29.6472 9.74617 30.1631 8.77189 30.7288 8.16738C31.0046 7.87265 31.0214 7.60795 30.9868 7.43775ZM10.2493 10.0037C9.92228 9.7005 9.63649 9.43551 9.36869 9.23219C9.39579 9.21765 9.4233 9.2029 9.45131 9.18784C10.1673 8.8028 11.2494 8.22091 12.3027 8.22091C13.078 8.22091 13.5721 8.32884 14.05 8.43333C14.45 8.5207 14.8279 8.60331 15.3054 8.60338C15.7776 8.60331 16.217 8.5218 16.6822 8.43538C17.2239 8.33486 17.8378 8.22091 18.6185 8.22091C19.6721 8.22091 20.755 8.80332 21.4716 9.18872C21.4837 9.19526 21.4957 9.20172 21.5077 9.20818C21.2407 9.40401 20.9449 9.66753 20.607 9.9685C19.3716 11.069 17.6798 12.5762 15.4544 12.5762C13.0233 12.5761 11.42 11.0893 10.2493 10.0037Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">ГРИЛЗ</div>
+            </div>
+            <div v-show="hasTab(6)" v-on:click.stop.capture="selectTab(6);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 6}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="38" height="38" viewBox="0 0 38 38"><path d="M23.1033 24.3928C27.7997 20.9426 30.0827 17.1069 30.0827 12.6667C30.0827 5.68219 25.1108 0 18.9993 0C12.8879 0 7.91602 5.68219 7.91602 12.6667C7.91602 17.1069 10.199 20.9426 14.8953 24.3928C16.4547 25.5386 16.1949 26.0902 15.3337 27.9177C14.8255 28.9964 14.2493 30.2191 14.2493 31.6667C14.2493 35.8245 16.6388 38 18.9993 38C21.3599 38 23.7493 35.8245 23.7493 31.6667C23.7493 30.2191 23.1732 28.9964 22.665 27.9177C21.8038 26.0902 21.544 25.5386 23.1033 24.3928ZM18.9993 22.1667C14.6341 22.1667 11.0827 17.9049 11.0827 12.6667C11.0827 7.42841 14.6341 3.16667 18.9993 3.16667C23.3646 3.16667 26.916 7.42841 26.916 12.6667C26.916 17.9049 23.3646 22.1667 18.9993 22.1667Z"/><path d="M23.7796 7.47348L13.8984 17.3549C14.7297 18.7632 15.9233 19.816 17.3091 20.2945L25.3248 12.2789C25.2764 10.5629 24.7405 8.89609 23.7796 7.47348Z"/><path d="M19.6446 4.79337L12.7121 11.7256C12.6828 12.0345 12.666 12.348 12.666 12.6667C12.6664 13.2713 12.7227 13.8747 12.8342 14.4689L21.7603 5.54288C21.1157 5.14693 20.3947 4.89152 19.6446 4.79337Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">МАКИЯЖ</div>
+            </div>
+            <div v-show="hasTab(7)" v-on:click.stop.capture="selectTab(7);" class="list-mt-10" style="position: relative;">
+                <div class="d-flex center yk-btn-circle" :class="{'active': selectedTab === 7}" style="width: 55px; height: 55px;">
+                    <svg class="yk-btn-circle-ico" width="29" height="25" viewBox="0 0 29 25"><path d="M18.9746 21.2793H0.849609C0.380398 21.2793 0 21.6597 0 22.1289C0 23.5366 1.14114 24.6777 2.54883 24.6777H17.2754C18.6831 24.6777 19.8242 23.5366 19.8242 22.1289C19.8242 21.6597 19.4438 21.2793 18.9746 21.2793Z"/><path d="M28.5827 1.78194C25.2893 -0.164292 21.9493 -0.164292 18.6558 1.78194C18.2627 2.01422 18.1235 2.51572 18.3406 2.91741L20.9198 7.68825H26.3188L28.898 2.91741C29.1151 2.51572 28.9758 2.01422 28.5827 1.78194Z"/><path d="M21.4941 9.38474H25.7422V11.9336H21.4941V9.38474Z"/><path d="M21.4941 22.5537C21.4941 23.7268 22.4451 24.6777 23.6182 24.6777C24.7912 24.6777 25.7422 23.7268 25.7422 22.5537V13.6328H21.4941V22.5537Z"/><path d="M14.518 6.76131C13.2877 5.53102 11.652 4.85349 9.91211 4.85349C8.17222 4.85349 6.5365 5.53102 5.30626 6.76131C4.07597 7.99155 3.39844 9.62727 3.39844 11.3672C3.39844 13.107 4.07597 14.7428 5.30626 15.973C6.5365 17.2033 8.17222 17.8808 9.91211 17.8808C11.652 17.8808 13.2877 17.2033 14.518 15.973C15.7482 14.7428 16.4258 13.107 16.4258 11.3672C16.4258 9.62727 15.7482 7.99155 14.518 6.76131Z"/><path d="M9.91211 1.45505C4.44657 1.45505 0 5.90162 0 11.3672C0 14.7805 1.73439 17.7964 4.36812 19.58H9.91211C5.37627 19.58 1.69922 15.903 1.69922 11.3672C1.69922 6.83132 5.37627 3.15427 9.91211 3.15427C14.4479 3.15427 18.125 6.83132 18.125 11.3672C18.125 15.903 14.4479 19.58 9.91211 19.58H15.4561C18.0898 17.7964 19.8242 14.7805 19.8242 11.3672C19.8242 5.90162 15.3776 1.45505 9.91211 1.45505Z"/></svg>
+                </div>
+                <div class="yk-text w-6 s-14" style="text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); position: absolute; top: 50%; left: 130%; transform: translateY(-50%);">МАНИКЮР</div>
+            </div>
+        </div>
+    </div>
+
+    <div v-if="selectedTab >= 0" class="yk-shadow-block-left" style="width: 297px;">
+        <div v-if="showOpacityPanel()" style="position: absolute; left: 50%; top: 10%; transform: translateX(-50%); width: 85%;">
+            <div class="yk-text w-6 s-14 barbershop-opacity-label">ПРОЗРАЧНОСТЬ:</div>
+            <div class="barbershop-opacity-slider">
+                <input ref="opacitySlider" type="range" value="100" step="1" min="0" max="100">
+            </div>
+        </div>
+        <div v-if="selectedTab === 0" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90%;">
+            <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ОСНОВНОЙ ЦВЕТ:</div>
+            <div class="text-center mt-10">
+                <div v-for="(color, colorIndex) in mainColorRGBList" @click="selectHair(selectedHair, colorIndex, selectedHairColor2)" class="barberShop-color-block" :style="{'background': color}"></div>
+            </div>
+            <div class="yk-text w-7 s-16 text-center mt-10" style="color: #758CC8;">ВЫБЕРИТЕ ВТОРОЙ ЦВЕТ:</div>
+            <div class="text-center mt-10">
+                <div v-for="(color, colorIndex) in mainColorRGBList" @click="selectHair(selectedHair, selectedHairColor, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+            </div>
+        </div>
+        <div v-else-if="showColorPanel()" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90%;">
+            <div class="yk-text w-7 s-16 text-center" style="color: #758CC8;">ВЫБЕРИТЕ ЦВЕТ:</div>
+            <div class="text-center mt-10">
+                <div v-if="selectedTab === 1" v-for="(color, colorIndex) in getColorList()" @click="selectBeard(selectedBeard, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+                <div v-if="selectedTab === 2" v-for="(color, colorIndex) in getColorList()" @click="selectChest(selectedChest, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+                <div v-if="selectedTab === 4" v-for="(color, colorIndex) in getColorList()" @click="selectLips(selectedLips, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+                <div v-if="selectedTab === 5" v-for="(color, colorIndex) in getColorList()" @click="selectEyeb(selectedEyeb, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+                <div v-if="selectedTab === 7" v-for="(color, colorIndex) in getColorList()" @click="selectBlush(selectedBlush, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+                <div v-if="selectedTab === 9" v-for="(color, colorIndex) in getColorList()" @click="selectBeardCustom(selectedBeardCustom, colorIndex)" class="barberShop-color-block" :style="{'background': color}"></div>
+            </div>
+        </div>
+        <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 90%;">
+            <div v-if="selectedTab === 8" class="d-flex center mb-10">
+                <button @click="removeHairTatto" class="yk-btn s-15 p-10-15 red flex-1">УБРАТЬ ВСЁ</button>
+            </div>
+            <div class="yk-text w-7 s-38 text-center">{{ formatMoney(getCurrentPrice()) }}$</div>
+            <div class="d-flex center mt-10">
+                <button @click="buyCurrent(0);" class="yk-btn s-15 p-10-15 green flex-1">Наличные</button>
+                <button @click="buyCurrent(1);" class="yk-btn s-15 p-10-15 purple flex-1 ml-5">Карта</button>
+            </div>
+            <div @click="currentMenu.close();" class="yk-text w-6 s-13 text-center mt-10">ПОКИНУТЬ МАГАЗИН (ESC)</div>
+        </div>
+    </div>
+</div>
+</template>
+</div>

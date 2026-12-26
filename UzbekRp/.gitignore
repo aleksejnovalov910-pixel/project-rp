@@ -1,0 +1,17 @@
+node_modules/
+.cursor/
+.vs/
+backups/
+/logs/
+obj/
+dotnet/resources/**/obj/
+dotnet/resources/**/.vs/
+client_packages/.listcache
+dotnet/server_logs.txt
+dotnet/server_exceptions.txt
+enc.dat
+bt.dat
+loader.mjs
+mainDB.txt
+settings/rclone-fastdl.conf
+fastdl_snapshot/

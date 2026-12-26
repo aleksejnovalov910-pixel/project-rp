@@ -1,0 +1,12 @@
+{
+  "blocked_vehicle_classes": [
+    8,
+    13,
+    14,
+    15,
+    16,
+    21
+  ],
+  "cooldown": 5,
+  "tracks": []
+}

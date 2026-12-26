@@ -1,0 +1,341 @@
+<div id="playerInventory" :class="{ 'inv-is-dragging': dragActive || hasDragMoved }">
+    <div v-if="loaded && data" style="position: absolute; inset: 0;">
+        <div v-if="data.type === 'playerOpenInventory'" class="inv-layout-open">
+            <div class="inv-open-bg" style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; background: linear-gradient(90deg, rgba(102, 132, 177, 0) 0%, rgba(60, 97, 153, 0.331285) 32.26%, rgba(33, 78, 147, 0.358513) 40.16%, rgba(10, 60, 135, 0.4402) 63.86%, rgba(18, 36, 100, 0.71) 126.4%); opacity: 0.86;"></div>
+            <div class="inv-open-panels">
+                <div class="inv-open-panel">
+                    <div class="yk-scroll inv-open-scroll">
+                        <div class="yk-text w-7 s-17">ВАШИ ПРЕДМЕТЫ</div>
+                        <div class="playerInventory-items-container mt-10 inv-open-items-right">
+                            <inv-slot
+                                style="margin: 1px;"
+                                v-for="(item, index) in data.items"
+                                :key="'oi' + index + '-' + (item.id || 'E')"
+                                :data="item"
+                                type="item"
+                                area="item"
+                                :slot-index="index">
+                            </inv-slot>
+                        </div>
+                    </div>
+                    <div class="yk-progress-block mt-15">
+                        <div class="yk-progress-fill orange" :style="{ width: Math.min((data.weight / data.maxWeight) * 100, 100) + '%' }"></div>
+                        <div class="yk-progress-text">{{ data.weight.toFixed(2) }} из {{ data.maxWeight }} кг.</div>
+                    </div>
+                </div>
+
+                <div class="inv-open-panel inv-open-panel-other">
+                    <div class="yk-scroll inv-open-scroll">
+                        <div class="yk-text w-7 s-17 upper">{{ data.inventoryName }}</div>
+                        <div class="playerInventory-items-container mt-10">
+                            <inv-slot
+                                style="margin: 1px;"
+                                v-for="(otherItem, otherIndex) in data.inventoryItems"
+                                :key="'oo' + otherIndex + '-' + (otherItem.id || 'E')"
+                                :data="otherItem"
+                                type="inventoryItem"
+                                area="other"
+                                :slot-index="otherIndex">
+                            </inv-slot>
+                            <div
+                                v-for="fillerIndex in openGridFillerCount(data.inventoryItems)"
+                                :key="'oo-filler-' + fillerIndex"
+                                class="playerInventory-item-container inventory-grid-filler"
+                                style="margin: 1px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="yk-progress-block mt-15">
+                        <div class="yk-progress-fill orange" :style="{ width: Math.min((data.inventoryWeight / data.inventoryMaxWeight) * 100, 100) + '%' }"></div>
+                        <div class="yk-progress-text">{{ data.inventoryWeight.toFixed(2) }} из {{ data.inventoryMaxWeight }} кг.</div>
+                    </div>
+                </div>
+            </div>
+            <div @click="currentMenu.close()" class="inv-open-close yk-text w-5 s-13">ЗАКРЫТЬ МЕНЮ <span class="yk-text w-5 s-13">(ESC)</span></div>
+        </div>
+
+        <template v-else>
+        <!-- Стиль: одежда слева, ячейки справа -->
+        <div class="inv-layout-side" style="position: absolute; inset: 0;">
+            <div style="position: absolute; top: 0; left: 0; height: 100%; width: 526px; background: linear-gradient(270deg, rgba(102, 123, 177, 0) 16.25%, rgba(27, 42, 97, 0.415272) 63.55%, rgba(31, 53, 108, 0.449404) 78.45%, rgba(21, 38, 97, 0.623) 106.32%, rgba(12, 28, 85, 0.89) 126.4%); opacity: 0.86;"></div>
+            <div style="position: absolute; top: 0; right: 0; height: 100%; width: 677px; background: linear-gradient(90deg, rgba(92, 118, 185, 0) 0%, rgba(21, 51, 97, 0.623) 63.86%, rgba(12, 28, 85, 0.89) 126.4%); opacity: 0.86;"></div>
+
+            <div class="d-flex inv-clothes-panel" style="position: absolute; top: 50%; left: 50px; transform: translateY(-50%); z-index: 2;">
+                <img id="mainInventoryClothesImage" class="inv-clothes-silhouette" src="package://interface/lifehud/Inventory/UI/men.png" alt="" draggable="false">
+                <inv-slot
+                    style="position: absolute; top: -10px; left: 20px"
+                    type="clothes"
+                    clothes-key="glasses"
+                    :data="data.clothes.glasses">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: -10px; left: 132px"
+                    type="clothes"
+                    clothes-key="hat"
+                    :data="data.clothes.hat">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: -10px; left: 247px"
+                    type="clothes"
+                    clothes-key="mask"
+                    :data="data.clothes.mask">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 80px; left: 20px"
+                    type="clothes"
+                    clothes-key="ears"
+                    :data="data.clothes.ears">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 80px; left: 132px"
+                    type="clothes"
+                    clothes-key="top"
+                    :data="data.clothes.top">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 80px; left: 247px"
+                    type="clothes"
+                    clothes-key="armor"
+                    :data="data.clothes.armor">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 170px; left: 132px"
+                    type="clothes"
+                    clothes-key="under"
+                    :data="data.clothes.under">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 370px; left: 132px"
+                    type="clothes"
+                    clothes-key="legs"
+                    :data="data.clothes.legs">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 460px; left: 132px"
+                    type="clothes"
+                    clothes-key="foot"
+                    :data="data.clothes.foot">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 170px; left: 20px"
+                    type="clothes"
+                    clothes-key="watch"
+                    :data="data.clothes.watch">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 170px; left: 247px"
+                    type="clothes"
+                    clothes-key="accessories"
+                    :data="data.clothes.accessories">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 270px; left: -15px"
+                    type="clothes"
+                    clothes-key="bracelets"
+                    :data="data.clothes.bracelets">
+                </inv-slot>
+                <inv-slot
+                    style="position: absolute; top: 270px; left: 282px"
+                    type="clothes"
+                    clothes-key="gloves"
+                    :data="data.clothes.gloves">
+                </inv-slot>
+
+                <div class="d-flex column inv-needs-panel" style="position: absolute; bottom: 40px; left: 0px;">
+                    <div class="inv-needs-item">
+                        <img class="inv-needs-ico" src="package://interface/lifehud/InfoPanel/status-ico-mood.png" alt="">
+                        <div class="yk-text w-6 s-17 text-center mt-5 inv-needs-stat">{{ data.player.mood }} %</div>
+                    </div>
+                    <div class="inv-needs-item mt-20">
+                        <img class="inv-needs-ico" src="package://interface/lifehud/InfoPanel/status-ico-food.png" alt="">
+                        <div class="yk-text w-6 s-17 text-center mt-5 inv-needs-stat">{{ data.player.satiety }} %</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); z-index: 2;">
+                <div style="text-align: right;">
+                    <span class="yk-text w-5 s-17">{{ data.weight.toFixed(2) }}<span class="yk-text w-5 s-17" style="color: #ADBFD9;">/{{ data.maxWeight }} кг</span></span>
+                    <span class="yk-text w-7 s-17 ml-5">ВАШИ ПРЕДМЕТЫ</span>
+                </div>
+                <div id="mainInventoryItemsContainer" class="playerInventory-items-container mt-10" style="position: relative; float: right; clear: both;">
+                    <div style="position: absolute; top: 0px; left: 0px; transform: translateX(-100%);">
+                        <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="0" :weapon-index="1" :data="data.weapons[0]"></inv-slot>
+                        <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="1" :weapon-index="2" :data="data.weapons[1]"></inv-slot>
+                        <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="2" :weapon-index="3" :data="data.weapons[2]"></inv-slot>
+                    </div>
+                    <inv-slot
+                        style="margin: 2px;"
+                        v-for="(item, index) in data.items"
+                        :key="'i' + index + '-' + (item.id || 'E') + '-' + (item._sqlId || 0)"
+                        :data="item"
+                        type="item"
+                        area="item"
+                        :slot-index="index">
+                    </inv-slot>
+                </div>
+                <div v-if="data.bagItems" class="yk-scroll hidden" style="height: 210px; width: 450px; clear: both; padding-top: 20px;">
+                    <div style="text-align: right;">
+                        <span class="yk-text w-5 s-17">{{ data.bagWeight.toFixed(2) }}<span class="yk-text w-5 s-17" style="color: #ADBFD9;">/{{ data.bagMaxWeight }} кг</span></span>
+                        <span class="yk-text w-7 s-17 ml-5">{{ data.bagName }}</span>
+                    </div>
+                    <div class="playerInventory-items-container mt-10">
+                        <inv-slot
+                            style="margin: 2px;"
+                            v-for="(bagItem, bagIndex) in data.bagItems"
+                            :key="'b' + bagIndex"
+                            :data="bagItem"
+                            type="item"
+                            area="bagItem"
+                            :slot-index="bagIndex">
+                        </inv-slot>
+                    </div>
+                </div>
+                <div style="text-align: right; clear: both; padding-top: 20px;">
+                    <div class="yk-text w-7">ПКМ <span class="yk-text w-4">- Быстрое использование</span></div>
+                    <div class="yk-text w-7">ЛКМ <span class="yk-text w-4">- Меню предмета</span></div>
+                    <div class="yk-text w-7">CTRL <span class="yk-text w-4">- Разделить</span></div>
+                    <div @click="currentMenu.close()" class="yk-text w-7" style="cursor: pointer;">ESC <span class="yk-text w-4">- Закрыть</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Стиль: инвентарь в центре -->
+        <div class="inv-layout-center" style="position: absolute; inset: 0;">
+            <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; background: linear-gradient(270deg, rgba(29, 43, 78, 0.7832) 0%, rgba(19, 30, 72, 0.623) 63.86%, rgba(15, 26, 64, 0.89) 126.4%); opacity: 0.86;"></div>
+
+            <div class="d-flex center-align" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;">
+                <div>
+                    <div style="text-align: right;">
+                        <span class="yk-text w-5 s-17">{{ data.weight.toFixed(2) }}<span class="yk-text w-5 s-17" style="color: #ADBFD9;">/{{ data.maxWeight }} кг</span></span>
+                        <span class="yk-text w-7 s-17 ml-5">ВАШИ ПРЕДМЕТЫ</span>
+                    </div>
+                    <div id="mainInventoryItemsContainer" class="playerInventory-items-container mt-10" style="position: relative; float: right; clear: both;">
+                        <div style="position: absolute; top: 0px; left: 0px; transform: translateX(-100%);">
+                            <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="0" :weapon-index="1" :data="data.weapons[0]"></inv-slot>
+                            <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="1" :weapon-index="2" :data="data.weapons[1]"></inv-slot>
+                            <inv-slot style="margin: 3px;" type="weapon" area="weapon" :slot-index="2" :weapon-index="3" :data="data.weapons[2]"></inv-slot>
+                        </div>
+                        <inv-slot
+                            style="margin: 2px;"
+                            v-for="(item, index) in data.items"
+                            :key="'ci' + index + '-' + (item.id || 'E') + '-' + (item._sqlId || 0)"
+                            :data="item"
+                            type="item"
+                            area="item"
+                            :slot-index="index">
+                        </inv-slot>
+                    </div>
+                    <div style="text-align: center; clear: both; padding-top: 20px;">
+                        <div class="yk-text w-7">ПКМ <span class="yk-text w-4">- Быстрое использование</span></div>
+                        <div class="yk-text w-7">CTRL <span class="yk-text w-4">- Разделить</span></div>
+                        <div @click="currentMenu.close()" class="yk-text w-7" style="cursor: pointer;">ESC <span class="yk-text w-4">- Закрыть</span></div>
+                    </div>
+                </div>
+
+                <div class="d-flex inv-clothes-panel" style="position: relative; margin-left: 40px;">
+                    <img id="mainInventoryClothesImage" class="inv-clothes-silhouette" src="package://interface/lifehud/Inventory/UI/men.png" alt="" draggable="false">
+                    <inv-slot
+                        style="position: absolute; top: -10px; left: 20px"
+                        type="clothes"
+                        clothes-key="glasses"
+                        :data="data.clothes.glasses">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: -10px; left: 132px"
+                        type="clothes"
+                        clothes-key="hat"
+                        :data="data.clothes.hat">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: -10px; left: 247px"
+                        type="clothes"
+                        clothes-key="mask"
+                        :data="data.clothes.mask">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 80px; left: 20px"
+                        type="clothes"
+                        clothes-key="ears"
+                        :data="data.clothes.ears">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 80px; left: 132px"
+                        type="clothes"
+                        clothes-key="top"
+                        :data="data.clothes.top">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 80px; left: 247px"
+                        type="clothes"
+                        clothes-key="armor"
+                        :data="data.clothes.armor">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 170px; left: 132px"
+                        type="clothes"
+                        clothes-key="under"
+                        :data="data.clothes.under">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 370px; left: 132px"
+                        type="clothes"
+                        clothes-key="legs"
+                        :data="data.clothes.legs">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 460px; left: 132px"
+                        type="clothes"
+                        clothes-key="foot"
+                        :data="data.clothes.foot">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 170px; left: 20px"
+                        type="clothes"
+                        clothes-key="watch"
+                        :data="data.clothes.watch">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 170px; left: 247px"
+                        type="clothes"
+                        clothes-key="accessories"
+                        :data="data.clothes.accessories">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 270px; left: -15px"
+                        type="clothes"
+                        clothes-key="bracelets"
+                        :data="data.clothes.bracelets">
+                    </inv-slot>
+                    <inv-slot
+                        style="position: absolute; top: 270px; left: 282px"
+                        type="clothes"
+                        clothes-key="gloves"
+                        :data="data.clothes.gloves">
+                    </inv-slot>
+
+                    <div class="d-flex column inv-needs-panel" style="position: absolute; bottom: 40px; left: 0px;">
+                        <div class="inv-needs-item">
+                            <img class="inv-needs-ico" src="package://interface/lifehud/InfoPanel/status-ico-mood.png" alt="">
+                            <div class="yk-text w-6 s-17 text-center mt-5 inv-needs-stat">{{ data.player.mood }} %</div>
+                        </div>
+                        <div class="inv-needs-item mt-20">
+                            <img class="inv-needs-ico" src="package://interface/lifehud/InfoPanel/status-ico-food.png" alt="">
+                            <div class="yk-text w-6 s-17 text-center mt-5 inv-needs-stat">{{ data.player.satiety }} %</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </template>
+
+        <img
+            v-if="showDragIcon()"
+            :src="getDragIconSrc()"
+            draggable="false"
+            class="inventory-drag-icon"
+            :style="getDragIconStyle()">
+
+        <div v-if="startSelectKey >= 0" class="inventory-bind-hint yk-text w-6">Нажмите клавишу которую хотите забиндить на слот</div>
+    </div>
+</div>

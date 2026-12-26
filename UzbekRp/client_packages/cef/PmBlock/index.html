@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оповещение от администратора</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/pm_block.css">
+</head>
+<body scroll="no" style="overflow: hidden;">
+    <div id="pm_blockApp" v-cloak>
+        <div v-if="visible" id="pm_block" class="pm_block-overlay">
+            <div class="pm_block-card yk-block shadow">
+                <div class="pm_block-title">ОПОВЕЩЕНИЕ ОТ АДМИНИСТРАТОРА</div>
+                <div class="pm_block-text" v-html="formattedText"></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/vue.js"></script>
+    <script src="js/pm_block.js"></script>
+</body>
+</html>

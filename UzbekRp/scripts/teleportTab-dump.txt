@@ -1,0 +1,15 @@
+const teleportTab=Vue.component("teleportTab",{template:`
+        <div class="d-flex flex-1">
+            <div class="d-flex column">
+                <button v-for="(c, index) in teleportList" v-on:click="currentCategory = index;" class="c-button mt-5">{{ c[0] }}</button>
+            </div>
+            <div class="d-flex wrap column ml-10" style="max-height: 345px;" v-if="currentCategory != -1">
+                <button 
+                    v-for="tp in teleportList[currentCategory][1]" 
+                    v-on:click="rpc.triggerClient('client_console_teleport', tp[1])" 
+                    class="c-button mt-5 mr-5">
+                    {{ tp[0] }}
+                </button>
+            </div>
+        </div>
+    `,data:()=>({teleportList:[],currentCategory:-1}),methods:{onOpen(){0==this.teleportList.length&&(this.teleportList=TELEPORT_LIST)}}});rpc.on("client_browser_adminConsole_setTeleportMenu",function(e){TELEPORT_LIST=e});

@@ -1,0 +1,608 @@
+@font-face {
+    font-family: Montserrat;
+    src: url('../css/fonts/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url('../css/fonts/Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url('../css/fonts/Montserrat-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+#inventoryPopupRoot {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: none;
+    background: transparent;
+    pointer-events: none;
+}
+
+#inventoryPopupRoot.is-open {
+    display: block;
+    pointer-events: auto;
+}
+
+#inventoryPopupRoot .content-block.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: auto;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+}
+
+#inventoryPopupRoot .yk-block.yk-content {
+    width: auto;
+    max-width: 520px;
+    box-sizing: border-box;
+}
+
+#inventoryPopupRoot .inv-popup-quick-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#inventoryPopupRoot .inv-popup-quick-row .yk-btn {
+    width: 120px;
+    min-width: 120px;
+    flex: 0 0 120px;
+    margin-left: 0 !important;
+}
+
+#inventoryWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 215;
+    pointer-events: auto;
+}
+
+#inventoryWrapper.inventory-open {
+    display: block;
+}
+
+/* По умолчанию — боковой стиль; класс inventory-center-mode включает центральный */
+#inventoryWrapper .inv-layout-center {
+    display: none;
+}
+
+#inventoryWrapper.inventory-center-mode .inv-layout-side {
+    display: none;
+}
+
+#inventoryWrapper.inventory-center-mode .inv-layout-center {
+    display: block;
+}
+
+#inventoryWrapper #playerInventory {
+    position: absolute;
+    inset: 0;
+}
+
+#inventoryWrapper .d-flex {
+    display: flex;
+}
+
+#inventoryWrapper .center-align {
+    align-items: center;
+}
+
+#inventoryWrapper .inv-layout-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+#inventoryWrapper .inv-open-bg {
+    pointer-events: none;
+    z-index: 0;
+}
+
+#inventoryWrapper .inv-open-panels {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 20px;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+#inventoryWrapper .inv-open-panel {
+    background: rgba(29, 38, 52, 0.68);
+    border-radius: 5px;
+    padding: 15px;
+    width: 540px;
+    box-sizing: border-box;
+}
+
+#inventoryWrapper .inv-open-scroll {
+    height: 430px;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#inventoryWrapper .inv-open-panel-other .inv-open-scroll {
+    height: 390px;
+}
+
+#inventoryWrapper .inv-open-panel-other .playerInventory-items-container {
+    justify-content: flex-start;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Багажник/склад — 6 слотов в ряд (80×80) */
+#inventoryWrapper .inv-layout-open .playerInventory-item-container {
+    height: 80px !important;
+    width: 80px !important;
+    min-height: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    flex: 0 0 80px;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+#inventoryWrapper .inv-layout-open .inventory-grid-filler {
+    pointer-events: none;
+}
+
+#inventoryWrapper .inv-layout-open .playerInventory-item-container.weapon {
+    width: 80px !important;
+    min-width: 80px;
+    max-width: 80px;
+    flex: 0 0 80px;
+}
+
+#inventoryWrapper .inv-layout-open .playerInventory-items-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 0;
+}
+
+#inventoryWrapper .inv-layout-open .playerInventory-item-data-image {
+    max-height: 40px;
+    max-width: 58px;
+}
+
+#inventoryWrapper .inv-layout-open .playerInventory-item-data-image.weapon {
+    max-height: 44px;
+    max-width: 72px;
+}
+
+#inventoryWrapper .inv-open-close {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    text-shadow: 1px 1px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    z-index: 2;
+}
+#inventoryWrapper .upper {
+    text-transform: uppercase;
+}
+
+#inventoryWrapper .column {
+    flex-direction: column;
+}
+
+#inventoryWrapper .playerInventory-items-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#inventoryWrapper .inv-open-items-right {
+    justify-content: flex-start;
+    width: 100%;
+}
+
+#inventoryWrapper .playerInventory-item-container {
+    position: relative;
+    display: flex;
+    height: 86px;
+    width: 86px;
+    padding: 4px;
+    background: linear-gradient(360deg, rgba(36, 48, 65, 0.84) 0%, rgba(31, 45, 66, 0.84) 186%);
+    border: 1px solid #495269;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+}
+
+#inventoryWrapper .playerInventory-item-container.weapon {
+    position: relative;
+    width: 172px;
+}
+
+#inventoryWrapper .yk-text {
+    font-family: Montserrat, sans-serif;
+    color: #fff;
+    text-transform: none;
+}
+
+#inventoryWrapper .yk-text.w-5 { font-weight: 500; }
+#inventoryWrapper .yk-text.w-6 { font-weight: 600; }
+#inventoryWrapper .yk-text.w-7 { font-weight: 700; }
+#inventoryWrapper .yk-text.s-10 { font-size: 10px; }
+#inventoryWrapper .yk-text.s-12 { font-size: 12px; }
+#inventoryWrapper .yk-text.s-15 { font-size: 15px; }
+#inventoryWrapper .yk-text.s-17 { font-size: 17px; }
+
+#inventoryWrapper .inv-weapon-fast-ammo,
+#inventoryWrapper .inv-weapon-fast-wear,
+#inventoryWrapper .inv-weapon-fast-serial,
+#inventoryWrapper .inv-weapon-slot-index {
+    font-family: Montserrat, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+#inventoryWrapper .inv-weapon-fast-serial {
+    font-weight: 700;
+}
+
+#inventoryWrapper .inv-weapon-slot-index {
+    font-weight: 600;
+}
+
+#inventoryWrapper .inv-weapon-fast-ammo span,
+#inventoryWrapper .inv-weapon-fast-wear span {
+    font-family: inherit;
+    font-weight: 600;
+}
+
+#inventoryWrapper .inv-weapon-fast-ammo {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #fff;
+    line-height: 1;
+    z-index: 2;
+}
+
+#inventoryWrapper .inv-weapon-fast-wear {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #fff;
+    line-height: 1;
+    z-index: 2;
+}
+
+#inventoryWrapper .inv-weapon-fast-serial {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    color: #fff;
+    line-height: 1;
+    max-width: 72%;
+    text-align: right;
+    word-break: break-all;
+    z-index: 2;
+}
+
+#inventoryWrapper .inv-weapon-slot-index {
+    font-size: 17px;
+    font-weight: 500;
+    color: #778DA6;
+}
+
+#inventoryWrapper .inv-item-name {
+    font-family: Montserrat, sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 9px;
+    line-height: 1.05;
+    color: #fff;
+    z-index: 4;
+    pointer-events: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#inventoryWrapper .inv-needs-panel {
+    align-items: center;
+}
+
+#inventoryWrapper .inv-needs-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 52px;
+}
+
+#inventoryWrapper .inv-needs-ico {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#inventoryWrapper .inv-needs-stat {
+    font-family: Montserrat, sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 17px;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+#inventoryWrapper .inv-weapon-ammo-ico,
+#inventoryWrapper .inv-weapon-wear-ico {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+}
+
+#inventoryWrapper .inv-weapon-ammo-ico {
+    color: #F2C94C;
+    font-size: 12px;
+}
+
+#inventoryWrapper .playerInventory-item-container.inv-clothes-slot {
+    min-height: 60px;
+}
+
+#inventoryWrapper .inv-clothes-slot-label {
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    transform: translateX(-50%);
+    width: 96%;
+    text-align: center;
+    font-size: 9px;
+    line-height: 1.1;
+    color: #8fa3c4;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#inventoryWrapper .playerInventory-item-container.inv-slot-drop-valid {
+    border-color: #5cb86a;
+    box-shadow: 0 0 6px rgba(92, 184, 106, 0.45);
+}
+
+#inventoryWrapper .playerInventory-item-container.inv-slot-drop-invalid {
+    border-color: #8b4a4a;
+    opacity: 0.55;
+}
+
+#inventoryWrapper .playerInventory-item-data-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 45px;
+    max-width: 65px;
+    pointer-events: none;
+}
+
+#inventoryWrapper .playerInventory-item-data-image.weapon {
+    max-height: 50px;
+    max-width: 130px;
+}
+
+#inventoryWrapper .playerInventory-item-data-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 34px;
+    color: #c8d4e8;
+    pointer-events: none;
+    line-height: 1;
+}
+
+#inventoryWrapper .playerInventory-item-data-icon.inv-drag-hover-preview {
+    opacity: 0.85;
+}
+
+#inventoryWrapper .playerInventory-item-data-image-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(360deg, rgba(15, 31, 53, 0.74) 0%, rgba(15, 31, 53, 0.74) 18.41%, rgba(22, 33, 50, 0) 73.62%);
+    pointer-events: none;
+}
+
+#inventoryWrapper #mainInventoryItemsContainer {
+    width: 450px;
+}
+
+#inventoryWrapper .inv-clothes-panel {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#inventoryWrapper .inv-clothes-panel .inv-clothes-silhouette,
+#inventoryWrapper #mainInventoryClothesImage {
+    display: block;
+    height: 500px;
+    width: 300px;
+    opacity: 0.5;
+    object-fit: contain;
+    object-position: center center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    z-index: 0;
+    mix-blend-mode: screen;
+}
+
+#inventoryWrapper .inv-clothes-panel inv-slot,
+#inventoryWrapper .inv-clothes-panel .playerInventory-item-container {
+    z-index: 1;
+}
+
+@media screen and (min-width: 850px) {
+    #inventoryWrapper .playerInventory-item-container {
+        height: 86px;
+        width: 86px;
+    }
+
+    #inventoryWrapper .playerInventory-item-container.weapon {
+        width: 172px;
+    }
+
+    #inventoryWrapper .playerInventory-item-data-image {
+        max-height: 45px;
+        max-width: 65px;
+    }
+
+    #inventoryWrapper .playerInventory-item-data-image.weapon {
+        max-height: 50px;
+        max-width: 130px;
+    }
+
+    #inventoryWrapper #mainInventoryItemsContainer {
+        width: 450px;
+    }
+
+    #inventoryWrapper .inv-clothes-panel .inv-clothes-silhouette,
+    #inventoryWrapper #mainInventoryClothesImage {
+        height: 600px;
+        width: 350px;
+    }
+
+    #inventoryWrapper .inventory-drag-icon {
+        max-width: 65px;
+        max-height: 45px;
+    }
+}
+
+#inventoryWrapper .playerInventory-item-container:hover {
+    border-color: #6d7f9f;
+}
+
+#inventoryWrapper .inv-layout-open .playerInventory-item-container:hover {
+    border-color: #495269;
+}
+
+#inventoryWrapper .inv-is-dragging .playerInventory-item-container:hover {
+    border-color: #495269;
+}
+
+#inventoryWrapper .playerInventory-item-container.inv-slot-selected {
+    border-color: #08a5f3;
+    box-shadow: 0 0 0 1px rgba(8, 165, 243, 0.45);
+}
+
+#inventoryWrapper .playerInventory-item-container.inv-slot-drag-source {
+    border-color: #08a5f3;
+    box-shadow: 0 0 0 1px rgba(8, 165, 243, 0.35);
+    opacity: 0.55;
+}
+
+#inventoryWrapper .inventory-drag-icon {
+    position: fixed;
+    width: auto;
+    height: auto;
+    max-width: 45px;
+    max-height: 35px;
+    object-fit: contain;
+    z-index: 10000000;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+#inventoryWrapper .playerInventory-item-data-image.inv-drag-hover-preview {
+    opacity: 0.5;
+    z-index: 3;
+}
+
+#inventoryWrapper .playerInventory-item-container,
+#inventoryWrapper .playerInventory-item-container * {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#inventoryWrapper .playerInventory-item-selected-wrapper {
+    position: absolute;
+    min-width: 120px;
+    top: calc(100% + 1.5px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgb(8, 165, 243);
+    border-radius: 8px;
+    z-index: 9999999;
+    pointer-events: auto;
+}
+
+#inventoryWrapper .playerInventory-item-container.weapon .playerInventory-item-selected-wrapper {
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
+}
+
+#inventoryWrapper .playerInventory-item-selected-wrapper-content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 10px;
+}
+
+#inventoryWrapper .playerInventory-item-use {
+    flex: 1;
+    padding-top: 5px;
+    padding-bottom: 8px;
+    font-family: Montserrat, sans-serif;
+    font-size: 12px;
+    color: #dfe5ec;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: center;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#inventoryWrapper .playerInventory-item-use:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+#inventoryWrapper .playerInventory-item-use:last-child {
+    padding-bottom: 0;
+}
+
+#inventoryWrapper .playerInventory-item-use:hover {
+    color: #fff;
+}
+
+#inventoryWrapper .inventory-bind-hint {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    background: rgba(8, 165, 243, 0.9);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #fff;
+}

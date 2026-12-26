@@ -1,0 +1,106 @@
+#factionGovLockerWrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    pointer-events: none;
+}
+
+#factionGovLockerWrapper.faction-gov-locker-open {
+    display: block;
+    pointer-events: auto;
+}
+
+#factionGovLockerWrapper #faction_gov_locker {
+    pointer-events: auto;
+}
+
+#faction_gov_locker #dialog-block {
+    display: inline-block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#faction_gov_locker #dialog-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29, 38, 52, 0.95);
+    border: 1px solid #30343A;
+    box-sizing: border-box;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    padding: 30px 30px 50px 30px;
+    text-align: center;
+}
+
+#faction_gov_locker #dialog-header {
+    font-family: Montserrat, sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    color: #6779A5;
+    text-transform: uppercase;
+}
+
+#faction_gov_locker #dialog-content-area {
+    flex: 1;
+    min-width: 350px;
+    max-width: 700px;
+    max-height: 500px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+#faction_gov_locker #dialog-buttons-area {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    min-width: 100%;
+    text-align: center;
+}
+
+#faction_gov_locker .dialog-list-item {
+    margin-top: 10px;
+    padding: 15px;
+    background: linear-gradient(270deg, #374976 0%, #556D91 100%);
+    border-radius: 4px;
+    font-family: Montserrat, sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    text-align: center;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+#faction_gov_locker .dialog-list-item:first-child {
+    margin-top: 0;
+}
+
+#faction_gov_locker .dialog-list-item:hover {
+    box-shadow: 4px 1px 31px #1C3356;
+}
+
+#faction_gov_locker .dialog-btn {
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+#faction_gov_locker .faction-clothes-sets {
+    width: 254px;
+}
+
+#faction_gov_locker .faction-clothes-set + .faction-clothes-set {
+    margin-top: 18px;
+}
+
+#faction_gov_locker .faction-clothes-set-btn {
+    width: 100%;
+    padding: 10px 12px;
+}

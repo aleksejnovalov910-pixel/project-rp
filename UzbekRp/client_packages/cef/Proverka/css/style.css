@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: transparent;
+}
+
+/* Контейнер по центру экрана */
+.proverka-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    background: transparent;
+}
+
+/* Само окно */
+.proverka-content {
+    width: 640px;
+    min-height: 190px;
+
+    padding: 22px 30px 20px 30px;
+
+    background: rgba(13, 23, 32, 0.92);
+    border-radius: 6px;
+
+    text-align: center;
+
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.proverka-title {
+    color: rgba(180, 188, 205, 0.75);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.proverka-text {
+    color: #ffffff96;
+
+    font-size: 15.5px;
+    font-weight: 700;
+
+    line-height: 1.18;
+
+    text-align: center;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+/* Discord */
+.proverka-discord {
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    margin-top: 2px;
+
+    text-align: center;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+#discord-name {
+    color: #ffffff;
+    font-weight: 700;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Смена имени</title>
+<link rel="stylesheet" href="package://cef/PlayerMenu/Lib/css/fonts.css">
+<link rel="stylesheet" href="package://interface/lifehud/Menu/UI/style.css">
+<style>
+  body {
+    width: 100vw; height: 100vh;
+    background: transparent;
+    overflow: hidden;
+    margin: 0;
+    font-family: 'Geometria Regular', Montserrat, sans-serif;
+  }
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .content-block.center {
+    position: relative;
+    top: auto; left: auto;
+    transform: none;
+  }
+  .yk-input {
+    width: 100%;
+    color: #fff;
+  }
+  .error-text {
+    color: #e74c3c;
+    font-size: 12px;
+    min-height: 16px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .name-input.error { border-color: #c0392b !important; }
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div class="content-block center">
+    <div class="yk-block yk-content" style="padding: 40px 45px 60px 45px; width: 420px;">
+      <div class="yk-text w-6 s-18" style="text-align: center; color: #495779;">СМЕНА ИМЕНИ</div>
+      <div class="yk-text w-6 s-18" style="margin-top: 10px; color: white; text-align: center;">Введите ваше новое имя:<br>Пример: Nick_Name .</div>
+      <div class="d-flex center-align" style="margin-top: 20px;">
+        <div class="yk-input-block" style="width: 100%">
+          <input id="nameInput" class="yk-input name-input" type="text" placeholder="Новое имя" autocomplete="off" spellcheck="false"/>
+        </div>
+      </div>
+      <div class="error-text" id="errorText"></div>
+    </div>
+    <div style="position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 100%; text-align: center; display: flex; justify-content: center; gap: 10px;">
+      <button id="btnConfirm" class="yk-btn s-18 green" style="width: 190px;">Поменять</button>
+      <button id="btnCancel" class="yk-btn s-18 purple" style="width: 190px;">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var _price = 30;
+  var _couponArray = '';
+  var _couponIndex = -1;
+
+  window.initNameChange = function(price, currentName, arrayName, index) {
+    _price = parseInt(price) || 0;
+    _couponArray = arrayName ? String(arrayName) : '';
+    _couponIndex = Number.isFinite(parseInt(index)) ? parseInt(index) : -1;
+    var input = document.getElementById('nameInput');
+    input.value = '';
+    setError('');
+    input.focus();
+  };
+
+  function setError(msg) {
+    document.getElementById('errorText').textContent = msg || '';
+    document.getElementById('nameInput').classList.toggle('error', !!msg);
+  }
+
+  function validateName(full) {
+    if (!full || !full.includes('_')) return 'Введите имя в формате: Имя_Фамилия';
+    var parts = full.split('_');
+    if (parts.length < 2) return 'Введите имя в формате: Имя_Фамилия';
+    var first = parts[0], last = parts[1];
+    if (!first || !last) return 'Имя и фамилия не могут быть пустыми';
+    if (first.length < 3 || first.length > 25) return 'Имя: от 3 до 25 символов';
+    if (last.length < 3 || last.length > 25) return 'Фамилия: от 3 до 25 символов';
+    if (!/^[A-Za-z]+$/.test(first) || !/^[A-Za-z]+$/.test(last))
+      return 'Используйте только латинские буквы (A-Z)';
+    if (first[0] !== first[0].toUpperCase()) return 'Имя должно начинаться с заглавной буквы';
+    if (last[0] !== last[0].toUpperCase()) return 'Фамилия должна начинаться с заглавной буквы';
+    return null;
+  }
+
+  function confirm() {
+    var val = document.getElementById('nameInput').value.trim();
+    var err = validateName(val);
+    if (err) { setError(err); return; }
+    setError('');
+    if (window.mp) {
+      mp.trigger('server.namechange.submit', _price, val, _couponArray || '', _couponIndex);
+    }
+  }
+
+  function cancel() {
+    if (window.mp) mp.trigger('client.namechange.cancel');
+  }
+
+  document.getElementById('btnConfirm').addEventListener('click', confirm);
+  document.getElementById('btnCancel').addEventListener('click', cancel);
+  document.getElementById('nameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') confirm();
+    if (e.key === 'Escape') cancel();
+  });
+
+  window.showError = function(msg) { setError(msg); };
+</script>
+</body>
+</html>

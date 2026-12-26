@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ava-http</title></head>
+<body>
+<script>
+window.__avaHttp = function (method, url, headers, body, ticket) {
+  fetch(url, {
+    method: method || 'GET',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, headers || {}),
+    body: body == null ? undefined : body
+  }).then(function (r) {
+    return r.text().then(function (t) {
+      var ok = r.ok;
+      try { mp.trigger('ava.http.result', ticket, ok ? 1 : 0, t); }
+      catch (e) { /* cef */ }
+    });
+  }).catch(function (e) {
+    try { mp.trigger('ava.http.result', ticket, 0, String(e && e.message || e)); }
+    catch (x) {}
+  });
+};
+</script>
+</body></html>

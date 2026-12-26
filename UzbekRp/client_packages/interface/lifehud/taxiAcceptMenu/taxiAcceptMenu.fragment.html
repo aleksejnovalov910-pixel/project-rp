@@ -1,0 +1,20 @@
+<div id="taxiAcceptMenu">
+    <template>
+        <div v-if="loaded" class="content-block center">
+            <div class="yk-block">
+                <div class="yk-content d-flex column center" style="padding: 20px 20px 40px 20px; width: 420px;">
+                    <div class="yk-text w-7 s-18 text-center">ЗАКАЗ ПОЕЗДКИ</div>
+                    <div class="yk-text w-5 s-18 text-center mt-20" style="color: #495779;">Место: <span class="yk-text w-5 s-18">{{ data.street }}</span></div>
+                    <div class="yk-text w-5 s-18 text-center mt-10" style="color: #495779;">Расстояние: <span class="yk-text w-5 s-18">{{ data.dist }}</span></div>
+                    <div class="mt-20 yk-input-block">
+                        <input v-model="formPrice" class="yk-input" placeholder="Ваша цена (25 - 5000$)">
+                    </div>
+                </div>
+                <div class="yk-btn-h-list w-100" style="position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); text-align: center;">
+                    <button @click="confirm()" class="yk-btn s-15 p-10-15 green" style="width: 150px;">Отправить</button>
+                    <button @click="cancel()" class="yk-btn s-15 p-10-15 purple" style="width: 150px;">Отказаться</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

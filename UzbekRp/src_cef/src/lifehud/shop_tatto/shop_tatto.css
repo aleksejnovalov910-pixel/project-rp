@@ -1,0 +1,81 @@
+#shop_tatto {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: auto;
+    font-family: Montserrat, 'Segoe UI', sans-serif;
+    cursor: grab;
+}
+
+#shop_tatto:active {
+    cursor: grabbing;
+}
+
+#shop_tatto .yk-shadow-block-right {
+    width: 297px;
+    pointer-events: auto;
+    z-index: 101;
+    cursor: default;
+}
+
+#shop_tatto .damp-shop-panel-inner {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+#shop_tatto .damp-shop-tattoo-body {
+    position: relative;
+    height: 100%;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+#shop_tatto .shop-tattoo-list {
+    height: calc(100% - 200px) !important;
+    max-height: calc(100% - 200px);
+}
+
+#shop_tatto .damp-shop-buy-block-tattoo {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    top: auto;
+    transform: translateX(-50%);
+    width: 90%;
+    pointer-events: auto;
+    z-index: 5;
+}
+
+#shop_tatto .damp-shop-scroll-hint {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+#shop_tatto .damp-shop-buy-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+}
+
+#shop_tatto .damp-shop-buy-btns .yk-btn {
+    flex: 1;
+    min-width: 0;
+}
+
+#shop_tatto .damp-shop-exit-hint {
+    cursor: pointer;
+}
+
+#shop_tatto .yk-btn-circle.active {
+    fill: url(#ykTabGradActive) !important;
+}
+
+#shop_tatto .yk-btn-circle-ico {
+    pointer-events: none;
+    fill: inherit;
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24/7 Shop</title>
+  <link rel="stylesheet" href="../Menu/UI/style.css">
+  <link rel="stylesheet" href="shop247.css">
+  <script src="../js/stubs.js"></script>
+  <script src="../lib/jquery.js"></script>
+  <script src="../lib/vue.js"></script>
+  <script src="../FracMenu/js/menuManager.js"></script>
+</head>
+<body scroll="no" style="overflow: hidden; background: #121720;">
+<div id="shop247Wrapper" class="shop247-open">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="ykTabGradActiveShop247" gradientTransform="rotate(90)">
+      <stop offset="0%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#FA5C01"/>
+    </linearGradient>
+  </defs>
+</svg>
+</div>
+<script src="../Notify/notify.js"></script>
+<script>
+window.mainHud = { playerCash: 250000, playerBank: 500000 };
+</script>
+<script>
+(function () {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "shop247.fragment.html", false);
+  xhr.send();
+  document.getElementById("shop247Wrapper").innerHTML = xhr.responseText;
+})();
+</script>
+<script src="shop247MockData.js"></script>
+<script src="shop247.js"></script>
+<script>
+$(function () {
+  openShop247Menu();
+});
+</script>
+</body>
+</html>

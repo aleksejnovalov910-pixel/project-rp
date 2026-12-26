@@ -1,0 +1,78 @@
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Квартира — меню у двери (preview)</title>
+    <link rel="stylesheet" href="UI/menu.css">
+    <link rel="stylesheet" href="lib/css/help.css">
+    <link rel="stylesheet" href="lib/css/fonts.css">
+    <link rel="stylesheet" href="UI/dialog.css">
+    <script src="lib/js/jquery.js"></script>
+    <script src="apartmentsDoorMenu.js"></script>
+    <style>
+        html, body { background: #1a2332; }
+        .preview-toolbar {
+            position: fixed;
+            left: 12px;
+            bottom: 12px;
+            z-index: 9999;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preview-toolbar button {
+            border: 0;
+            border-radius: 4px;
+            padding: 8px 12px;
+            background: #374976;
+            color: #fff;
+            cursor: pointer;
+            font-family: Montserrat, sans-serif;
+        }
+    </style>
+</head>
+<body scroll="no" style="overflow: hidden;" data-preview-menu="apartmentsDoorMenu">
+    <div id="dialog-block" style="display: inline-block;">
+        <div id="dialog-content">
+            <div id="dialog-header"></div>
+            <div id="dialog-content-area" class="yk-scroll"></div>
+            <div id="dialog-buttons-area"></div>
+        </div>
+    </div>
+    <div class="preview-toolbar">
+        <button type="button" id="btnEconom">Эконом</button>
+        <button type="button" id="btnStandard">Стандарт</button>
+        <button type="button" id="btnComfort">Комфорт</button>
+        <button type="button" id="btnLuxury">Люкс</button>
+        <button type="button" id="btnPremium">Премиум</button>
+    </div>
+    <script>
+        var CLASS_SAMPLES = [
+            { classType: 0, type: 'Эконом', parkingSlots: 0, parkingBase: 0, maxResidents: 2, price: 75000, tax: 13 },
+            { classType: 1, type: 'Стандарт', parkingSlots: 1, parkingBase: 1, maxResidents: 3, price: 120000, tax: 20 },
+            { classType: 2, type: 'Комфорт', parkingSlots: 1, parkingBase: 1, maxResidents: 4, price: 175000, tax: 29 },
+            { classType: 3, type: 'Люкс', parkingSlots: 2, parkingBase: 2, maxResidents: 5, price: 250000, tax: 42 },
+            { classType: 4, type: 'Премиум', parkingSlots: 2, parkingBase: 2, maxResidents: 6, price: 327500, tax: 55 },
+        ];
+
+        function openSample(index) {
+            var sample = CLASS_SAMPLES[index] || CLASS_SAMPLES[4];
+            bootApartmentDoorDialog(Object.assign({
+                number: 5,
+                owner: '-',
+                residents: [],
+                buttons: ['Купить', 'Посмотреть', 'Закрыть'],
+                showPrice: true,
+            }, sample));
+        }
+
+        document.getElementById('btnEconom').addEventListener('click', function () { openSample(0); });
+        document.getElementById('btnStandard').addEventListener('click', function () { openSample(1); });
+        document.getElementById('btnComfort').addEventListener('click', function () { openSample(2); });
+        document.getElementById('btnLuxury').addEventListener('click', function () { openSample(3); });
+        document.getElementById('btnPremium').addEventListener('click', function () { openSample(4); });
+
+        openSample(4);
+    </script>
+</body>
+</html>
