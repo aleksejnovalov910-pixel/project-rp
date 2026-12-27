@@ -1,39 +1,60 @@
+# ============================================================
+# Большие бинарные файлы (GitHub отклоняет файлы >100 МБ)
+# ============================================================
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.iso
+*.exe
+*.msi
+*.dll
+*.pdb
+*.so
+*.dylib
 
-# Temporary files
-**/logs/
-**/backups/
-**/demos/
-**/*.log
-**/*.tmp
-**/*.cache
+# ============================================================
+# Сторонние инструменты (не исходный код проекта)
+# ============================================================
+UzbekRp/tools/ilspy/
+UzbekRp/tools/git-lfs/
+UzbekRp/tools/**/bin/
+UzbekRp/tools/**/obj/
 
-# Build artifacts
-**/bin/
-**/obj/
-**/node_modules/
-**/dist/
-**/build/
+# ============================================================
+# Сгенерированные / кэшированные данные
+# ============================================================
+.codebase-memory/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.log
+*.tmp
+*.cache
 
-# Server binaries
-**/rage-server.exe
-**/BugTrap-x64.dll
+# ============================================================
+# Игровые ресурсы, которые не должны быть в Git
+# ============================================================
+UzbekRp/client_packages/interface/lifehud/CasinoMenu/assets/
+UzbekRp/client_packages/interface/lifehud/CasinoMenu/sounds/
+UzbekRp/client_packages/interface/lifehud/KillLog/
+UzbekRp/client_packages/interface/lifehud/Smartphone2/
+UzbekRp/client_packages/interface/lifehud/CasinoMenu/
+UzbekRp/client_packages/interface/build/
+UzbekRp/dotnet/
+UzbekRp/client_packages/game_resources/
+UzbekRp/DB/*.sql
+UzbekRp/*.sql
 
-# Secrets and local settings
-**/.env
-**/.env.*
-**/secrets/
-**/credentials/
-
-# Temporary: second source version
-/Veprais new version/
-
-# Generated Codebase Memory
-**/.codebase-memory/
-
-# UzbekRP generated folders
-/UzbekRp/backups/
-/UzbekRp/logs/
-/UzbekRp/demos/
-/UzbekRp/bin/
-/UzbekRp/dotnet/
-UzbekRp/DB/nextconfig.sql
+# ============================================================
+# Большие архивы и сторонние проекты
+# ============================================================
+AXESAS PROJECT/
+decrypt/
+Veprais new version/
