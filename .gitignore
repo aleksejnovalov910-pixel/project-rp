@@ -1,60 +1,35 @@
-# ============================================================
-# Большие бинарные файлы (GitHub отклоняет файлы >100 МБ)
-# ============================================================
+# Большие бинарные файлы
 *.rar
 *.zip
 *.7z
-*.tar
-*.gz
-*.iso
 *.exe
 *.msi
 *.dll
 *.pdb
-*.so
-*.dylib
 
-# ============================================================
-# Сторонние инструменты (не исходный код проекта)
-# ============================================================
+# Сторонние инструменты
 UzbekRp/tools/ilspy/
 UzbekRp/tools/git-lfs/
-UzbekRp/tools/**/bin/
-UzbekRp/tools/**/obj/
 
-# ============================================================
-# Сгенерированные / кэшированные данные
-# ============================================================
+# Сгенерированные данные
 .codebase-memory/
 node_modules/
 __pycache__/
-*.pyc
-*.pyo
-.venv/
-venv/
-dist/
-build/
 *.log
 *.tmp
-*.cache
 
-# ============================================================
-# Игровые ресурсы, которые не должны быть в Git
-# ============================================================
+# Большие игровые ресурсы
 UzbekRp/client_packages/interface/lifehud/CasinoMenu/assets/
 UzbekRp/client_packages/interface/lifehud/CasinoMenu/sounds/
 UzbekRp/client_packages/interface/lifehud/KillLog/
 UzbekRp/client_packages/interface/lifehud/Smartphone2/
-UzbekRp/client_packages/interface/lifehud/CasinoMenu/
 UzbekRp/client_packages/interface/build/
 UzbekRp/dotnet/
 UzbekRp/client_packages/game_resources/
 UzbekRp/DB/*.sql
 UzbekRp/*.sql
 
-# ============================================================
 # Большие архивы и сторонние проекты
-# ============================================================
 AXESAS PROJECT/
 decrypt/
 Veprais new version/
