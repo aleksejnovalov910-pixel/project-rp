@@ -1,0 +1,261 @@
+@keyframes openshop{
+    0%{
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.shop24 {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop24 .shopmenu {
+    display: flex;
+    width: 140.7407vh;
+    height: 81.8519vh;
+    border-radius: 1.2963vh;
+    background: #1B1B1B;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.shop24 .shopmenu .smenuhead {
+    display: flex;
+    width: 100%;
+    height: 9.3519vh;
+    border-bottom: 0.0926vh solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    align-items: center;
+    flex-direction: row;
+}
+
+.shop24 .shopmenu .smitemlist {
+    margin-top: 1.0185vh;
+    margin-left: 3.7963vh;
+    max-height: 71.0185vh;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    overflow: auto;
+}
+
+.shop24 .shopmenu .smenuhead img.logo24 {
+    width: 7.3736vh;
+    height: 3.7963vh;
+    margin-left: 4.7222vh;
+}
+
+.shop24 .shopmenu .smenuhead .nameshop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-left: 0.8333vh;
+}
+
+.shop24 .shopmenu .smenuhead .closed {
+    margin-left: auto;
+    margin-right: 4.6296vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.shop24 .shopmenu .smenuhead .nameshop h1 {
+    color: #FFF;
+    text-shadow: 0vh 0vh 0.6481vh rgba(0, 0, 0, 0.25);
+    font-family: "SF Pro Display";
+    font-size: 1.8519vh;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: 0.1296vh;
+}
+
+.shop24 .shopmenu .smenuhead .nameshop p {
+    color: rgba(255, 255, 255, 0.50);
+    text-shadow: 0vh 0vh 0.6481vh rgba(0, 0, 0, 0.25);
+    font-family: "SF Pro Display";
+    font-size: 1.4815vh;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.0148vh;
+    width: 30.6481vh;
+}
+
+.shop24 .shopmenu .smenuhead .closed p {
+    color: #FFF;
+    text-align: right;
+    font-family: "SF Pro Display";
+    font-size: 1.3889vh;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.0833vh;
+    margin-right: 0.8333vh;
+}
+
+.shop24 .shopmenu .smenuhead .closed b {
+    color: #fff;
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 1.2037vh;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: 0.0722vh;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.1852vh;
+    padding: 0.463vh 0.7407vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock {
+    width: 31.4815vh;
+    height: 33.4259vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-content: flex-start;
+    border-radius: 0.5556vh;
+    border: 0.0926vh solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    margin-right: 1.8519vh;
+    margin-bottom: 1.7593vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .headblock {
+    width: 100%;
+    height: 18.5185vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border-bottom: 0.0926vh solid rgba(255, 255, 255, 0.05);
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .infoblock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-top: 1.9907vh;
+    margin-left: 1.6667vh;
+    margin-right: 1.6667vh;
+    height: 12.5926vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .infoblock p {
+    color: rgba(255, 255, 255, 0.80);
+    text-shadow: 0vh 0vh 0.3704vh rgba(0, 0, 0, 0.25);
+    font-family: "SF Pro Display";
+    font-size: 1.3889vh;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.0833vh;
+    margin-bottom: 0.6481vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .infoblock span {
+    color: rgba(255, 255, 255, 0.30);
+    font-family: "SF Pro Display";
+    font-size: 1.2963vh;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.0778vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .infoblock b {
+    color: #CFF80B;
+    text-shadow: 0vh 0vh 0.3704vh rgba(207, 248, 11, 0.25);
+    font-family: "SF Pro Display";
+    font-size: 1.6667vh;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.1vh;
+    margin-top: auto;
+    margin-bottom: 2.5926vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .headblock img.item {
+    width: 10.8507vh;
+    height: 10.8507vh;
+    position: relative;
+    margin-top: 3.7963vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock .headblock .smbtnbuy {
+    display: none;
+}
+
+.shop24 p,h1 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock:hover .headblock {
+    background: rgba(217, 217, 217, 0.01);
+}
+
+.shop24 .shopmenu .smitemlist .itemblock:hover .headblock .smbtnbuy {
+    display: block;
+    position: relative;
+    width: 13.7037vh;
+    height: 4.3519vh;
+    border-radius: 0.463vh;
+    background: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.50);
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 1.4815vh;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.0889vh;
+    margin-top: -2.2222vh;
+}
+
+.shop24 .shopmenu .smitemlist .itemblock:hover .headblock .smbtnbuy:hover {
+    background: #CFF80B;
+    color: #1e1e1e;
+    text-align: center;
+    font-family: "SF Pro Display";
+    font-size: 1.4815vh;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.0889vh;
+}
+
+.smitemlist::-webkit-scrollbar {
+    border-radius: 2.1296vh;
+    width: 0.9259vh; /* в основном для вертикальных полос прокрутки */
+    height: 0.9259vh; /* в основном для горизонтальных полос прокрутки */
+}
+.smitemlist::-webkit-scrollbar-thumb { /* плашка-бегунок */
+  background: #CFF80B;
+  border-radius: 2.1296vh;
+}
+.smitemlist::-webkit-scrollbar-track { /* фон */
+  background: #ffffff10;
+  border-radius: 2.1296vh;
+}

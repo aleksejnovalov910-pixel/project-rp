@@ -1,0 +1,367 @@
+@import @/views/assets/css/main.sass
+
+#arenda-page
+    width: 100%
+    height: 100%
+    color: #ffffff
+    font-family: 'UniNeue', Tahoma, Arial
+    font-style: normal
+    font-weight: 700
+    display: flex
+    align-items: center
+    justify-content: center
+    overflow: hidden
+
+.rent-layout
+    width: 100%
+    height: 100%
+    background: rgba(20, 21, 23, 0.96)
+    box-sizing: border-box
+    @include fluid("padding-top", 24)
+    @include fluid("padding-left", 25)
+    @include fluid("padding-right", 25)
+    @include fluid("padding-bottom", 25)
+    transition: 0.2s ease
+
+    &.blurred
+        filter: blur(2px)
+        pointer-events: none
+        user-select: none
+
+.rent-top
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+    @include fluid("margin-bottom", 18)
+
+.rent-breadcrumbs
+    display: flex
+    align-items: center
+    @include fluid("gap", 8)
+    @include fluid("font-size", 16)
+    @include fluid("line-height", 20)
+
+.rent-breadcrumbs__muted
+    color: rgba(255, 255, 255, 0.12)
+
+.rent-breadcrumbs__slash
+    color: rgba(255, 255, 255, 0.2)
+
+.rent-breadcrumbs__active
+    color: rgba(255, 255, 255, 0.9)
+
+.rent-close
+    display: flex
+    align-items: center
+    justify-content: center
+    @include fluid("width", 34)
+    @include fluid("height", 34)
+    border: none
+    outline: none
+    background: rgba(255, 255, 255, 0.03)
+    color: rgba(255, 255, 255, 0.35)
+    @include fluid("font-size", 26)
+    @include fluid("border-radius", 4)
+    cursor: pointer
+    transition: 0.2s ease
+
+    &:hover
+        color: #ffffff
+        background: rgba(255, 255, 255, 0.08)
+
+.rent-search
+    width: 100%
+    @include fluid("height", 44)
+    background: rgba(0, 0, 0, 0.28)
+    display: flex
+    align-items: center
+    @include fluid("padding-left", 15)
+    @include fluid("padding-right", 15)
+    box-sizing: border-box
+    @include fluid("margin-bottom", 12)
+
+.rent-search__icon
+    @include fluid("font-size", 15)
+    color: rgba(255, 255, 255, 0.16)
+    @include fluid("margin-right", 10)
+
+.rent-search input
+    width: 100%
+    height: 100%
+    background: transparent
+    border: none
+    outline: none
+    color: rgba(255, 255, 255, 0.8)
+    font-family: inherit
+    font-weight: 700
+    @include fluid("font-size", 14)
+
+    &::placeholder
+        color: rgba(255, 255, 255, 0.18)
+
+.rent-content
+    width: 100%
+    height: calc(100% - 85px)
+    overflow-y: auto
+    overflow-x: hidden
+    display: grid
+    grid-template-columns: repeat(auto-fill, minmax(215px, 215px))
+    align-content: flex-start
+    @include fluid("gap", 16)
+    @include fluid("padding-top", 2)
+    @include fluid("padding-bottom", 25)
+
+    &::-webkit-scrollbar
+        @include fluid("width", 4)
+
+    &::-webkit-scrollbar-track
+        background: rgba(255, 255, 255, 0.04)
+
+    &::-webkit-scrollbar-thumb
+        background: rgba(255, 255, 255, 0.25)
+        @include fluid("border-radius", 10)
+
+.rent-card
+    @include fluid("width", 215)
+    @include fluid("height", 245)
+    background: rgba(255, 255, 255, 0.025)
+    border: 1px solid rgba(255, 255, 255, 0.035)
+    box-sizing: border-box
+    @include fluid("padding", 13)
+    display: flex
+    flex-direction: column
+    justify-content: flex-start
+    transition: 0.2s ease
+
+    &:hover
+        background: rgba(255, 255, 255, 0.045)
+        border-color: rgba(255, 255, 255, 0.075)
+
+        .rent-card__image
+            transform: scale(1.04)
+
+.rent-card__image
+    width: 100%
+    @include fluid("height", 140)
+    background-size: contain
+    background-position: center
+    background-repeat: no-repeat
+    transition: 0.25s ease
+    @include fluid("margin-bottom", 8)
+
+.rent-card__name
+    color: rgba(255, 255, 255, 0.82)
+    @include fluid("font-size", 14)
+    @include fluid("line-height", 18)
+    @include fluid("min-height", 32)
+    overflow: hidden
+
+.rent-card__button
+    width: 100%
+    @include fluid("height", 39)
+    border: none
+    outline: none
+    background: rgba(255, 255, 255, 0.035)
+    color: rgba(255, 255, 255, 0.72)
+    display: flex
+    align-items: center
+    justify-content: center
+    @include fluid("gap", 4)
+    font-family: inherit
+    font-weight: 700
+    @include fluid("font-size", 13)
+    cursor: pointer
+    transition: 0.2s ease
+    margin-top: auto
+
+    b
+        color: #df9d0d
+        font-weight: 900
+
+    &:hover
+        background: rgba(223, 150, 13, 0.18)
+        color: #ffffff
+
+.rent-empty
+    color: rgba(255, 255, 255, 0.35)
+    @include fluid("font-size", 18)
+    @include fluid("padding", 20)
+
+.rent-modal-wrapper
+    position: absolute
+    inset: 0
+    display: flex
+    align-items: center
+    justify-content: center
+    background: rgba(0, 0, 0, 0.35)
+
+.rent-modal
+    position: relative
+    @include fluid("width", 430)
+    background: rgba(18, 19, 23, 0.98)
+    border: 1px solid rgba(255, 255, 255, 0.08)
+    box-shadow: 0 0 70px rgba(0, 0, 0, 0.65)
+    @include fluid("border-radius", 6)
+    box-sizing: border-box
+    @include fluid("padding-top", 25)
+    @include fluid("padding-left", 35)
+    @include fluid("padding-right", 35)
+    @include fluid("padding-bottom", 28)
+    display: flex
+    flex-direction: column
+    align-items: center
+
+.rent-modal__close
+    position: absolute
+    @include fluid("top", 12)
+    @include fluid("right", 12)
+    @include fluid("width", 30)
+    @include fluid("height", 30)
+    border: none
+    outline: none
+    background: rgba(255, 255, 255, 0.04)
+    color: rgba(255, 255, 255, 0.35)
+    @include fluid("font-size", 24)
+    cursor: pointer
+    transition: 0.2s ease
+
+    &:hover
+        color: #ffffff
+        background: rgba(255, 255, 255, 0.08)
+
+.rent-modal__header
+    text-align: center
+    @include fluid("margin-bottom", 10)
+
+.rent-modal__title
+    color: #ffffff
+    @include fluid("font-size", 24)
+    @include fluid("line-height", 30)
+
+.rent-modal__subtitle
+    color: #df9d0d
+    @include fluid("font-size", 17)
+    @include fluid("line-height", 24)
+    @include fluid("margin-top", 4)
+
+.rent-modal__image
+    width: 100%
+    @include fluid("height", 185)
+    background-size: contain
+    background-position: center
+    background-repeat: no-repeat
+    @include fluid("margin-bottom", 18)
+
+.rent-option
+    width: 100%
+    @include fluid("margin-bottom", 18)
+
+.rent-option__top
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+    color: rgba(255, 255, 255, 0.75)
+    @include fluid("font-size", 15)
+    @include fluid("margin-bottom", 10)
+
+    b
+        color: #dfae0d
+
+.rent-range
+    width: 100%
+    appearance: none
+    @include fluid("height", 3)
+    background: rgba(255, 255, 255, 0.09)
+    outline: none
+
+    &::-webkit-slider-thumb
+        appearance: none
+        @include fluid("width", 14)
+        @include fluid("height", 14)
+        border-radius: 50%
+        background: #dfc00d
+        cursor: pointer
+        box-shadow: 0 0 18px rgba(223, 167, 13, 0.55)
+
+.rent-range-values
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+    color: rgba(255, 255, 255, 0.25)
+    @include fluid("font-size", 13)
+    @include fluid("margin-top", 8)
+
+.rent-colors
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+.rent-color
+    @include fluid("width", 24)
+    @include fluid("height", 24)
+    border-radius: 50%
+    border: 2px solid rgba(255, 255, 255, 0.08)
+    outline: none
+    cursor: pointer
+    transition: 0.2s ease
+
+    &.active
+        border-color: #ffffff
+        transform: scale(1.15)
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.22)
+
+.rent-total
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: space-between
+    @include fluid("height", 45)
+    background: rgba(255, 255, 255, 0.035)
+    @include fluid("padding-left", 15)
+    @include fluid("padding-right", 15)
+    box-sizing: border-box
+    @include fluid("margin-bottom", 14)
+
+    span
+        color: rgba(255, 255, 255, 0.55)
+        @include fluid("font-size", 15)
+
+    b
+        color: #dfae0d
+        @include fluid("font-size", 18)
+
+.rent-buy
+    width: 100%
+    @include fluid("height", 48)
+    border: none
+    outline: none
+    background: #dfae0d
+    color: #ffffff
+    font-family: inherit
+    font-weight: 900
+    @include fluid("font-size", 17)
+    cursor: pointer
+    transition: 0.2s ease
+
+    &:hover
+        background: #ffb516
+        box-shadow: 0 0 28px rgba(223, 167, 13, 0.35)
+
+.rent-back
+    border: none
+    outline: none
+    background: transparent
+    color: rgba(255, 255, 255, 0.35)
+    font-family: inherit
+    font-weight: 700
+    @include fluid("font-size", 14)
+    @include fluid("margin-top", 13)
+    cursor: pointer
+    transition: 0.2s ease
+
+    &:hover
+        color: #ffffff

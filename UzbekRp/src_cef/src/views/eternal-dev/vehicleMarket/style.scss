@@ -1,0 +1,473 @@
+.vehicleMarket {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    background: linear-gradient(180deg, hsla(0, 0%, 39%, 0), hsla(0, 0%, 39%, .3));
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    * {
+        font-family: "ProximaNova", sans-serif;
+    }
+
+    .sell-container {
+        padding: 1.625rem 1.875rem 1.875rem;
+        width: 31.25rem;
+        background-color: #1a1a1a;
+        border-radius: .75rem;
+        overflow: hidden;
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+
+        .close {
+            position: absolute;
+            z-index: 9999;
+            padding: .375rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            right: 1.5625rem;
+            top: 1.5625rem;
+            background: transparent;
+            border: .0625rem solid #2e2e2e;
+            border-radius: .25rem;
+            cursor: pointer;
+            transition: background-color .2s ease, border .2s ease;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            svg {
+                width: .625rem;
+                height: .625rem;
+
+                path {
+                    stroke: hsla(0, 0%, 100%, .5);
+                    transition: stroke .2s ease;
+                }
+            }
+
+            &:hover {
+                background: #f8f8f8;
+                border: .0625rem solid #f8f8f8;
+
+                svg path {
+                    stroke: #060606;
+                }
+            }
+        }
+
+        .seller-info {
+            margin-bottom: 1.5625rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-direction: row;
+
+            &__text {
+
+                &-nickname,
+                &-hint {
+                    margin-right: .375rem;
+                    font-weight: 500;
+                    font-style: normal;
+                    font-size: 1.125rem;
+                }
+
+                &-hint {
+                    color: #e81c5a;
+                }
+
+                &-nickname {
+                    color: #fbfbfb;
+                }
+                 
+                &-id {
+                    font-weight: 500;
+                    font-style: normal;
+                    font-size: 1.125rem;
+                    color: hsla(0, 0%, 98%, .5);
+                }
+            }
+        }
+
+        .picture-viewbox {
+            width: 100%;
+            margin-bottom: 1.5625rem;
+            height: 17.5rem;
+            position: relative;
+            background-color: #151515;
+            border: .0625rem solid #2e2e2e;
+            border-radius: .5rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+
+            .vehicle-name {
+                position: absolute;
+                top: 1.125rem;
+                left: 1.25rem;
+                gap: .375rem;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+
+                &__text {
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: 1rem;
+                    color: #f8f8f8;
+                }
+
+                .title-container {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: .5rem;
+                    position: relative;
+                    z-index: 2;
+                }
+            }
+
+            .vehicle-data {
+                position: absolute;
+                top: 1.125rem;
+                right: 1.25rem;
+                gap: .25rem;
+
+                display: flex;
+                align-items: flex-end;
+                flex-direction: column;
+
+                .vehicle-number {
+                    padding: .1875rem .375rem;
+                    background-color: #2e2e2e;
+                    border-radius: .1875rem;
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+
+                    &__text {
+                        font-weight: 500;
+                        font-style: normal;
+                        font-size: .75rem;
+                        color: #fff;
+                        text-transform: uppercase;
+                    }
+                }
+
+                .capacity {
+                    padding: .1875rem .1875rem .1875rem .375rem;
+                    background-color: #2e2e2e;
+                    border-radius: .1875rem;
+                    display: flex;
+                    align-items: center;
+
+                    &__text {
+                        font-weight: 500;
+                        font-style: normal;
+                        font-size: .75rem;
+                        color: #fff;
+                        text-transform: uppercase;
+                    }
+
+                    &__icon {
+                        display: block;
+                        width: .875rem;
+                        height: .875rem;
+                        margin-left: .25rem;
+                    }
+                }
+            }
+
+            .vehicle-picture {
+                object-fit: cover;
+                transform: scale(.5357);
+                transform-origin: center;
+
+                height: 100%;
+                width: 100%;
+                pointer-events: none;
+            }
+
+            .vehicle-meta {
+                display: flex;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1.25rem;
+
+                .original-price {
+                    width: 4rem;
+                    justify-content: flex-start;
+                    flex-direction: column;
+
+                    &__text {
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: hsla(0, 0%, 97%, .5);
+                        margin-bottom: .5rem;
+                    }
+
+                    &__value {
+                        font-weight: 900;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: #f8f8f8;
+                        white-space: nowrap;
+                    }
+                }
+
+                .fuel-type {
+                    width: 4rem;
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+
+                    &__text {
+                        white-space: nowrap;
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: hsla(0, 0%, 97%, .5);
+                        margin-bottom: .5rem;
+                    }
+
+                    &__value {
+                        font-weight: 900;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: #f8f8f8;
+                        white-space: nowrap;
+                    }
+                }
+
+                .mileage {
+                    width: 4rem;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: flex-start;
+                    flex-direction: column;
+
+                    &__text {
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: hsla(0, 0%, 97%, .5);
+                        margin-bottom: .5rem;
+                    }
+
+                    &__value {
+                        font-weight: 900;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: #f8f8f8;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+
+        .container {
+            background-color: transparent;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+
+            .content {
+                padding: 0;
+
+                display: flex;
+                flex-direction: column;
+
+                .tuning {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+
+                    &__title {
+                        font-weight: 500;
+                        font-style: normal;
+                        font-size: 1rem;
+                        color: #f8f8f8;
+                        line-height: 1.25rem;
+                        margin-bottom: .75rem;
+                    }
+
+                    .tune-items {
+                        margin-bottom: 2rem;
+                        display: flex;
+                        flex-direction: row;
+
+                        .tune {
+                            margin-right: 1.25rem;
+                            display: flex;
+                            align-items: center;
+                            flex-direction: row;
+
+                            &__picture {
+                                width: 1.25rem;
+                                height: 1.25rem;
+                                pointer-events: none;
+                            }
+
+                            &__level {
+                                font-weight: 500;
+                                font-style: normal;
+                                font-size: 1.25rem;
+                                margin-left: .625rem;
+                                line-height: 1.5rem;
+                                color: #f8f8f8;
+                            }
+                        }
+                    }
+                }
+
+                .vehicle-price {
+                    width: 100%;
+                    height: 3rem;
+                    padding: .828125rem 1rem;
+                    margin-bottom: 1.5625rem;
+                    background-color: #151515;
+                    border-radius: .375rem;
+                    border: .0625rem solid #2e2e2e;
+                    display: flex; 
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-direction: row;
+
+                    &__value,
+                    &__text {
+                        font-weight: 500;
+                        font-style: normal;
+                        font-size: 1rem;
+                    }
+
+                    &__text {
+                        color: hsla(0, 0%, 98%, .5);
+                    }
+
+                    &__value {
+                        color: #fbfbfb;
+                    }
+                }
+
+                .confirm-action {
+                    margin-bottom: 1rem;
+                    transition: opacity .2s ease;
+
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+
+                    &__text {
+                        font-weight: 500;
+                        font-style: normal;
+                        font-size: .875rem;
+                        color: hsla(0, 0%, 100%, .5);
+                        margin-left: .625rem;
+                        cursor: pointer;
+                    }
+
+                    .checkbox {
+                        position: relative;
+                        width: 1.5rem;
+                        height: 1.5rem;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        &.confirmed {
+                            input {
+                                background: #e81c5a;
+                                border: .0625rem solid #e81c5a;
+                            }
+
+                            svg {
+                                opacity: 1;
+                            }
+                        }
+
+                        &__input {
+                            appearance: none;
+                            width: inherit;
+                            height: inherit;
+                            background: #1c1c1c;
+                            border: .0625rem solid #2e2e2e;
+                            border-radius: .25rem;
+                            position: absolute;
+                            cursor: pointer;
+                            transition: background .2s ease, border .2s ease;
+                            outline: none;
+                        }
+
+                        svg {
+                            opacity: 0;
+                            height: .5rem;
+                            width: .75rem;
+                            position: absolute;
+                            pointer-events: none;
+                            stroke: #f8f8f8;
+                            transition: opacity .2s ease;
+                        }
+                    }
+                }
+            }
+
+            .control-buttons {
+                margin-top: auto;
+                position: relative;
+                bottom: 0;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .control-button {
+                    margin-right: .375rem;
+                    height: 3rem;
+                    border-radius: .375rem;
+                    cursor: pointer;
+                    transition-property: opacity cursor;
+                    transition: .2s ease;
+                    font-weight: 500;
+                    font-style: normal;
+                    font-size: 1rem;
+                    background-color: hsla(0, 0%, 100%, .08);
+                    color: #fff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 100%;
+
+                    &.disabled {
+                        opacity: .5;
+                        pointer-events: none;
+                    }
+
+                    &:hover,
+                    &.active {
+                        background-color: #e81c5a;
+                        color: #f8f8f8;
+                        opacity: 1;
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+}
